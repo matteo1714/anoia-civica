@@ -336,7 +336,7 @@
 <script>
   const SUPABASE_URL = "https://kndasakfesuypbtuejiw.supabase.co";
   const SUPABASE_KEY = "sb_publishable_K0Mtg-fPOEOcZ5J2bFABnw_r-MeP8yL";
-    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  window.supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   function mostraAccesso() {
   alert("La schermata di accesso verrà inserita qui.");
 }
