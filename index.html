@@ -95,6 +95,82 @@
       line-height: 1.4;
     }
 
+    .hidden {
+      display: none;
+    }
+
+    .form-box {
+      background: white;
+      border-radius: 16px;
+      padding: 25px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+      margin-top: 20px;
+    }
+
+    .form-box h2 {
+      color: #087443;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-top: 15px;
+      margin-bottom: 7px;
+    }
+
+    select,
+    textarea,
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 15px;
+      font-family: inherit;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 13px 18px;
+      font-size: 15px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .btn-primary {
+      background: #087443;
+      color: white;
+      flex: 1;
+    }
+
+    .btn-secondary {
+      background: #e5e7eb;
+      color: #374151;
+    }
+
+    .success {
+      background: #ecfdf5;
+      border: 1px solid #10b981;
+      color: #065f46;
+      padding: 20px;
+      border-radius: 12px;
+      margin-top: 20px;
+      line-height: 1.6;
+    }
+
     .footer {
       text-align: center;
       margin-top: 35px;
@@ -111,8 +187,12 @@
         grid-template-columns: 1fr;
       }
 
-      .welcome h2 {
-        font-size: 21px;
+      .form-box {
+        padding: 20px;
+      }
+
+      .buttons {
+        flex-direction: column;
       }
     }
   </style>
@@ -127,48 +207,117 @@
 
   <main class="container">
 
-    <section class="welcome">
-      <h2>Benvenuto in Anoia Civica</h2>
-      <p>Partecipa, segnala, proponi e resta informato.</p>
+    <section id="home">
+
+      <div class="welcome">
+        <h2>Benvenuto in Anoia Civica</h2>
+        <p>Partecipa, segnala, proponi e resta informato.</p>
+      </div>
+
+      <section class="grid">
+
+        <button class="card" onclick="mostraSegnalazione()">
+          <div class="icon">📝</div>
+          <h3>Segnala un problema</h3>
+          <p>Segnala buche, illuminazione, rifiuti, verde pubblico e altri problemi.</p>
+        </button>
+
+        <button class="card">
+          <div class="icon">💡</div>
+          <h3>Proponi un'idea</h3>
+          <p>Condividi una proposta per migliorare Anoia.</p>
+        </button>
+
+        <button class="card">
+          <div class="icon">📢</div>
+          <h3>Avvisi</h3>
+          <p>Consulta le comunicazioni e gli avvisi del Comune.</p>
+        </button>
+
+        <button class="card">
+          <div class="icon">📅</div>
+          <h3>Eventi</h3>
+          <p>Scopri eventi, manifestazioni e iniziative della comunità.</p>
+        </button>
+
+        <button class="card">
+          <div class="icon">📊</div>
+          <h3>Sondaggi</h3>
+          <p>Esprimi la tua opinione sulle iniziative per Anoia.</p>
+        </button>
+
+        <button class="card">
+          <div class="icon">👤</div>
+          <h3>Le mie segnalazioni</h3>
+          <p>Controlla lo stato delle segnalazioni che hai inviato.</p>
+        </button>
+
+      </section>
+
     </section>
 
-    <section class="grid">
+    <section id="segnalazione" class="hidden">
 
-      <button class="card">
-        <div class="icon">📝</div>
-        <h3>Segnala un problema</h3>
-        <p>Segnala buche, illuminazione, rifiuti, verde pubblico e altri problemi.</p>
-      </button>
+      <div class="form-box">
 
-      <button class="card">
-        <div class="icon">💡</div>
-        <h3>Proponi un'idea</h3>
-        <p>Condividi una proposta per migliorare Anoia.</p>
-      </button>
+        <h2>📝 Segnala un problema</h2>
 
-      <button class="card">
-        <div class="icon">📢</div>
-        <h3>Avvisi</h3>
-        <p>Consulta le comunicazioni e gli avvisi del Comune.</p>
-      </button>
+        <label for="categoria">Tipo di problema</label>
 
-      <button class="card">
-        <div class="icon">📅</div>
-        <h3>Eventi</h3>
-        <p>Scopri eventi, manifestazioni e iniziative della comunità.</p>
-      </button>
+        <select id="categoria">
+          <option value="">Seleziona una categoria</option>
+          <option>Illuminazione pubblica</option>
+          <option>Strade e marciapiedi</option>
+          <option>Rifiuti</option>
+          <option>Verde pubblico</option>
+          <option>Acqua e fognature</option>
+          <option>Segnaletica</option>
+          <option>Decoro urbano</option>
+          <option>Altro</option>
+        </select>
 
-      <button class="card">
-        <div class="icon">📊</div>
-        <h3>Sondaggi</h3>
-        <p>Esprimi la tua opinione sulle iniziative per Anoia.</p>
-      </button>
+        <label for="zona">Zona / Via</label>
 
-      <button class="card">
-        <div class="icon">👤</div>
-        <h3>Le mie segnalazioni</h3>
-        <p>Controlla lo stato delle segnalazioni che hai inviato.</p>
-      </button>
+        <input
+          type="text"
+          id="zona"
+          placeholder="Es. Via Roma"
+        >
+
+        <label for="descrizione">Descrizione del problema</label>
+
+        <textarea
+          id="descrizione"
+          placeholder="Descrivi il problema nel modo più chiaro possibile..."
+        ></textarea>
+
+        <label for="foto">📷 Foto del problema</label>
+
+        <input
+          type="file"
+          id="foto"
+          accept="image/*"
+        >
+
+        <div class="buttons">
+
+          <button
+            class="btn btn-secondary"
+            onclick="tornaHome()">
+            ← Indietro
+          </button>
+
+          <button
+            class="btn btn-primary"
+            onclick="inviaSegnalazione()">
+            Invia segnalazione
+          </button>
+
+        </div>
+
+        <div id="successo" class="success hidden"></div>
+
+      </div>
 
     </section>
 
@@ -178,6 +327,57 @@
     </div>
 
   </main>
+
+  <script>
+
+    function mostraSegnalazione() {
+      document.getElementById("home").classList.add("hidden");
+      document.getElementById("segnalazione").classList.remove("hidden");
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    }
+
+    function tornaHome() {
+      document.getElementById("segnalazione").classList.add("hidden");
+      document.getElementById("home").classList.remove("hidden");
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    }
+
+    function inviaSegnalazione() {
+
+      const categoria = document.getElementById("categoria").value;
+      const zona = document.getElementById("zona").value;
+      const descrizione = document.getElementById("descrizione").value;
+
+      if (!categoria || !zona || !descrizione) {
+        alert("Compila tutti i campi obbligatori.");
+        return;
+      }
+
+      const numero =
+        "ANOIA-" +
+        new Date().getTime().toString().slice(-6);
+
+      const successo = document.getElementById("successo");
+
+      successo.innerHTML =
+        "<strong>✅ Segnalazione registrata!</strong><br><br>" +
+        "Numero segnalazione: <strong>" + numero + "</strong><br>" +
+        "Categoria: " + categoria + "<br>" +
+        "Zona: " + zona + "<br><br>" +
+        "Conserva il numero della segnalazione.";
+
+      successo.classList.remove("hidden");
+    }
+
+  </script>
 
 </body>
 </html>
