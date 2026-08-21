@@ -35,6 +35,20 @@
       opacity: 0.9;
     }
 
+    #auth-area {
+      margin-top: 15px;
+    }
+
+    #auth-area button {
+      background: white;
+      color: #087443;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
     .container {
       max-width: 900px;
       margin: 0 auto;
@@ -203,13 +217,17 @@
   <header>
     <h1>🏛️ Anoia Civica</h1>
     <p>Il Comune e i cittadini, insieme.</p>
+
     <div id="auth-area">
-  <button onclick="mostraAccesso()">👤 Accedi / Registrati</button>
-</div>
+      <button onclick="mostraAccesso()">
+        👤 Accedi / Registrati
+      </button>
+    </div>
   </header>
 
   <main class="container">
 
+    <!-- HOME -->
     <section id="home">
 
       <div class="welcome">
@@ -222,64 +240,161 @@
         <button class="card" onclick="mostraSegnalazione()">
           <div class="icon">📝</div>
           <h3>Segnala un problema</h3>
-          <p>Segnala buche, illuminazione, rifiuti, verde pubblico e altri problemi.</p>
+          <p>
+            Segnala buche, illuminazione, rifiuti,
+            verde pubblico e altri problemi.
+          </p>
         </button>
 
         <button class="card">
           <div class="icon">💡</div>
           <h3>Proponi un'idea</h3>
-          <p>Condividi una proposta per migliorare Anoia.</p>
+          <p>
+            Condividi una proposta per migliorare Anoia.
+          </p>
         </button>
 
         <button class="card">
           <div class="icon">📢</div>
           <h3>Avvisi</h3>
-          <p>Consulta le comunicazioni e gli avvisi del Comune.</p>
+          <p>
+            Consulta le comunicazioni e gli avvisi del Comune.
+          </p>
         </button>
 
         <button class="card">
           <div class="icon">📅</div>
           <h3>Eventi</h3>
-          <p>Scopri eventi, manifestazioni e iniziative della comunità.</p>
+          <p>
+            Scopri eventi, manifestazioni e iniziative della comunità.
+          </p>
         </button>
 
         <button class="card">
           <div class="icon">📊</div>
           <h3>Sondaggi</h3>
-          <p>Esprimi la tua opinione sulle iniziative per Anoia.</p>
+          <p>
+            Esprimi la tua opinione sulle iniziative per Anoia.
+          </p>
         </button>
 
         <button class="card">
           <div class="icon">👤</div>
           <h3>Le mie segnalazioni</h3>
-          <p>Controlla lo stato delle segnalazioni che hai inviato.</p>
+          <p>
+            Controlla lo stato delle segnalazioni che hai inviato.
+          </p>
         </button>
 
       </section>
 
     </section>
+
+
+    <!-- ACCESSO -->
+    <section id="accesso" class="hidden">
+
+      <div class="form-box">
+
+        <h2>👤 Accedi / Registrati</h2>
+
+        <label for="email">Email</label>
+
+        <input
+          type="email"
+          id="email"
+          placeholder="La tua email"
+        >
+
+        <label for="password">Password</label>
+
+        <input
+          type="password"
+          id="password"
+          placeholder="La tua password"
+        >
+
+        <div class="buttons">
+
+          <button
+            class="btn btn-secondary"
+            onclick="tornaHome()">
+            ← Indietro
+          </button>
+
+          <button
+            class="btn btn-primary"
+            onclick="accedi()">
+            Accedi
+          </button>
+
+        </div>
+
+        <div
+          id="messaggioAccesso"
+          class="success hidden">
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- SEGNALAZIONE -->
     <section id="segnalazione" class="hidden">
-     
 
       <div class="form-box">
 
         <h2>📝 Segnala un problema</h2>
 
-        <label for="categoria">Tipo di problema</label>
+        <label for="categoria">
+          Tipo di problema
+        </label>
 
         <select id="categoria">
-          <option value="">Seleziona una categoria</option>
-          <option>Illuminazione pubblica</option>
-          <option>Strade e marciapiedi</option>
-          <option>Rifiuti</option>
-          <option>Verde pubblico</option>
-          <option>Acqua e fognature</option>
-          <option>Segnaletica</option>
-          <option>Decoro urbano</option>
-          <option>Altro</option>
+
+          <option value="">
+            Seleziona una categoria
+          </option>
+
+          <option>
+            Illuminazione pubblica
+          </option>
+
+          <option>
+            Strade e marciapiedi
+          </option>
+
+          <option>
+            Rifiuti
+          </option>
+
+          <option>
+            Verde pubblico
+          </option>
+
+          <option>
+            Acqua e fognature
+          </option>
+
+          <option>
+            Segnaletica
+          </option>
+
+          <option>
+            Decoro urbano
+          </option>
+
+          <option>
+            Altro
+          </option>
+
         </select>
 
-        <label for="zona">Zona / Via</label>
+
+        <label for="zona">
+          Zona / Via
+        </label>
 
         <input
           type="text"
@@ -287,20 +402,27 @@
           placeholder="Es. Via Roma"
         >
 
-        <label for="descrizione">Descrizione del problema</label>
+
+        <label for="descrizione">
+          Descrizione del problema
+        </label>
 
         <textarea
           id="descrizione"
           placeholder="Descrivi il problema nel modo più chiaro possibile..."
         ></textarea>
 
-        <label for="foto">📷 Foto del problema</label>
+
+        <label for="foto">
+          📷 Foto del problema
+        </label>
 
         <input
           type="file"
           id="foto"
           accept="image/*"
         >
+
 
         <div class="buttons">
 
@@ -318,31 +440,58 @@
 
         </div>
 
-        <div id="successo" class="success hidden"></div>
+
+        <div
+          id="successo"
+          class="success hidden">
+        </div>
 
       </div>
 
     </section>
 
+
     <div class="footer">
+
       <p>© 2026 Anoia Civica</p>
-      <p>Progetto digitale per la comunità di Anoia</p>
+
+      <p>
+        Progetto digitale per la comunità di Anoia
+      </p>
+
     </div>
 
   </main>
 
- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-<script>
-  const SUPABASE_URL = "https://kndasakfesuypbtuejiw.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_K0Mtg-fPOEOcZ5J2bFABnw_r-MeP8yL";
-  window.supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-  function mostraAccesso() {
-  alert("La schermata di accesso verrà inserita qui.");
-}
-    function mostraSegnalazione() {
-      document.getElementById("home").classList.add("hidden");
-      document.getElementById("segnalazione").classList.remove("hidden");
+  <!-- SUPABASE -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+
+    const SUPABASE_URL =
+      "https://kndasakfesuypbtuejiw.supabase.co";
+
+    const SUPABASE_KEY =
+      "sb_publishable_K0Mtg-fPOEOcZ5J2bFABnw_r-MeP8yL";
+
+    window.supabaseClient =
+      window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY
+      );
+
+
+    // APRI SCHERMATA ACCESSO
+    function mostraAccesso() {
+
+      document
+        .getElementById("home")
+        .classList.add("hidden");
+
+      document
+        .getElementById("accesso")
+        .classList.remove("hidden");
 
       window.scrollTo({
         top: 0,
@@ -350,41 +499,150 @@
       });
     }
 
-    function tornaHome() {
-      document.getElementById("segnalazione").classList.add("hidden");
-      document.getElementById("home").classList.remove("hidden");
 
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-      });
-    }
+    // ACCESSO CON SUPABASE
+    async function accedi() {
 
-    function inviaSegnalazione() {
+      const email =
+        document.getElementById("email").value;
 
-      const categoria = document.getElementById("categoria").value;
-      const zona = document.getElementById("zona").value;
-      const descrizione = document.getElementById("descrizione").value;
+      const password =
+        document.getElementById("password").value;
 
-      if (!categoria || !zona || !descrizione) {
-        alert("Compila tutti i campi obbligatori.");
+      const messaggio =
+        document.getElementById("messaggioAccesso");
+
+
+      if (!email || !password) {
+
+        alert("Inserisci email e password.");
+
         return;
       }
 
+
+      const { error } =
+        await window.supabaseClient.auth.signInWithPassword({
+
+          email: email,
+
+          password: password
+
+        });
+
+
+      if (error) {
+
+        messaggio.textContent =
+          "❌ Email o password non corretti.";
+
+        messaggio.classList.remove("hidden");
+
+        return;
+      }
+
+
+      messaggio.textContent =
+        "✅ Accesso effettuato!";
+
+      messaggio.classList.remove("hidden");
+
+    }
+
+
+    // APRI SEGNALAZIONE
+    function mostraSegnalazione() {
+
+      document
+        .getElementById("home")
+        .classList.add("hidden");
+
+      document
+        .getElementById("segnalazione")
+        .classList.remove("hidden");
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
+    }
+
+
+    // TORNA ALLA HOME
+    function tornaHome() {
+
+      document
+        .getElementById("accesso")
+        .classList.add("hidden");
+
+      document
+        .getElementById("segnalazione")
+        .classList.add("hidden");
+
+      document
+        .getElementById("home")
+        .classList.remove("hidden");
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
+    }
+
+
+    // INVIA SEGNALAZIONE
+    function inviaSegnalazione() {
+
+      const categoria =
+        document.getElementById("categoria").value;
+
+      const zona =
+        document.getElementById("zona").value;
+
+      const descrizione =
+        document.getElementById("descrizione").value;
+
+
+      if (!categoria || !zona || !descrizione) {
+
+        alert(
+          "Compila tutti i campi obbligatori."
+        );
+
+        return;
+      }
+
+
       const numero =
         "ANOIA-" +
-        new Date().getTime().toString().slice(-6);
+        new Date()
+          .getTime()
+          .toString()
+          .slice(-6);
 
-      const successo = document.getElementById("successo");
+
+      const successo =
+        document.getElementById("successo");
+
 
       successo.innerHTML =
         "<strong>✅ Segnalazione registrata!</strong><br><br>" +
-        "Numero segnalazione: <strong>" + numero + "</strong><br>" +
-        "Categoria: " + categoria + "<br>" +
-        "Zona: " + zona + "<br><br>" +
+        "Numero segnalazione: <strong>" +
+        numero +
+        "</strong><br>" +
+        "Categoria: " +
+        categoria +
+        "<br>" +
+        "Zona: " +
+        zona +
+        "<br><br>" +
         "Conserva il numero della segnalazione.";
 
+
       successo.classList.remove("hidden");
+
     }
 
   </script>
