@@ -4,282 +4,421 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <meta
+    name="description"
+    content="Anoia Civica - Il Comune e i cittadini, insieme."
+  >
+
   <title>Anoia Civica</title>
 
   <style>
-
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
+    :root {
+      --blu: #155a96;
+      --blu-scuro: #0b3558;
+      --blu-hover: #0f4b7d;
+      --azzurro: #eaf3fa;
+      --sfondo: #f4f7fa;
+      --testo: #243447;
+      --secondario: #667788;
+      --bianco: #ffffff;
+      --bordo: #d8e1e8;
+      --successo: #087f5b;
+      --errore: #b42318;
+      --ombra: 0 4px 18px rgba(11, 53, 88, 0.08);
+    }
+
     body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: #f4f7f5;
-      color: #1f2937;
+      font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Arial,
+        sans-serif;
+      background: var(--sfondo);
+      color: var(--testo);
+      line-height: 1.5;
     }
 
-    header {
-      background: #087443;
-      color: white;
-      padding: 22px 20px;
-      text-align: center;
-    }
-
-    header h1 {
-      font-size: 30px;
-      margin-bottom: 6px;
-    }
-
-    header p {
-      font-size: 15px;
-      opacity: 0.9;
-    }
-
-    #auth-area {
-      margin-top: 15px;
-    }
-
-    #auth-area button {
-      background: white;
-      color: #087443;
-      border: none;
-      border-radius: 10px;
-      padding: 11px 18px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 25px 18px 40px;
-    }
-
-    .welcome {
-      text-align: center;
-      margin-bottom: 25px;
-    }
-
-    .welcome h2 {
-      font-size: 24px;
-      margin-bottom: 8px;
-    }
-
-    .welcome p {
-      color: #6b7280;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 15px;
-    }
-
-    .card {
-      background: white;
-      border-radius: 16px;
-      padding: 24px 18px;
-      text-align: center;
-      box-shadow: 0 3px 12px rgba(0,0,0,0.08);
-      cursor: pointer;
-      transition: 0.2s;
-      border: none;
+    button,
+    input,
+    textarea,
+    select {
       font: inherit;
     }
 
-    .card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
-    }
-
-    .icon {
-      font-size: 38px;
-      margin-bottom: 12px;
-    }
-
-    .card h3 {
-      font-size: 18px;
-      margin-bottom: 6px;
-      color: #087443;
-    }
-
-    .card p {
-      font-size: 13px;
-      color: #6b7280;
-      line-height: 1.4;
+    button {
+      cursor: pointer;
     }
 
     .hidden {
       display: none !important;
     }
 
+    header {
+      background: linear-gradient(
+        135deg,
+        var(--blu-scuro),
+        var(--blu)
+      );
+      color: white;
+      padding: 28px 20px 32px;
+      text-align: center;
+      box-shadow: 0 3px 15px rgba(11, 53, 88, 0.18);
+    }
+
+    .brand {
+      font-family:
+        "Segoe UI",
+        Inter,
+        Arial,
+        sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.6px;
+      font-size: 32px;
+      margin-bottom: 5px;
+    }
+
+    .tagline {
+      font-size: 15px;
+      opacity: 0.92;
+    }
+
+    #auth-area {
+      margin-top: 18px;
+    }
+
+    .profile-top-button {
+      background: white;
+      color: var(--blu-scuro);
+      border: none;
+      border-radius: 10px;
+      padding: 11px 19px;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+
+    .profile-top-button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 30px 18px 45px;
+    }
+
+    .welcome {
+      background: white;
+      border-radius: 18px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: var(--ombra);
+      margin-bottom: 24px;
+    }
+
+    .welcome h2 {
+      color: var(--blu-scuro);
+      font-size: 25px;
+      margin-bottom: 8px;
+    }
+
+    .welcome p {
+      color: var(--secondario);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 17px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #e5ebf0;
+      border-radius: 17px;
+      padding: 25px 20px;
+      text-align: center;
+      box-shadow: var(--ombra);
+      transition: 0.2s;
+      color: var(--testo);
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(11, 53, 88, 0.12);
+      border-color: #c8d9e7;
+    }
+
+    .icon {
+      font-size: 38px;
+      margin-bottom: 11px;
+    }
+
+    .card h3 {
+      color: var(--blu);
+      font-size: 18px;
+      margin-bottom: 7px;
+    }
+
+    .card p {
+      color: var(--secondario);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
     .form-box {
       background: white;
-      border-radius: 16px;
-      padding: 25px;
-      box-shadow: 0 3px 12px rgba(0,0,0,0.08);
-      margin-top: 20px;
+      border-radius: 18px;
+      padding: 27px;
+      box-shadow: var(--ombra);
+      margin-top: 5px;
     }
 
     .form-box h2 {
-      color: #087443;
+      color: var(--blu-scuro);
+      margin-bottom: 7px;
+      font-size: 23px;
+    }
+
+    .form-description {
+      color: var(--secondario);
+      font-size: 14px;
       margin-bottom: 20px;
     }
 
     label {
       display: block;
-      font-weight: bold;
-      margin-top: 15px;
+      font-weight: 700;
+      margin-top: 16px;
       margin-bottom: 7px;
+      color: var(--testo);
     }
 
+    input,
     select,
-    textarea,
-    input {
+    textarea {
       width: 100%;
-      padding: 12px;
-      border: 1px solid #d1d5db;
+      padding: 12px 13px;
+      border: 1px solid var(--bordo);
       border-radius: 10px;
-      font-size: 15px;
-      font-family: inherit;
+      background: white;
+      color: var(--testo);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--blu);
+      box-shadow: 0 0 0 3px rgba(21, 90, 150, 0.10);
     }
 
     textarea {
-      min-height: 120px;
+      min-height: 130px;
       resize: vertical;
     }
 
     .buttons {
       display: flex;
       gap: 10px;
-      margin-top: 20px;
+      margin-top: 22px;
     }
 
     .btn {
       border: none;
       border-radius: 10px;
       padding: 13px 18px;
-      font-size: 15px;
-      cursor: pointer;
-      font-weight: bold;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
     }
 
     .btn-primary {
-      background: #087443;
+      background: var(--blu);
       color: white;
       flex: 1;
     }
 
-    .btn-secondary {
-      background: #e5e7eb;
-      color: #374151;
+    .btn-primary:hover {
+      background: var(--blu-hover);
     }
 
-    .btn-danger {
-      background: #dc2626;
+    .btn-secondary {
+      background: #e9eef2;
+      color: #34495e;
+    }
+
+    .btn-secondary:hover {
+      background: #dfe7ed;
+    }
+
+    .login-box {
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .identity-buttons {
+      display: grid;
+      gap: 13px;
+      margin-top: 22px;
+    }
+
+    .spid-button {
+      width: 100%;
+      background: #0066cc;
       color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 15px 18px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .cie-button {
+      width: 100%;
+      background: #007a78;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 15px 18px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .identity-button-note {
+      background: var(--azzurro);
+      border: 1px solid #cfe0ec;
+      color: #31536e;
+      border-radius: 11px;
+      padding: 13px;
+      font-size: 13px;
+      margin-top: 17px;
+      line-height: 1.5;
+    }
+
+    .profile-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 14px 0;
+      border-bottom: 1px solid #e8edf1;
+    }
+
+    .profile-row:last-child {
+      border-bottom: none;
+    }
+
+    .profile-label {
+      font-weight: 700;
+      color: var(--secondario);
+    }
+
+    .profile-value {
+      text-align: right;
+      font-weight: 600;
+      color: var(--testo);
+      word-break: break-word;
     }
 
     .success {
       background: #ecfdf5;
-      border: 1px solid #10b981;
-      color: #065f46;
-      padding: 20px;
+      border: 1px solid #8bd7ba;
+      color: #075c43;
+      padding: 18px;
       border-radius: 12px;
       margin-top: 20px;
       line-height: 1.6;
     }
 
     .error {
-      background: #fef2f2;
-      border: 1px solid #ef4444;
-      color: #991b1b;
-      padding: 15px;
+      background: #fff3f2;
+      border: 1px solid #f1b4ae;
+      color: var(--errore);
+      padding: 18px;
       border-radius: 12px;
-      margin-top: 15px;
-      line-height: 1.5;
+      margin-top: 20px;
+      line-height: 1.6;
     }
 
-    .info {
-      background: #eff6ff;
-      border: 1px solid #60a5fa;
-      color: #1e40af;
-      padding: 15px;
+    .privacy-box {
+      max-height: 520px;
+      overflow-y: auto;
+      background: #fafcfd;
+      border: 1px solid #e0e7ec;
       border-radius: 12px;
-      margin-top: 15px;
-      line-height: 1.5;
-    }
-
-    .profile {
-      background: white;
-      border-radius: 16px;
       padding: 20px;
-      margin-bottom: 20px;
-      box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+      margin-top: 15px;
     }
 
-    .profile h3 {
-      color: #087443;
-      margin-bottom: 8px;
+    .privacy-box h3 {
+      color: var(--blu-scuro);
+      margin: 20px 0 8px;
+      font-size: 17px;
     }
 
-    .privacy-text {
-      line-height: 1.7;
-      color: #374151;
+    .privacy-box h3:first-child {
+      margin-top: 0;
     }
 
-    .privacy-text h3 {
-      color: #087443;
-      margin-top: 22px;
-      margin-bottom: 8px;
+    .privacy-box p,
+    .privacy-box li {
+      color: #4b5d6d;
+      font-size: 14px;
+      line-height: 1.65;
     }
 
-    .privacy-text p {
-      margin-bottom: 12px;
-    }
-
-    .privacy-text ul {
-      margin-left: 22px;
-      margin-bottom: 12px;
-    }
-
-    .privacy-link {
-      color: #087443;
-      font-weight: bold;
-      text-decoration: underline;
-      cursor: pointer;
+    .privacy-box ul {
+      padding-left: 20px;
+      margin-top: 8px;
     }
 
     .footer {
       text-align: center;
-      margin-top: 35px;
-      color: #6b7280;
+      margin-top: 40px;
+      color: var(--secondario);
       font-size: 13px;
-      line-height: 1.8;
     }
 
-    .footer a {
-      color: #087443;
-      font-weight: bold;
+    .footer button {
+      background: none;
+      border: none;
+      color: var(--blu);
+      font-weight: 700;
+      margin-top: 8px;
     }
 
-    .test-warning {
-      background: #fff7ed;
-      border: 1px solid #fb923c;
-      color: #9a3412;
-      padding: 12px;
-      border-radius: 10px;
-      margin-top: 15px;
+    .footer button:hover {
+      text-decoration: underline;
+    }
+
+    .official-info {
+      background: #f1f6fa;
+      border: 1px solid #d9e5ed;
+      border-radius: 12px;
+      padding: 15px;
+      margin-top: 20px;
+      color: #40576a;
       font-size: 13px;
-      line-height: 1.5;
+      line-height: 1.6;
     }
 
-    @media (max-width: 600px) {
-
-      header h1 {
-        font-size: 27px;
+    @media (max-width: 650px) {
+      .brand {
+        font-size: 28px;
       }
 
       .grid {
@@ -287,1703 +426,1160 @@
       }
 
       .form-box {
-        padding: 20px;
+        padding: 21px;
       }
 
       .buttons {
         flex-direction: column;
       }
 
+      .profile-row {
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .profile-value {
+        text-align: left;
+      }
     }
-
   </style>
-
 </head>
 
 <body>
 
-  <header>
+<header>
 
-    <h1>🏛️ Anoia Civica</h1>
+  <div class="brand">
+    🏛️ Anoia Civica
+  </div>
 
-    <p>
-      Il Comune e i cittadini, insieme.
-    </p>
+  <div class="tagline">
+    Il Comune e i cittadini, insieme.
+  </div>
 
-    <div id="auth-area">
+  <div id="auth-area">
+    <button
+      class="profile-top-button"
+      onclick="mostraAccesso()">
+      👤 Accedi
+    </button>
+  </div>
 
-      <button onclick="mostraAccesso()">
-        👤 Accedi / Registrati
-      </button>
+</header>
+
+
+<main class="container">
+
+
+  <!-- HOME -->
+
+  <section id="home">
+
+    <div class="welcome">
+
+      <h2>
+        Benvenuto in Anoia Civica
+      </h2>
+
+      <p>
+        Partecipa, segnala, proponi e resta informato.
+      </p>
 
     </div>
 
-  </header>
 
+    <section class="grid">
 
-  <main class="container">
 
+      <button
+        class="card"
+        onclick="mostraSegnalazione()">
 
-    <!-- ========================= -->
-    <!-- HOME -->
-    <!-- ========================= -->
-
-    <section id="home">
-
-      <div class="welcome">
-
-        <h2>
-          Benvenuto in Anoia Civica
-        </h2>
-
-        <p>
-          Partecipa, segnala, proponi e resta informato.
-        </p>
-
-        <div class="test-warning">
-          ⚠️ <strong>Versione di sviluppo</strong><br>
-          Questa piattaforma è attualmente in fase di sviluppo e test
-          e non costituisce ancora un servizio ufficiale operativo del Comune.
-        </div>
-
-      </div>
-
-
-      <section class="grid">
-
-
-        <button
-          class="card"
-          onclick="mostraSegnalazione()">
-
-          <div class="icon">
-            📝
-          </div>
-
-          <h3>
-            Segnala un problema
-          </h3>
-
-          <p>
-            Segnala buche, illuminazione, rifiuti,
-            verde pubblico e altri problemi.
-          </p>
-
-        </button>
-
-
-        <button class="card">
-
-          <div class="icon">
-            💡
-          </div>
-
-          <h3>
-            Proponi un'idea
-          </h3>
-
-          <p>
-            Condividi una proposta per migliorare Anoia.
-          </p>
-
-        </button>
-
-
-        <button class="card">
-
-          <div class="icon">
-            📢
-          </div>
-
-          <h3>
-            Avvisi
-          </h3>
-
-          <p>
-            Consulta le comunicazioni e gli avvisi del Comune.
-          </p>
-
-        </button>
-
-
-        <button class="card">
-
-          <div class="icon">
-            📅
-          </div>
-
-          <h3>
-            Eventi
-          </h3>
-
-          <p>
-            Scopri eventi, manifestazioni e iniziative
-            della comunità.
-          </p>
-
-        </button>
-
-
-        <button class="card">
-
-          <div class="icon">
-            📊
-          </div>
-
-          <h3>
-            Sondaggi
-          </h3>
-
-          <p>
-            Esprimi la tua opinione sulle iniziative per Anoia.
-          </p>
-
-        </button>
-
-
-        <button
-          class="card"
-          onclick="mostraProfilo()">
-
-          <div class="icon">
-            👤
-          </div>
-
-          <h3>
-            Il mio profilo
-          </h3>
-
-          <p>
-            Visualizza i tuoi dati e gestisci il tuo account.
-          </p>
-
-        </button>
-
-
-      </section>
-
-    </section>
-
-
-    <!-- ========================= -->
-    <!-- ACCESSO / REGISTRAZIONE -->
-    <!-- ========================= -->
-
-    <section
-      id="accesso"
-      class="hidden">
-
-
-      <div class="form-box">
-
-        <h2>
-          👤 Accedi / Registrati
-        </h2>
-
-
-        <div id="login-form">
-
-
-          <label for="login-email">
-            Email
-          </label>
-
-          <input
-            type="email"
-            id="login-email"
-            placeholder="La tua email"
-          >
-
-
-          <label for="login-password">
-            Password
-          </label>
-
-          <input
-            type="password"
-            id="login-password"
-            placeholder="La tua password"
-          >
-
-
-          <div class="buttons">
-
-            <button
-              class="btn btn-secondary"
-              onclick="tornaHome()">
-
-              ← Indietro
-
-            </button>
-
-
-            <button
-              class="btn btn-primary"
-              onclick="accedi()">
-
-              Accedi
-
-            </button>
-
-          </div>
-
-
-          <div
-            id="messaggioLogin"
-            class="hidden">
-          </div>
-
-
-          <div
-            style="text-align:center; margin-top:20px;">
-
-            <button
-              class="privacy-link"
-              style="background:none; border:none;"
-              onclick="mostraRegistrazione()">
-
-              Non hai un account? Registrati
-
-            </button>
-
-          </div>
-
-
-        </div>
-
-
-        <!-- REGISTRAZIONE -->
-
-        <div
-          id="registrazione-form"
-          class="hidden">
-
-
-          <h3 style="color:#087443; margin-bottom:15px;">
-
-            Crea il tuo account
-
-          </h3>
-
-
-          <label for="nome">
-            Nome
-          </label>
-
-          <input
-            type="text"
-            id="nome"
-            placeholder="Il tuo nome"
-          >
-
-
-          <label for="cognome">
-            Cognome
-          </label>
-
-          <input
-            type="text"
-            id="cognome"
-            placeholder="Il tuo cognome"
-          >
-
-
-          <label for="telefono">
-            Numero di telefono
-          </label>
-
-          <input
-            type="tel"
-            id="telefono"
-            placeholder="Il tuo numero di telefono"
-          >
-
-
-          <label for="registrazione-email">
-            Email
-          </label>
-
-          <input
-            type="email"
-            id="registrazione-email"
-            placeholder="La tua email"
-          >
-
-
-          <label for="registrazione-password">
-            Password
-          </label>
-
-          <input
-            type="password"
-            id="registrazione-password"
-            placeholder="Scegli una password"
-          >
-
-
-          <div class="info">
-
-            Registrandoti, i dati inseriti saranno utilizzati
-            per la gestione dell'account e delle funzionalità
-            della piattaforma.
-
-            <br><br>
-
-            Prima dell'utilizzo pubblico della piattaforma,
-            questa informativa dovrà essere verificata e approvata
-            dal Comune e dal Responsabile della Protezione dei Dati.
-
-          </div>
-
-
-          <div class="buttons">
-
-            <button
-              class="btn btn-secondary"
-              onclick="mostraLogin()">
-
-              ← Torna al login
-
-            </button>
-
-
-            <button
-              class="btn btn-primary"
-              onclick="registrati()">
-
-              Registrati
-
-            </button>
-
-          </div>
-
-
-          <div
-            id="messaggioRegistrazione"
-            class="hidden">
-          </div>
-
-
-        </div>
-
-
-      </div>
-
-    </section>
-
-
-    <!-- ========================= -->
-    <!-- PROFILO -->
-    <!-- ========================= -->
-
-    <section
-      id="profilo"
-      class="hidden">
-
-
-      <div class="profile">
+        <div class="icon">📝</div>
 
         <h3>
-          👤 Il mio profilo
+          Segnala un problema
         </h3>
 
         <p>
-          <strong>Nome:</strong>
-          <span id="profiloNome">
-            -
-          </span>
+          Segnala buche, illuminazione,
+          rifiuti, verde pubblico e altri
+          problemi del territorio.
         </p>
+
+      </button>
+
+
+      <button class="card">
+
+        <div class="icon">💡</div>
+
+        <h3>
+          Proponi un'idea
+        </h3>
 
         <p>
-          <strong>Cognome:</strong>
-          <span id="profiloCognome">
-            -
-          </span>
+          Condividi una proposta
+          per migliorare Anoia.
         </p>
+
+      </button>
+
+
+      <button class="card">
+
+        <div class="icon">📢</div>
+
+        <h3>
+          Avvisi
+        </h3>
 
         <p>
-          <strong>Telefono:</strong>
-          <span id="profiloTelefono">
-            -
-          </span>
+          Consulta comunicazioni
+          e avvisi del Comune.
         </p>
+
+      </button>
+
+
+      <button class="card">
+
+        <div class="icon">📅</div>
+
+        <h3>
+          Eventi
+        </h3>
 
         <p>
-          <strong>Email:</strong>
-          <span id="profiloEmail">
-            -
-          </span>
+          Scopri eventi, manifestazioni
+          e iniziative della comunità.
         </p>
 
-
-        <div class="buttons">
-
-          <button
-            class="btn btn-secondary"
-            onclick="tornaHome()">
-
-            ← Home
-
-          </button>
+      </button>
 
 
-          <button
-            class="btn btn-danger"
-            onclick="esci()">
+      <button class="card">
 
-            🚪 Esci
+        <div class="icon">📊</div>
 
-          </button>
+        <h3>
+          Sondaggi
+        </h3>
 
-        </div>
+        <p>
+          Esprimi la tua opinione
+          sulle iniziative per Anoia.
+        </p>
 
-      </div>
+      </button>
+
+
+      <button
+        class="card"
+        onclick="mostraProfilo()">
+
+        <div class="icon">👤</div>
+
+        <h3>
+          Il mio profilo
+        </h3>
+
+        <p>
+          Visualizza i tuoi dati
+          e gestisci il tuo account.
+        </p>
+
+      </button>
+
 
     </section>
 
+  </section>
 
-    <!-- ========================= -->
-    <!-- SEGNALAZIONE -->
-    <!-- ========================= -->
 
-    <section
-      id="segnalazione"
-      class="hidden">
+  <!-- ACCESSO -->
 
+  <section
+    id="accesso"
+    class="hidden">
 
-      <div class="form-box">
+    <div class="form-box login-box">
 
-        <h2>
-          📝 Segnala un problema
-        </h2>
+      <h2>
+        🔐 Accedi ad Anoia Civica
+      </h2>
 
-
-        <div class="info">
-
-          Le segnalazioni sono attualmente in fase
-          di sviluppo e test.
-
-        </div>
-
-
-        <label for="categoria">
-          Tipo di problema
-        </label>
-
-
-        <select id="categoria">
-
-          <option value="">
-            Seleziona una categoria
-          </option>
-
-          <option>
-            Illuminazione pubblica
-          </option>
-
-          <option>
-            Strade e marciapiedi
-          </option>
-
-          <option>
-            Rifiuti
-          </option>
-
-          <option>
-            Verde pubblico
-          </option>
-
-          <option>
-            Acqua e fognature
-          </option>
-
-          <option>
-            Segnaletica
-          </option>
-
-          <option>
-            Decoro urbano
-          </option>
-
-          <option>
-            Altro
-          </option>
-
-        </select>
-
-
-        <label for="zona">
-          Zona / Via
-        </label>
-
-        <input
-          type="text"
-          id="zona"
-          placeholder="Es. Via Roma"
-        >
-
-
-        <label for="descrizione">
-          Descrizione del problema
-        </label>
-
-        <textarea
-          id="descrizione"
-          placeholder="Descrivi il problema nel modo più chiaro possibile..."
-        ></textarea>
-
-
-        <label for="foto">
-          📷 Foto del problema
-        </label>
-
-        <input
-          type="file"
-          id="foto"
-          accept="image/*"
-        >
-
-
-        <div class="buttons">
-
-
-          <button
-            class="btn btn-secondary"
-            onclick="tornaHome()">
-
-            ← Indietro
-
-          </button>
-
-
-          <button
-            class="btn btn-primary"
-            onclick="inviaSegnalazione()">
-
-            Invia segnalazione
-
-          </button>
-
-
-        </div>
-
-
-        <div
-          id="successo"
-          class="success hidden">
-        </div>
-
-
-      </div>
-
-    </section>
-
-
-    <!-- ========================= -->
-    <!-- PRIVACY -->
-    <!-- ========================= -->
-
-    <section
-      id="privacy"
-      class="hidden">
-
-
-      <div class="form-box">
-
-        <h2>
-          🔒 Informativa Privacy
-        </h2>
-
-
-        <div class="privacy-text">
-
-
-          <p>
-            <strong>
-              INFORMATIVA SUL TRATTAMENTO DEI DATI PERSONALI
-            </strong>
-          </p>
-
-
-          <p>
-            La presente informativa descrive, in fase di sviluppo,
-            le modalità di trattamento dei dati personali nell'ambito
-            della piattaforma "Anoia Civica".
-          </p>
-
-
-          <p>
-            <strong>
-              IMPORTANTE:
-            </strong>
-            la presente informativa costituisce una bozza
-            predisposta per la fase di sviluppo della piattaforma.
-            Prima dell'eventuale messa in esercizio pubblica,
-            dovrà essere verificata e approvata dal Titolare del
-            trattamento e dal Responsabile della Protezione dei Dati.
-          </p>
-
-
-          <h3>
-            1. Titolare del trattamento
-          </h3>
-
-
-          <p>
-
-            Il Titolare del trattamento è:
-
-            <br><br>
-
-            <strong>
-              Comune di Anoia
-            </strong>
-
-            <br>
-
-            Piazza Cananzi
-
-            <br>
-
-            89020 Anoia (RC)
-
-            <br>
-
-            Email:
-            segreteria@comune.anoia.rc.it
-
-            <br>
-
-            PEC:
-            protocollo.anoia@asmepec.it
-
-          </p>
-
-
-          <h3>
-            2. Responsabile della Protezione dei Dati
-          </h3>
-
-
-          <p>
-
-            Il Responsabile della Protezione dei Dati (DPO/RPD)
-            indicato per il Comune è:
-
-            <br><br>
-
-            <strong>
-              ASMENET CALABRIA S.C.A.R.L.
-            </strong>
-
-            <br>
-
-            Email:
-            asmenetcalabria@asmepec.it
-
-          </p>
-
-
-          <h3>
-            3. Dati personali trattati
-          </h3>
-
-
-          <p>
-            Per la registrazione e l'utilizzo della piattaforma
-            possono essere trattati i seguenti dati:
-          </p>
-
-
-          <ul>
-
-            <li>
-              nome;
-            </li>
-
-            <li>
-              cognome;
-            </li>
-
-            <li>
-              numero di telefono;
-            </li>
-
-            <li>
-              indirizzo email;
-            </li>
-
-            <li>
-              dati tecnici necessari al funzionamento
-              dell'account;
-            </li>
-
-            <li>
-              dati inseriti nelle segnalazioni.
-            </li>
-
-          </ul>
-
-
-          <h3>
-            4. Dati relativi alle segnalazioni
-          </h3>
-
-
-          <p>
-            Nell'ambito delle segnalazioni possono essere trattati:
-          </p>
-
-
-          <ul>
-
-            <li>
-              categoria del problema;
-            </li>
-
-            <li>
-              zona o via;
-            </li>
-
-            <li>
-              descrizione del problema;
-            </li>
-
-            <li>
-              fotografie eventualmente caricate;
-            </li>
-
-            <li>
-              dati dell'utente necessari per la gestione
-              della segnalazione e per eventuali comunicazioni.
-            </li>
-
-          </ul>
-
-
-          <h3>
-            5. Finalità del trattamento
-          </h3>
-
-
-          <p>
-            I dati possono essere trattati, nell'ambito delle
-            finalità della piattaforma, per:
-          </p>
-
-
-          <ul>
-
-            <li>
-              consentire la registrazione e l'accesso;
-            </li>
-
-            <li>
-              gestire l'account dell'utente;
-            </li>
-
-            <li>
-              ricevere e gestire le segnalazioni;
-            </li>
-
-            <li>
-              consentire il monitoraggio delle segnalazioni;
-            </li>
-
-            <li>
-              ricontattare il cittadino quando necessario;
-            </li>
-
-            <li>
-              garantire la sicurezza e il corretto funzionamento
-              della piattaforma.
-            </li>
-
-          </ul>
-
-
-          <h3>
-            6. Modalità del trattamento
-          </h3>
-
-
-          <p>
-            I dati sono trattati mediante strumenti informatici
-            e secondo modalità tecniche e organizzative finalizzate
-            alla protezione dei dati personali.
-          </p>
-
-
-          <h3>
-            7. Destinatari dei dati
-          </h3>
-
-
-          <p>
-            I dati potranno essere trattati dai soggetti autorizzati
-            dal Titolare e dagli eventuali soggetti che forniscono
-            servizi tecnici necessari al funzionamento della
-            piattaforma, nei limiti delle rispettive funzioni.
-          </p>
-
-
-          <h3>
-            8. Conservazione dei dati
-          </h3>
-
-
-          <p>
-            I dati saranno conservati per il periodo necessario
-            al perseguimento delle finalità per le quali sono stati
-            raccolti e secondo gli obblighi di legge applicabili.
-            I tempi definitivi di conservazione dovranno essere
-            stabiliti dal Titolare del trattamento e verificati
-            dal DPO/RPD prima della messa in esercizio.
-          </p>
-
-
-          <h3>
-            9. Diritti dell'interessato
-          </h3>
-
-
-          <p>
-            L'interessato può esercitare, nei casi previsti dalla
-            normativa applicabile, i diritti relativi ai propri
-            dati personali, tra cui il diritto di accesso,
-            rettifica, cancellazione, limitazione del trattamento,
-            opposizione e, ove applicabile, portabilità dei dati.
-          </p>
-
-
-          <p>
-            Per esercitare i propri diritti è possibile contattare
-            il Titolare del trattamento ai recapiti indicati
-            nella presente informativa oppure il DPO/RPD.
-          </p>
-
-
-          <h3>
-            10. Aggiornamenti dell'informativa
-          </h3>
-
-
-          <p>
-            La presente informativa potrà essere modificata o
-            aggiornata in relazione all'evoluzione della piattaforma,
-            della normativa applicabile e delle indicazioni del
-            Titolare del trattamento e del DPO/RPD.
-          </p>
-
-
-          <div class="test-warning">
-
-            ⚠️ <strong>Documento in fase di verifica.</strong>
-
-            Questa informativa è stata predisposta per la fase
-            di sviluppo della piattaforma e non deve essere
-            considerata definitiva fino alla verifica da parte
-            del Comune e del DPO/RPD.
-
-          </div>
-
-
-        </div>
-
-
-        <div class="buttons">
-
-          <button
-            class="btn btn-secondary"
-            onclick="tornaHome()">
-
-            ← Torna alla Home
-
-          </button>
-
-        </div>
-
-
-      </div>
-
-    </section>
-
-
-    <!-- ========================= -->
-    <!-- FOOTER -->
-    <!-- ========================= -->
-
-    <div class="footer">
-
-      <p>
-        © 2026 Anoia Civica
+      <p class="form-description">
+        Accedi ai servizi del Comune
+        utilizzando la tua identità digitale.
       </p>
 
-      <p>
-        Progetto digitale per la comunità di Anoia
-      </p>
 
-      <p>
+      <div class="identity-buttons">
 
-        <a
-          href="#"
-          onclick="mostraPrivacy(); return false;">
+        <button
+          class="spid-button"
+          onclick="accessoNonAttivo('SPID')">
 
-          🔒 Privacy Policy
-
-        </a>
-
-      </p>
-
-      <p style="margin-top:10px;">
-
-        Versione di sviluppo e test
-
-      </p>
-
-    </div>
-
-
-  </main>
-
-
-  <!-- ========================= -->
-  <!-- SUPABASE -->
-  <!-- ========================= -->
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-
-  <script>
-
-
-    const SUPABASE_URL =
-      "https://kndasakfesuypbtuejiw.supabase.co";
-
-
-    const SUPABASE_KEY =
-      "sb_publishable_K0Mtg-fPOEOcZ5J2bFABnw_r-MeP8yL";
-
-
-    window.supabaseClient =
-      window.supabase.createClient(
-        SUPABASE_URL,
-        SUPABASE_KEY
-      );
-
-
-    // =========================
-    // FUNZIONE GENERALE
-    // =========================
-
-    function nascondiTutto() {
-
-      document
-        .getElementById("home")
-        .classList.add("hidden");
-
-      document
-        .getElementById("accesso")
-        .classList.add("hidden");
-
-      document
-        .getElementById("profilo")
-        .classList.add("hidden");
-
-      document
-        .getElementById("segnalazione")
-        .classList.add("hidden");
-
-      document
-        .getElementById("privacy")
-        .classList.add("hidden");
-
-    }
-
-
-    function vaiSu() {
-
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-      });
-
-    }
-
-
-    // =========================
-    // ACCESSO
-    // =========================
-
-    function mostraAccesso() {
-
-      nascondiTutto();
-
-      document
-        .getElementById("accesso")
-        .classList.remove("hidden");
-
-      mostraLogin();
-
-      vaiSu();
-
-    }
-
-
-    function mostraLogin() {
-
-      document
-        .getElementById("login-form")
-        .classList.remove("hidden");
-
-      document
-        .getElementById("registrazione-form")
-        .classList.add("hidden");
-
-    }
-
-
-    function mostraRegistrazione() {
-
-      document
-        .getElementById("login-form")
-        .classList.add("hidden");
-
-      document
-        .getElementById("registrazione-form")
-        .classList.remove("hidden");
-
-    }
-
-
-    // =========================
-    // REGISTRAZIONE
-    // =========================
-
-    async function registrati() {
-
-
-      const nome =
-        document.getElementById("nome").value.trim();
-
-
-      const cognome =
-        document.getElementById("cognome").value.trim();
-
-
-      const telefono =
-        document.getElementById("telefono").value.trim();
-
-
-      const email =
-        document
-          .getElementById("registrazione-email")
-          .value
-          .trim();
-
-
-      const password =
-        document
-          .getElementById("registrazione-password")
-          .value;
-
-
-      const messaggio =
-        document.getElementById(
-          "messaggioRegistrazione"
-        );
-
-
-      messaggio.className = "hidden";
-
-
-      if (
-        !nome ||
-        !cognome ||
-        !telefono ||
-        !email ||
-        !password
-      ) {
-
-        messaggio.textContent =
-          "⚠️ Compila tutti i campi.";
-
-        messaggio.className = "error";
-
-        return;
-
-      }
-
-
-      if (password.length < 6) {
-
-        messaggio.textContent =
-          "⚠️ La password deve contenere almeno 6 caratteri.";
-
-        messaggio.className = "error";
-
-        return;
-
-      }
-
-
-      const {
-        data,
-        error
-      } =
-        await window.supabaseClient.auth.signUp({
-
-          email: email,
-
-          password: password,
-
-          options: {
-
-            data: {
-
-              nome: nome,
-
-              cognome: cognome,
-
-              telefono: telefono
-
-            }
-
-          }
-
-        });
-
-
-      if (error) {
-
-        messaggio.textContent =
-          "❌ " + error.message;
-
-        messaggio.className = "error";
-
-        return;
-
-      }
-
-
-      messaggio.textContent =
-        "✅ Registrazione completata! Controlla la tua email se Supabase richiede la conferma dell'account.";
-
-      messaggio.className = "success";
-
-
-      document
-        .getElementById("nome")
-        .value = "";
-
-
-      document
-        .getElementById("cognome")
-        .value = "";
-
-
-      document
-        .getElementById("telefono")
-        .value = "";
-
-
-      document
-        .getElementById("registrazione-email")
-        .value = "";
-
-
-      document
-        .getElementById("registrazione-password")
-        .value = "";
-
-    }
-
-
-    // =========================
-    // LOGIN
-    // =========================
-
-    async function accedi() {
-
-
-      const email =
-        document
-          .getElementById("login-email")
-          .value
-          .trim();
-
-
-      const password =
-        document
-          .getElementById("login-password")
-          .value;
-
-
-      const messaggio =
-        document.getElementById(
-          "messaggioLogin"
-        );
-
-
-      messaggio.className = "hidden";
-
-
-      if (!email || !password) {
-
-        messaggio.textContent =
-          "⚠️ Inserisci email e password.";
-
-        messaggio.className = "error";
-
-        return;
-
-      }
-
-
-      const {
-        error
-      } =
-        await window.supabaseClient.auth
-          .signInWithPassword({
-
-            email: email,
-
-            password: password
-
-          });
-
-
-      if (error) {
-
-        messaggio.textContent =
-          "❌ Email o password non corretti.";
-
-        messaggio.className = "error";
-
-        return;
-
-      }
-
-
-      messaggio.textContent =
-        "✅ Accesso effettuato!";
-
-      messaggio.className = "success";
-
-
-      await aggiornaAreaUtente();
-
-
-      setTimeout(
-        mostraProfilo,
-        500
-      );
-
-    }
-
-
-    // =========================
-    // PROFILO
-    // =========================
-
-    async function mostraProfilo() {
-
-
-      const {
-        data
-      } =
-        await window.supabaseClient.auth
-          .getUser();
-
-
-      if (!data.user) {
-
-        mostraAccesso();
-
-        return;
-
-      }
-
-
-      const user =
-        data.user;
-
-
-      const metadata =
-        user.user_metadata || {};
-
-
-      document
-        .getElementById("profiloNome")
-        .textContent =
-        metadata.nome || "-";
-
-
-      document
-        .getElementById("profiloCognome")
-        .textContent =
-        metadata.cognome || "-";
-
-
-      document
-        .getElementById("profiloTelefono")
-        .textContent =
-        metadata.telefono || "-";
-
-
-      document
-        .getElementById("profiloEmail")
-        .textContent =
-        user.email || "-";
-
-
-      nascondiTutto();
-
-
-      document
-        .getElementById("profilo")
-        .classList.remove("hidden");
-
-
-      vaiSu();
-
-    }
-
-
-    // =========================
-    // AREA UTENTE HEADER
-    // =========================
-
-    async function aggiornaAreaUtente() {
-
-
-      const {
-        data
-      } =
-        await window.supabaseClient.auth
-          .getUser();
-
-
-      const area =
-        document.getElementById(
-          "auth-area"
-        );
-
-
-      if (!data.user) {
-
-        area.innerHTML = `
-
-          <button onclick="mostraAccesso()">
-            👤 Accedi / Registrati
-          </button>
-
-        `;
-
-        return;
-
-      }
-
-
-      const metadata =
-        data.user.user_metadata || {};
-
-
-      const nome =
-        metadata.nome || "";
-
-
-      const cognome =
-        metadata.cognome || "";
-
-
-      const nomeCompleto =
-        (
-          nome + " " + cognome
-        ).trim();
-
-
-      area.innerHTML = `
-
-        <button onclick="mostraProfilo()">
-
-          👤 ${nomeCompleto || "Il mio profilo"}
+          Entra con SPID
 
         </button>
 
-      `;
 
-    }
+        <button
+          class="cie-button"
+          onclick="accessoNonAttivo('CIE')">
 
+          Entra con CIE
 
-    // =========================
-    // USCITA
-    // =========================
+        </button>
 
-    async function esci() {
+      </div>
 
 
-      await window.supabaseClient.auth.signOut();
+      <div class="identity-button-note">
 
+        🔒 L'accesso tramite SPID e CIE
+        sarà attivato dopo il completamento
+        delle procedure di abilitazione
+        del servizio da parte del Comune.
 
-      aggiornaAreaUtente();
+      </div>
 
 
-      nascondiTutto();
+      <div class="buttons">
 
+        <button
+          class="btn btn-secondary"
+          onclick="tornaHome()">
 
-      document
-        .getElementById("home")
-        .classList.remove("hidden");
+          ← Home
 
+        </button>
 
-      vaiSu();
+      </div>
 
-    }
 
+      <div class="official-info">
 
-    // =========================
-    // SEGNALAZIONE
-    // =========================
+        <strong>Accesso sicuro</strong><br>
 
-    async function mostraSegnalazione() {
+        L'accesso ai servizi è progettato
+        per utilizzare sistemi di identità
+        digitale riconosciuti dalla Pubblica
+        Amministrazione.
 
+      </div>
 
-      const {
-        data
-      } =
-        await window.supabaseClient.auth
-          .getUser();
+    </div>
 
+  </section>
 
-      if (!data.user) {
 
-        alert(
-          "Per inviare una segnalazione devi prima accedere o registrarti."
-        );
+  <!-- PROFILO -->
 
-        mostraAccesso();
+  <section
+    id="profilo"
+    class="hidden">
 
-        return;
+    <div class="form-box">
 
-      }
+      <h2>
+        👤 Il mio profilo
+      </h2>
 
+      <p class="form-description">
+        Dati associati alla tua identità digitale.
+      </p>
 
-      nascondiTutto();
 
+      <div class="profile-row">
 
-      document
-        .getElementById("segnalazione")
-        .classList.remove("hidden");
+        <span class="profile-label">
+          Nome
+        </span>
 
+        <span
+          id="profiloNome"
+          class="profile-value">
+          -
+        </span>
 
-      vaiSu();
+      </div>
 
-    }
 
+      <div class="profile-row">
 
-    // =========================
-    // INVIO SEGNALAZIONE
-    // =========================
+        <span class="profile-label">
+          Cognome
+        </span>
 
-    async function inviaSegnalazione() {
+        <span
+          id="profiloCognome"
+          class="profile-value">
+          -
+        </span>
 
+      </div>
 
-      const {
-        data
-      } =
-        await window.supabaseClient.auth
-          .getUser();
 
+      <div class="profile-row">
 
-      if (!data.user) {
+        <span class="profile-label">
+          Telefono
+        </span>
 
-        alert(
-          "Devi effettuare l'accesso."
-        );
+        <span
+          id="profiloTelefono"
+          class="profile-value">
+          -
+        </span>
 
-        mostraAccesso();
+      </div>
 
-        return;
 
-      }
+      <div class="profile-row">
 
+        <span class="profile-label">
+          Email
+        </span>
 
-      const categoria =
-        document
-          .getElementById("categoria")
-          .value;
+        <span
+          id="profiloEmail"
+          class="profile-value">
+          -
+        </span>
 
+      </div>
 
-      const zona =
-        document
-          .getElementById("zona")
-          .value
-          .trim();
 
+      <div class="buttons">
 
-      const descrizione =
-        document
-          .getElementById("descrizione")
-          .value
-          .trim();
+        <button
+          class="btn btn-secondary"
+          onclick="tornaHome()">
 
+          ← Home
 
-      const foto =
-        document
-          .getElementById("foto")
-          .files[0];
+        </button>
 
 
-      const successo =
-        document.getElementById(
-          "successo"
-        );
+        <button
+          class="btn btn-primary"
+          onclick="esci()">
 
+          🚪 Esci
 
-      successo.className =
-        "hidden";
+        </button>
 
+      </div>
 
-      if (
-        !categoria ||
-        !zona ||
-        !descrizione
-      ) {
+    </div>
 
-        alert(
-          "Compila tutti i campi obbligatori."
-        );
+  </section>
 
-        return;
 
-      }
+  <!-- SEGNALAZIONE -->
 
+  <section
+    id="segnalazione"
+    class="hidden">
 
-      /*
-        PER ORA la segnalazione NON viene
-        ancora salvata definitivamente nel database.
+    <div class="form-box">
 
-        Questa parte verrà collegata alla tabella
-        Supabase delle segnalazioni dopo aver
-        definito struttura, autorizzazioni e privacy
-        con il Comune/DPO.
-      */
+      <h2>
+        📝 Segnala un problema
+      </h2>
 
+      <p class="form-description">
+        Invia una segnalazione al Comune
+        relativa al territorio di Anoia.
+      </p>
 
-      const numero =
-        "ANOIA-" +
-        Date.now()
-          .toString()
-          .slice(-6);
 
+      <label for="categoria">
+        Tipo di problema
+      </label>
 
-      successo.innerHTML = `
+      <select id="categoria">
 
-        <strong>
-          ✅ Segnalazione registrata in modalità test!
-        </strong>
+        <option value="">
+          Seleziona una categoria
+        </option>
 
-        <br><br>
+        <option>
+          Illuminazione pubblica
+        </option>
 
-        Numero segnalazione:
-        <strong>${numero}</strong>
+        <option>
+          Strade e marciapiedi
+        </option>
 
-        <br>
+        <option>
+          Rifiuti
+        </option>
 
-        Categoria:
-        ${categoria}
+        <option>
+          Verde pubblico
+        </option>
 
-        <br>
+        <option>
+          Acqua e fognature
+        </option>
 
-        Zona:
-        ${zona}
+        <option>
+          Segnaletica
+        </option>
 
-        <br><br>
+        <option>
+          Decoro urbano
+        </option>
 
-        ⚠️ Questa è una versione di sviluppo:
-        la segnalazione non viene ancora trasmessa
-        al Comune.
+        <option>
+          Altro
+        </option>
 
-      `;
+      </select>
 
 
-      successo.className =
-        "success";
+      <label for="zona">
+        Zona / Via
+      </label>
 
+      <input
+        type="text"
+        id="zona"
+        placeholder="Es. Via Roma"
+      >
 
-      document
-        .getElementById("categoria")
-        .value = "";
 
+      <label for="descrizione">
+        Descrizione del problema
+      </label>
 
-      document
-        .getElementById("zona")
-        .value = "";
+      <textarea
+        id="descrizione"
+        placeholder="Descrivi il problema nel modo più chiaro possibile..."
+      ></textarea>
 
 
-      document
-        .getElementById("descrizione")
-        .value = "";
+      <label for="foto">
+        📷 Foto del problema
+      </label>
 
+      <input
+        type="file"
+        id="foto"
+        accept="image/*"
+      >
 
-      document
-        .getElementById("foto")
-        .value = "";
 
-    }
+      <div class="buttons">
 
+        <button
+          class="btn btn-secondary"
+          onclick="tornaHome()">
 
-    // =========================
-    // PRIVACY
-    // =========================
+          ← Indietro
 
-    function mostraPrivacy() {
+        </button>
 
-      nascondiTutto();
 
-      document
-        .getElementById("privacy")
-        .classList.remove("hidden");
+        <button
+          class="btn btn-primary"
+          onclick="inviaSegnalazione()">
 
-      vaiSu();
+          Invia segnalazione
 
-    }
+        </button>
 
+      </div>
 
-    // =========================
-    // HOME
-    // =========================
 
-    function tornaHome() {
+      <div
+        id="successo"
+        class="success hidden">
+      </div>
 
-      nascondiTutto();
+    </div>
 
-      document
-        .getElementById("home")
-        .classList.remove("hidden");
+  </section>
 
-      vaiSu();
 
-    }
+  <!-- PRIVACY -->
 
+  <section
+    id="privacy"
+    class="hidden">
 
-    // =========================
-    // AVVIO
-    // =========================
+    <div class="form-box">
 
-    document.addEventListener(
-      "DOMContentLoaded",
-      async function() {
+      <h2>
+        🔒 Privacy Policy
+      </h2>
 
-        await aggiornaAreaUtente();
+      <p class="form-description">
+        Informativa sul trattamento dei dati
+        personali nell'ambito del servizio
+        Anoia Civica.
+      </p>
 
-      }
+
+      <div class="privacy-box">
+
+
+        <h3>
+          1. Titolare del trattamento
+        </h3>
+
+        <p>
+
+          Il Titolare del trattamento dei dati
+          personali è il <strong>Comune di Anoia</strong>.
+
+          <br><br>
+
+          Sede:
+          <strong>
+            Piazza Cananzi, 89020 Anoia (RC)
+          </strong>
+
+          <br>
+
+          PEC:
+          <strong>
+            protocollo.anoia@asmepec.it
+          </strong>
+
+          <br>
+
+          Email:
+          <strong>
+            segreteria@comune.anoia.rc.it
+          </strong>
+
+        </p>
+
+
+        <h3>
+          2. Responsabile della Protezione dei Dati
+        </h3>
+
+        <p>
+
+          Il Responsabile della Protezione dei Dati
+          (RPD/DPO) indicato dal Comune è:
+
+          <br><br>
+
+          <strong>
+            ASMENET CALABRIA S.C.A.R.L.
+          </strong>
+
+          <br>
+
+          Email:
+          <strong>
+            asmenetcalabria@asmepec.it
+          </strong>
+
+        </p>
+
+
+        <h3>
+          3. Dati trattati
+        </h3>
+
+        <p>
+          Nell'ambito del servizio possono essere
+          trattati dati identificativi e di contatto
+          associati all'identità digitale dell'utente,
+          nonché i dati necessari alla gestione delle
+          segnalazioni inviate tramite la piattaforma.
+        </p>
+
+        <ul>
+
+          <li>
+            nome e cognome;
+          </li>
+
+          <li>
+            dati di contatto eventualmente disponibili;
+          </li>
+
+          <li>
+            dati necessari all'accesso tramite
+            identità digitale;
+          </li>
+
+          <li>
+            contenuto delle segnalazioni;
+          </li>
+
+          <li>
+            zona o indirizzo indicato nella segnalazione;
+          </li>
+
+          <li>
+            eventuali fotografie caricate dall'utente.
+          </li>
+
+        </ul>
+
+
+        <h3>
+          4. Finalità del trattamento
+        </h3>
+
+        <p>
+
+          I dati sono trattati per consentire
+          l'erogazione e la gestione del servizio,
+          ricevere e gestire le segnalazioni,
+          consentire eventuali comunicazioni
+          con il cittadino e adempiere agli obblighi
+          previsti dalla normativa applicabile.
+
+        </p>
+
+
+        <h3>
+          5. Base giuridica
+        </h3>
+
+        <p>
+
+          La base giuridica del trattamento sarà
+          individuata dal Comune in relazione alle
+          specifiche finalità del servizio e alla
+          normativa applicabile.
+
+          La presente informativa costituisce una
+          versione predisposta per la configurazione
+          del servizio e dovrà essere verificata e
+          approvata dal Comune e dal RPD/DPO prima
+          dell'attivazione pubblica.
+
+        </p>
+
+
+        <h3>
+          6. Conservazione dei dati
+        </h3>
+
+        <p>
+
+          I dati saranno conservati per il periodo
+          necessario alle finalità per cui sono stati
+          raccolti e secondo i tempi previsti dalla
+          normativa e dalle regole di conservazione
+          applicabili al Comune.
+
+          I tempi specifici di conservazione saranno
+          definiti dal Titolare del trattamento.
+
+        </p>
+
+
+        <h3>
+          7. Diritti dell'interessato
+        </h3>
+
+        <p>
+
+          L'interessato può esercitare i diritti
+          previsti dagli articoli 15 e seguenti del
+          Regolamento (UE) 2016/679, nei limiti e alle
+          condizioni previste dalla normativa.
+
+        </p>
+
+
+        <h3>
+          8. Contatti
+        </h3>
+
+        <p>
+
+          Per informazioni relative al trattamento
+          dei dati personali è possibile rivolgersi
+          al Comune di Anoia utilizzando i contatti
+          istituzionali sopra indicati.
+
+          <br><br>
+
+          Per le questioni relative alla protezione
+          dei dati è inoltre possibile contattare
+          il Responsabile della Protezione dei Dati
+          indicato dal Comune.
+
+        </p>
+
+
+        <h3>
+          9. Aggiornamenti
+        </h3>
+
+        <p>
+
+          La presente informativa potrà essere
+          aggiornata dal Comune in caso di modifiche
+          al servizio, alle modalità di trattamento
+          o alla normativa applicabile.
+
+        </p>
+
+      </div>
+
+
+      <div class="buttons">
+
+        <button
+          class="btn btn-secondary"
+          onclick="tornaHome()">
+
+          ← Home
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- FOOTER -->
+
+  <div class="footer">
+
+    <p>
+      © 2026 Anoia Civica
+    </p>
+
+    <p>
+      Progetto digitale per la comunità di Anoia
+    </p>
+
+    <button
+      onclick="mostraPrivacy()">
+
+      🔒 Privacy Policy
+
+    </button>
+
+  </div>
+
+</main>
+
+
+<!-- SUPABASE -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+<script>
+
+  const SUPABASE_URL =
+    "https://kndasakfesuypbtuejiw.supabase.co";
+
+  const SUPABASE_KEY =
+    "sb_publishable_K0Mtg-fPOEOcZ5J2bFABnw_r-MeP8yL";
+
+
+  window.supabaseClient =
+    window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
     );
 
 
-  </script>
+  /*
+    FUNZIONE GENERALE PER NASCONDERE
+    TUTTE LE SEZIONI
+  */
 
+  function nascondiSezioni() {
+
+    const sezioni = [
+      "home",
+      "accesso",
+      "profilo",
+      "segnalazione",
+      "privacy"
+    ];
+
+    sezioni.forEach(function(id) {
+
+      const elemento =
+        document.getElementById(id);
+
+      if (elemento) {
+        elemento.classList.add("hidden");
+      }
+
+    });
+
+  }
+
+
+  /*
+    HOME
+  */
+
+  function tornaHome() {
+
+    nascondiSezioni();
+
+    document
+      .getElementById("home")
+      .classList.remove("hidden");
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+
+  }
+
+
+  /*
+    ACCESSO
+  */
+
+  function mostraAccesso() {
+
+    nascondiSezioni();
+
+    document
+      .getElementById("accesso")
+      .classList.remove("hidden");
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+
+  }
+
+
+  /*
+    SPID / CIE
+  */
+
+  function accessoNonAttivo(tipo) {
+
+    alert(
+      "L'accesso tramite " +
+      tipo +
+      " sarà disponibile dopo il completamento " +
+      "delle procedure di abilitazione del servizio."
+    );
+
+  }
+
+
+  /*
+    PROFILO
+  */
+
+  async function mostraProfilo() {
+
+    nascondiSezioni();
+
+    document
+      .getElementById("profilo")
+      .classList.remove("hidden");
+
+
+    const {
+      data: {
+        user
+      }
+    } =
+      await window.supabaseClient.auth.getUser();
+
+
+    if (!user) {
+
+      document.getElementById(
+        "profiloNome"
+      ).textContent = "-";
+
+      document.getElementById(
+        "profiloCognome"
+      ).textContent = "-";
+
+      document.getElementById(
+        "profiloTelefono"
+      ).textContent = "-";
+
+      document.getElementById(
+        "profiloEmail"
+      ).textContent = "-";
+
+      return;
+    }
+
+
+    document.getElementById(
+      "profiloEmail"
+    ).textContent =
+      user.email || "-";
+
+
+    const {
+      data: profile
+    } =
+      await window.supabaseClient
+        .from("profiles")
+        .select(
+          "nome,cognome,telefono,email"
+        )
+        .eq("id", user.id)
+        .maybeSingle();
+
+
+    if (profile) {
+
+      document.getElementById(
+        "profiloNome"
+      ).textContent =
+        profile.nome || "-";
+
+
+      document.getElementById(
+        "profiloCognome"
+      ).textContent =
+        profile.cognome || "-";
+
+
+      document.getElementById(
+        "profiloTelefono"
+      ).textContent =
+        profile.telefono || "-";
+
+    }
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+
+  }
+
+
+  /*
+    LOGOUT
+  */
+
+  async function esci() {
+
+    await window.supabaseClient.auth.signOut();
+
+    tornaHome();
+
+    aggiornaAreaAccesso();
+
+  }
+
+
+  /*
+    AREA ACCESSO HEADER
+  */
+
+  async function aggiornaAreaAccesso() {
+
+    const {
+      data: {
+        user
+      }
+    } =
+      await window.supabaseClient.auth.getUser();
+
+
+    const area =
+      document.getElementById(
+        "auth-area"
+      );
+
+
+    if (user) {
+
+      area.innerHTML = `
+        <button
+          class="profile-top-button"
+          onclick="mostraProfilo()">
+          👤 Il mio profilo
+        </button>
+      `;
+
+    } else {
+
+      area.innerHTML = `
+        <button
+          class="profile-top-button"
+          onclick="mostraAccesso()">
+          👤 Accedi
+        </button>
+      `;
+
+    }
+
+  }
+
+
+  /*
+    SEGNALAZIONE
+  */
+
+  function mostraSegnalazione() {
+
+    nascondiSezioni();
+
+    document
+      .getElementById("segnalazione")
+      .classList.remove("hidden");
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+
+  }
+
+
+  /*
+    INVIO SEGNALAZIONE
+  */
+
+  async function inviaSegnalazione() {
+
+    const categoria =
+      document.getElementById(
+        "categoria"
+      ).value;
+
+    const zona =
+      document.getElementById(
+        "zona"
+      ).value.trim();
+
+    const descrizione =
+      document.getElementById(
+        "descrizione"
+      ).value.trim();
+
+
+    const successo =
+      document.getElementById(
+        "successo"
+      );
+
+
+    successo.classList.add("hidden");
+
+
+    if (
+      !categoria ||
+      !zona ||
+      !descrizione
+    ) {
+
+      alert(
+        "Compila tutti i campi obbligatori."
+      );
+
+      return;
+
+    }
+
+
+    const {
+      data: {
+        user
+      }
+    } =
+      await window.supabaseClient.auth.getUser();
+
+
+    if (!user) {
+
+      alert(
+        "Per inviare una segnalazione è necessario accedere con l'identità digitale."
+      );
+
+      mostraAccesso();
+
+      return;
+
+    }
+
+
+    const numero =
+      "ANOIA-" +
+      Date.now()
+        .toString()
+        .slice(-6);
+
+
+    successo.innerHTML =
+      "<strong>✅ Segnalazione predisposta!</strong><br><br>" +
+      "Numero segnalazione: <strong>" +
+      numero +
+      "</strong><br>" +
+      "Categoria: " +
+      categoria +
+      "<br>" +
+      "Zona: " +
+      zona +
+      "<br><br>" +
+      "La registrazione definitiva della segnalazione " +
+      "sarà collegata al sistema comunale di gestione " +
+      "quando il servizio sarà attivato.";
+
+
+    successo.classList.remove("hidden");
+
+  }
+
+
+  /*
+    PRIVACY
+  */
+
+  function mostraPrivacy() {
+
+    nascondiSezioni();
+
+    document
+      .getElementById("privacy")
+      .classList.remove("hidden");
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+
+  }
+
+
+  /*
+    AVVIO
+  */
+
+  document.addEventListener(
+    "DOMContentLoaded",
+    function() {
+
+      aggiornaAreaAccesso();
+
+    }
+  );
+
+
+</script>
 
 </body>
 </html>
