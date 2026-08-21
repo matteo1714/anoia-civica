@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anoia Civica</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f7f5;
+      color: #1f2937;
+    }
+
+    header {
+      background: #087443;
+      color: white;
+      padding: 22px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 30px;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 15px;
+      opacity: 0.9;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 25px 18px 40px;
+    }
+
+    .welcome {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .welcome h2 {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .welcome p {
+      color: #6b7280;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 24px 18px;
+      text-align: center;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+      cursor: pointer;
+      transition: 0.2s;
+      border: none;
+      font: inherit;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    }
+
+    .icon {
+      font-size: 38px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      margin-bottom: 6px;
+      color: #087443;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: #6b7280;
+      line-height: 1.4;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 35px;
+      color: #6b7280;
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 27px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .welcome h2 {
+        font-size: 21px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>🏛️ Anoia Civica</h1>
+    <p>Il Comune e i cittadini, insieme.</p>
+  </header>
+
+  <main class="container">
+
+    <section class="welcome">
+      <h2>Benvenuto in Anoia Civica</h2>
+      <p>Partecipa, segnala, proponi e resta informato.</p>
+    </section>
+
+    <section class="grid">
+
+      <button class="card">
+        <div class="icon">📝</div>
+        <h3>Segnala un problema</h3>
+        <p>Segnala buche, illuminazione, rifiuti, verde pubblico e altri problemi.</p>
+      </button>
+
+      <button class="card">
+        <div class="icon">💡</div>
+        <h3>Proponi un'idea</h3>
+        <p>Condividi una proposta per migliorare Anoia.</p>
+      </button>
+
+      <button class="card">
+        <div class="icon">📢</div>
+        <h3>Avvisi</h3>
+        <p>Consulta le comunicazioni e gli avvisi del Comune.</p>
+      </button>
+
+      <button class="card">
+        <div class="icon">📅</div>
+        <h3>Eventi</h3>
+        <p>Scopri eventi, manifestazioni e iniziative della comunità.</p>
+      </button>
+
+      <button class="card">
+        <div class="icon">📊</div>
+        <h3>Sondaggi</h3>
+        <p>Esprimi la tua opinione sulle iniziative per Anoia.</p>
+      </button>
+
+      <button class="card">
+        <div class="icon">👤</div>
+        <h3>Le mie segnalazioni</h3>
+        <p>Controlla lo stato delle segnalazioni che hai inviato.</p>
+      </button>
+
+    </section>
+
+    <div class="footer">
+      <p>© 2026 Anoia Civica</p>
+      <p>Progetto digitale per la comunità di Anoia</p>
+    </div>
+
+  </main>
+
+</body>
+</html>
