@@ -75,6 +75,11 @@
     }
 
     .brand {
+      font-family:
+        "Segoe UI",
+        Inter,
+        Arial,
+        sans-serif;
       font-weight: 700;
       letter-spacing: -0.6px;
       font-size: 32px;
@@ -355,6 +360,83 @@
       line-height: 1.6;
     }
 
+    .info {
+      background: var(--azzurro);
+      border: 1px solid #cfe0ec;
+      color: #31536e;
+      padding: 15px;
+      border-radius: 12px;
+      margin-top: 18px;
+      line-height: 1.6;
+    }
+
+    .report-list {
+      display: grid;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .report-card {
+      background: #fafcfd;
+      border: 1px solid #dfe7ec;
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .report-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .report-number {
+      color: var(--blu-scuro);
+      font-weight: 800;
+      font-size: 17px;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #eaf3fa;
+      color: var(--blu-scuro);
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .report-row {
+      margin-top: 8px;
+      color: #4b5d6d;
+      font-size: 14px;
+    }
+
+    .report-row strong {
+      color: var(--testo);
+    }
+
+    .report-photo {
+      width: 100%;
+      max-height: 320px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-top: 14px;
+      border: 1px solid #dce5eb;
+    }
+
+    .empty-state {
+      text-align: center;
+      background: #fafcfd;
+      border: 1px dashed #cbd8e1;
+      border-radius: 14px;
+      padding: 30px 20px;
+      color: var(--secondario);
+      margin-top: 20px;
+    }
+
     .privacy-box {
       max-height: 520px;
       overflow-y: auto;
@@ -417,12 +499,6 @@
       line-height: 1.6;
     }
 
-    .file-note {
-      color: var(--secondario);
-      font-size: 12px;
-      margin-top: 6px;
-    }
-
     @media (max-width: 650px) {
       .brand {
         font-size: 28px;
@@ -447,6 +523,11 @@
 
       .profile-value {
         text-align: left;
+      }
+
+      .report-header {
+        flex-direction: column;
+        align-items: flex-start;
       }
     }
   </style>
@@ -508,6 +589,23 @@
           Segnala buche, illuminazione,
           rifiuti, verde pubblico e altri
           problemi del territorio.
+        </p>
+
+      </button>
+
+      <button
+        class="card"
+        onclick="mostraMieSegnalazioni()">
+
+        <div class="icon">📋</div>
+
+        <h3>
+          Le mie segnalazioni
+        </h3>
+
+        <p>
+          Consulta le segnalazioni che hai
+          inviato e verifica il relativo stato.
         </p>
 
       </button>
@@ -633,15 +731,20 @@
 
       <div class="identity-button-note">
 
-        🔒 L'integrazione reale con SPID e CIE
-        richiede il completamento della configurazione
-        del relativo Service Provider / Identity Provider
-        e delle procedure previste per il Comune.
+        🔒 L'accesso tramite SPID e CIE
+        sarà attivato dopo il completamento
+        dell'integrazione con un sistema
+        di identità digitale/Identity Provider
+        autorizzato.
 
         <br><br>
 
-        I pulsanti presenti in questa versione
-        <strong>non simulano un'autenticazione riuscita</strong>.
+        <strong>
+          I pulsanti presenti in questa versione
+          sono solo interfaccia tecnica e non
+          effettuano ancora un'autenticazione SPID
+          o CIE reale.
+        </strong>
 
       </div>
 
@@ -661,10 +764,10 @@
 
         <strong>Accesso sicuro</strong><br>
 
-        L'accesso ai servizi è progettato
-        per utilizzare sistemi di identità
-        digitale riconosciuti dalla Pubblica
-        Amministrazione.
+        L'integrazione definitiva dell'identità
+        digitale dovrà essere configurata e
+        verificata dal Comune prima dell'attivazione
+        pubblica del servizio.
 
       </div>
 
@@ -839,7 +942,6 @@
         type="text"
         id="zona"
         placeholder="Es. Via Roma"
-        maxlength="200"
       >
 
       <label for="descrizione">
@@ -849,7 +951,6 @@
       <textarea
         id="descrizione"
         placeholder="Descrivi il problema nel modo più chiaro possibile..."
-        maxlength="5000"
       ></textarea>
 
       <label for="foto">
@@ -862,8 +963,9 @@
         accept="image/*"
       >
 
-      <div class="file-note">
-        Puoi allegare una fotografia del problema.
+      <div class="info">
+        La fotografia è facoltativa. Per questa versione
+        tecnica sono consentite immagini fino a 5 MB.
       </div>
 
       <div class="buttons">
@@ -895,6 +997,52 @@
       <div
         id="erroreSegnalazione"
         class="error hidden">
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- LE MIE SEGNALAZIONI -->
+
+  <section
+    id="mie-segnalazioni"
+    class="hidden">
+
+    <div class="form-box">
+
+      <h2>
+        📋 Le mie segnalazioni
+      </h2>
+
+      <p class="form-description">
+        Qui puoi consultare le segnalazioni
+        associate al tuo account.
+      </p>
+
+      <div
+        id="listaSegnalazioni">
+      </div>
+
+      <div class="buttons">
+
+        <button
+          class="btn btn-secondary"
+          onclick="tornaHome()">
+
+          ← Home
+
+        </button>
+
+        <button
+          class="btn btn-primary"
+          onclick="caricaMieSegnalazioni()">
+
+          🔄 Aggiorna
+
+        </button>
+
       </div>
 
     </div>
@@ -1179,7 +1327,8 @@
 
 
   /*
-    NASCONDE TUTTE LE SEZIONI
+    FUNZIONE GENERALE PER NASCONDERE
+    TUTTE LE SEZIONI
   */
 
   function nascondiSezioni() {
@@ -1189,6 +1338,7 @@
       "accesso",
       "profilo",
       "segnalazione",
+      "mie-segnalazioni",
       "privacy"
     ];
 
@@ -1253,12 +1403,10 @@
   function accessoNonAttivo(tipo) {
 
     alert(
-      "L'integrazione reale con " +
+      "L'integrazione reale di " +
       tipo +
-      " deve essere completata tramite " +
-      "il relativo sistema di identità digitale " +
-      "e la configurazione del Service Provider. " +
-      "Questo pulsante non simula un accesso riuscito."
+      " non è ancora attiva. " +
+      "Il pulsante è attualmente solo un'interfaccia tecnica."
     );
 
   }
@@ -1275,6 +1423,11 @@
     document
       .getElementById("profilo")
       .classList.remove("hidden");
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
 
 
     const {
@@ -1334,6 +1487,8 @@
         error
       );
 
+      return;
+
     }
 
 
@@ -1344,31 +1499,27 @@
       ).textContent =
         profile.nome || "-";
 
+
       document.getElementById(
         "profiloCognome"
       ).textContent =
         profile.cognome || "-";
+
 
       document.getElementById(
         "profiloTelefono"
       ).textContent =
         profile.telefono || "-";
 
-      if (profile.email) {
 
-        document.getElementById(
-          "profiloEmail"
-        ).textContent =
-          profile.email;
-
-      }
+      document.getElementById(
+        "profiloEmail"
+      ).textContent =
+        profile.email ||
+        user.email ||
+        "-";
 
     }
-
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
-    });
 
   }
 
@@ -1437,28 +1588,7 @@
     SEGNALAZIONE
   */
 
-  async function mostraSegnalazione() {
-
-    const {
-      data: {
-        user
-      }
-    } =
-      await window.supabaseClient.auth.getUser();
-
-
-    if (!user) {
-
-      alert(
-        "Per inviare una segnalazione devi prima accedere."
-      );
-
-      mostraAccesso();
-
-      return;
-
-    }
-
+  function mostraSegnalazione() {
 
     nascondiSezioni();
 
@@ -1466,16 +1596,13 @@
       .getElementById("segnalazione")
       .classList.remove("hidden");
 
-
     document
       .getElementById("successo")
       .classList.add("hidden");
 
-
     document
       .getElementById("erroreSegnalazione")
       .classList.add("hidden");
-
 
     window.scrollTo({
       top: 0,
@@ -1503,7 +1630,7 @@
 
 
   /*
-    INVIO SEGNALAZIONE REALE
+    INVIO SEGNALAZIONE
   */
 
   async function inviaSegnalazione() {
@@ -1527,6 +1654,13 @@
       document.getElementById(
         "foto"
       );
+
+    const foto =
+      fotoInput.files &&
+      fotoInput.files.length > 0
+        ? fotoInput.files[0]
+        : null;
+
 
     const successo =
       document.getElementById(
@@ -1558,11 +1692,9 @@
       !descrizione
     ) {
 
-      errore.innerHTML =
-        "<strong>Attenzione</strong><br>" +
-        "Compila tutti i campi obbligatori.";
-
-      errore.classList.remove("hidden");
+      alert(
+        "Compila tutti i campi obbligatori."
+      );
 
       return;
 
@@ -1570,24 +1702,70 @@
 
 
     /*
-      UTENTE AUTENTICATO
+      LIMITE FOTO
+      5 MB
+    */
+
+    if (foto) {
+
+      const dimensioneMassima =
+        5 * 1024 * 1024;
+
+      if (
+        foto.size >
+        dimensioneMassima
+      ) {
+
+        errore.innerHTML =
+          "<strong>❌ Fotografia troppo grande.</strong><br><br>" +
+          "La dimensione massima consentita " +
+          "in questa versione tecnica è di 5 MB.";
+
+        errore.classList.remove("hidden");
+
+        return;
+
+      }
+
+
+      if (
+        !foto.type.startsWith("image/")
+      ) {
+
+        errore.innerHTML =
+          "<strong>❌ File non valido.</strong><br><br>" +
+          "Seleziona una fotografia.";
+
+        errore.classList.remove("hidden");
+
+        return;
+
+      }
+
+    }
+
+
+    /*
+      CONTROLLO UTENTE
     */
 
     const {
       data: {
         user
-      }
+      },
+      error: userError
     } =
       await window.supabaseClient.auth.getUser();
 
 
-    if (!user) {
+    if (
+      userError ||
+      !user
+    ) {
 
-      errore.innerHTML =
-        "<strong>Accesso richiesto</strong><br>" +
-        "Per inviare una segnalazione devi essere autenticato.";
-
-      errore.classList.remove("hidden");
+      alert(
+        "Per inviare una segnalazione è necessario accedere."
+      );
 
       mostraAccesso();
 
@@ -1597,161 +1775,70 @@
 
 
     /*
-      DISABILITA PULSANTE
+      BLOCCA IL PULSANTE
     */
 
     pulsante.disabled = true;
-    pulsante.textContent = "Invio in corso...";
+
+    pulsante.textContent =
+      "Invio in corso...";
 
 
-    let segnalazioneInserita = null;
+    let percorsoFoto = null;
+    let urlFoto = null;
 
 
     try {
 
       /*
-        GENERIAMO IL NUMERO
+        UPLOAD FOTO
       */
 
-      const numero =
-        generaNumeroSegnalazione();
-
-
-      /*
-        INSERIMENTO DATABASE
-      */
-
-      const {
-        data,
-        error
-      } =
-        await window.supabaseClient
-          .from("segnalazioni")
-          .insert({
-
-            numero: numero,
-
-            user_id: user.id,
-
-            categoria: categoria,
-
-            zona: zona,
-
-            descrizione: descrizione,
-
-            stato: "Nuova"
-
-          })
-          .select()
-          .single();
-
-
-      if (error) {
-
-        throw new Error(
-          "Errore durante il salvataggio della segnalazione: " +
-          error.message
-        );
-
-      }
-
-
-      segnalazioneInserita = data;
-
-
-      /*
-        FOTO
-      */
-
-      if (
-        fotoInput.files &&
-        fotoInput.files.length > 0
-      ) {
-
-        const file =
-          fotoInput.files[0];
-
-
-        /*
-          CONTROLLO TIPO
-        */
-
-        if (
-          !file.type.startsWith("image/")
-        ) {
-
-          throw new Error(
-            "Il file selezionato non è un'immagine."
-          );
-
-        }
-
-
-        /*
-          LIMITE PRECAUZIONALE
-          10 MB
-        */
-
-        const dimensioneMassima =
-          10 * 1024 * 1024;
-
-
-        if (
-          file.size > dimensioneMassima
-        ) {
-
-          throw new Error(
-            "La fotografia supera il limite di 10 MB."
-          );
-
-        }
-
-
-        /*
-          ESTENSIONE
-        */
-
-        const nomeOriginale =
-          file.name;
-
+      if (foto) {
 
         const estensione =
-          nomeOriginale.includes(".")
-            ? nomeOriginale
+          foto.name.includes(".")
+            ? foto.name
                 .split(".")
                 .pop()
                 .toLowerCase()
             : "jpg";
 
 
-        /*
-          PERCORSO STORAGE
+        const nomeFile =
+          Date.now() +
+          "-" +
+          crypto.randomUUID() +
+          "." +
+          estensione;
 
-          user_id/
-          id_segnalazione/
-          fotografia.estensione
+
+        /*
+          La cartella principale è l'UUID
+          dell'utente.
+
+          Questo è compatibile con la policy
+          Storage già configurata.
         */
 
-        const percorso =
+        percorsoFoto =
           user.id +
           "/" +
-          segnalazioneInserita.id +
-          "/foto." +
-          estensione;
+          nomeFile;
 
 
         const {
           error: uploadError
         } =
-          await window.supabaseClient
-            .storage
+          await window.supabaseClient.storage
             .from("segnalazioni")
             .upload(
-              percorso,
-              file,
+              percorsoFoto,
+              foto,
               {
-                contentType: file.type,
-                upsert: false
+                cacheControl: "3600",
+                upsert: false,
+                contentType: foto.type
               }
             );
 
@@ -1759,7 +1846,7 @@
         if (uploadError) {
 
           throw new Error(
-            "La segnalazione è stata creata, ma il caricamento della fotografia non è riuscito: " +
+            "Errore durante il caricamento della fotografia: " +
             uploadError.message
           );
 
@@ -1767,38 +1854,101 @@
 
 
         /*
-          SALVIAMO IL PERCORSO
-          DEL FILE NEL DATABASE
+          Il bucket è pubblico.
+
+          Generiamo quindi l'URL pubblico
+          e lo salviamo in foto_url.
         */
 
         const {
-          error: updateError
+          data: publicUrlData
         } =
-          await window.supabaseClient
+          window.supabaseClient.storage
             .from("segnalazioni")
-            .update({
-
-              foto_url: percorso
-
-            })
-            .eq(
-              "id",
-              segnalazioneInserita.id
-            )
-            .eq(
-              "user_id",
-              user.id
+            .getPublicUrl(
+              percorsoFoto
             );
 
 
-        if (updateError) {
+        urlFoto =
+          publicUrlData &&
+          publicUrlData.publicUrl
+            ? publicUrlData.publicUrl
+            : null;
+
+
+        if (!urlFoto) {
 
           throw new Error(
-            "La segnalazione è stata salvata ma non è stato possibile associare la fotografia: " +
-            updateError.message
+            "La fotografia è stata caricata, " +
+            "ma non è stato possibile generare " +
+            "il riferimento alla fotografia."
           );
 
         }
+
+      }
+
+
+      /*
+        GENERA NUMERO
+      */
+
+      const numero =
+        generaNumeroSegnalazione();
+
+
+      /*
+        SALVA SEGNALAZIONE
+      */
+
+      const {
+        data: nuovaSegnalazione,
+        error: insertError
+      } =
+        await window.supabaseClient
+          .from("segnalazioni")
+          .insert([
+            {
+              numero: numero,
+              user_id: user.id,
+              categoria: categoria,
+              zona: zona,
+              descrizione: descrizione,
+              foto_url: urlFoto,
+              stato: "Nuova"
+            }
+          ])
+          .select(
+            "id,numero,categoria,zona,descrizione,foto_url,stato,created_at,user_id"
+          )
+          .single();
+
+
+      if (insertError) {
+
+        /*
+          Se il record non viene salvato,
+          proviamo a rimuovere la fotografia
+          appena caricata per evitare file
+          inutilizzati nello Storage.
+        */
+
+        if (percorsoFoto) {
+
+          await window.supabaseClient.storage
+            .from("segnalazioni")
+            .remove([
+              percorsoFoto
+            ]);
+
+        }
+
+
+        throw new Error(
+          "Errore durante il salvataggio della segnalazione: " +
+          insertError.message
+        );
 
       }
 
@@ -1809,23 +1959,23 @@
 
       successo.innerHTML =
         "<strong>✅ Segnalazione inviata correttamente!</strong><br><br>" +
-
-        "Numero segnalazione: " +
-        "<strong>" +
-        segnalazioneInserita.numero +
+        "Numero segnalazione: <strong>" +
+        nuovaSegnalazione.numero +
         "</strong><br>" +
-
         "Categoria: " +
-        categoria +
+        nuovaSegnalazione.categoria +
         "<br>" +
-
         "Zona: " +
-        zona +
+        nuovaSegnalazione.zona +
         "<br>" +
-
-        "Stato: " +
-        "<strong>Nuova</strong><br><br>" +
-
+        "Stato: <strong>" +
+        nuovaSegnalazione.stato +
+        "</strong><br><br>" +
+        (
+          nuovaSegnalazione.foto_url
+            ? "📷 Fotografia allegata correttamente.<br><br>"
+            : ""
+        ) +
         "La segnalazione è stata registrata nel sistema.";
 
 
@@ -1833,7 +1983,7 @@
 
 
       /*
-        RESET FORM
+        PULISCE IL FORM
       */
 
       document.getElementById(
@@ -1856,28 +2006,20 @@
     } catch (error) {
 
       console.error(
-        "Errore segnalazione:",
+        "Errore invio segnalazione:",
         error
       );
 
 
       errore.innerHTML =
         "<strong>❌ Non è stato possibile completare l'operazione.</strong><br><br>" +
-        error.message;
+        escapeHtml(
+          error.message ||
+          "Errore sconosciuto."
+        );
 
 
       errore.classList.remove("hidden");
-
-
-      /*
-        NOTA:
-
-        Se il record è stato creato ma il caricamento
-        della foto fallisce, il record rimane nel database.
-
-        Questo comportamento verrà migliorato successivamente
-        con una gestione transazionale/server-side più robusta.
-      */
 
     } finally {
 
@@ -1887,6 +2029,264 @@
         "Invia segnalazione";
 
     }
+
+  }
+
+
+  /*
+    LE MIE SEGNALAZIONI
+  */
+
+  async function mostraMieSegnalazioni() {
+
+    nascondiSezioni();
+
+    document
+      .getElementById("mie-segnalazioni")
+      .classList.remove("hidden");
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+
+    await caricaMieSegnalazioni();
+
+  }
+
+
+  /*
+    CARICA SOLO LE SEGNALAZIONI DELL'UTENTE
+  */
+
+  async function caricaMieSegnalazioni() {
+
+    const contenitore =
+      document.getElementById(
+        "listaSegnalazioni"
+      );
+
+
+    contenitore.innerHTML =
+      '<div class="info">🔄 Caricamento segnalazioni...</div>';
+
+
+    const {
+      data: {
+        user
+      }
+    } =
+      await window.supabaseClient.auth.getUser();
+
+
+    if (!user) {
+
+      contenitore.innerHTML =
+        '<div class="empty-state">' +
+        '🔐 Devi essere autenticato per visualizzare le tue segnalazioni.' +
+        '</div>';
+
+      return;
+
+    }
+
+
+    /*
+      Grazie alla RLS, questa query
+      può restituire soltanto le righe
+      appartenenti all'utente.
+    */
+
+    const {
+      data: segnalazioni,
+      error
+    } =
+      await window.supabaseClient
+        .from("segnalazioni")
+        .select(
+          "id,numero,categoria,zona,descrizione,foto_url,stato,created_at,user_id"
+        )
+        .eq(
+          "user_id",
+          user.id
+        )
+        .order(
+          "created_at",
+          {
+            ascending: false
+          }
+        );
+
+
+    if (error) {
+
+      console.error(
+        "Errore caricamento segnalazioni:",
+        error
+      );
+
+
+      contenitore.innerHTML =
+        '<div class="error">' +
+        "<strong>❌ Errore durante il caricamento.</strong><br><br>" +
+        escapeHtml(error.message) +
+        "</div>";
+
+      return;
+
+    }
+
+
+    if (
+      !segnalazioni ||
+      segnalazioni.length === 0
+    ) {
+
+      contenitore.innerHTML =
+        '<div class="empty-state">' +
+        '<div style="font-size:40px;margin-bottom:10px;">📋</div>' +
+        "<strong>Nessuna segnalazione presente.</strong><br>" +
+        "Le segnalazioni che invierai compariranno qui." +
+        "</div>";
+
+      return;
+
+    }
+
+
+    let html = "";
+
+    segnalazioni.forEach(
+      function(segnalazione) {
+
+        const data =
+          segnalazione.created_at
+            ? new Date(
+                segnalazione.created_at
+              ).toLocaleString(
+                "it-IT"
+              )
+            : "-";
+
+
+        html += `
+          <article class="report-card">
+
+            <div class="report-header">
+
+              <div class="report-number">
+                ${escapeHtml(
+                  segnalazione.numero ||
+                  "-"
+                )}
+              </div>
+
+              <span class="status">
+                ${escapeHtml(
+                  segnalazione.stato ||
+                  "Nuova"
+                )}
+              </span>
+
+            </div>
+
+            <div class="report-row">
+              <strong>Categoria:</strong>
+              ${escapeHtml(
+                segnalazione.categoria ||
+                "-"
+              )}
+            </div>
+
+            <div class="report-row">
+              <strong>Zona / Via:</strong>
+              ${escapeHtml(
+                segnalazione.zona ||
+                "-"
+              )}
+            </div>
+
+            <div class="report-row">
+              <strong>Descrizione:</strong>
+              ${escapeHtml(
+                segnalazione.descrizione ||
+                "-"
+              )}
+            </div>
+
+            <div class="report-row">
+              <strong>Data:</strong>
+              ${escapeHtml(data)}
+            </div>
+
+            ${
+              segnalazione.foto_url
+                ? `
+                  <img
+                    class="report-photo"
+                    src="${escapeAttribute(
+                      segnalazione.foto_url
+                    )}"
+                    alt="Fotografia allegata alla segnalazione"
+                    loading="lazy"
+                  >
+                `
+                : ""
+            }
+
+          </article>
+        `;
+
+      }
+    );
+
+
+    contenitore.innerHTML =
+      '<div class="report-list">' +
+      html +
+      "</div>";
+
+  }
+
+
+  /*
+    SICUREZZA HTML
+  */
+
+  function escapeHtml(value) {
+
+    return String(value)
+      .replace(
+        /&/g,
+        "&amp;"
+      )
+      .replace(
+        /</g,
+        "&lt;"
+      )
+      .replace(
+        />/g,
+        "&gt;"
+      )
+      .replace(
+        /"/g,
+        "&quot;"
+      )
+      .replace(
+        /'/g,
+        "&#039;"
+      );
+
+  }
+
+
+  /*
+    SICUREZZA ATTRIBUTI
+  */
+
+  function escapeAttribute(value) {
+
+    return escapeHtml(value);
 
   }
 
@@ -1917,6 +2317,19 @@
 
   document.addEventListener(
     "DOMContentLoaded",
+    function() {
+
+      aggiornaAreaAccesso();
+
+    }
+  );
+
+
+  /*
+    AGGIORNAMENTO SESSIONE
+  */
+
+  window.supabaseClient.auth.onAuthStateChange(
     function() {
 
       aggiornaAreaAccesso();
