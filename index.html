@@ -141,13 +141,28 @@ textarea{min-height:130px;resize:vertical}
 .empty{text-align:center;padding:30px;color:var(--secondario);background:#f8fafc;border-radius:12px}
 
 @media(max-width:760px){
-.header-inner{flex-direction:column;text-align:center}.brand-area{justify-content:center}
-.grid{grid-template-columns:1fr}.admin-tabs{grid-template-columns:repeat(2,1fr)}
+.header-inner{flex-direction:column;text-align:center}
+.brand-area{justify-content:center}
+#auth-area{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:6px;
+flex-wrap:nowrap
+}
+.grid{grid-template-columns:1fr}
+.admin-tabs{grid-template-columns:repeat(2,1fr)}
 .stats{grid-template-columns:repeat(2,1fr)}
 }
+
 @media(max-width:500px){
-.brand{font-size:24px}.logo-wrap{width:58px;height:58px}.logo-wrap img{width:49px;height:49px}
-.form-box{padding:20px}.buttons{flex-direction:column}.profile-row{flex-direction:column;gap:4px}.profile-value{text-align:left}
+.brand{font-size:24px}
+.logo-wrap{width:58px;height:58px}
+.logo-wrap img{width:49px;height:49px}
+.form-box{padding:20px}
+.buttons{flex-direction:column}
+.profile-row{flex-direction:column;gap:4px}
+.profile-value{text-align:left}
 }
 </style>
 </head>
