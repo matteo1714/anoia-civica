@@ -390,7 +390,7 @@ const user=await getUser(),area=document.getElementById("auth-area");
 if(user){
 const admin=await isAdmin();
 area.innerHTML='<button class="profile-top-button" onclick="mostraProfilo()">👤 Il mio profilo</button>'+
-(admin?'<button class="profile-top-button" style="margin-left:6px" onclick="mostraAdmin()">🛠️ Amministrazione</button>':"")
+(admin?'<button class="profile-top-button" style="margin-left:6px" onclick="mostraAdmin()">🏛️ Amministrazione</button>':"")
 }else area.innerHTML='<button class="profile-top-button" onclick="mostraAccesso()">👤 Accedi</button>'
 }
 
