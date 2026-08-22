@@ -8,416 +8,136 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --blu:#155a96;
-  --blu-scuro:#092f50;
-  --blu-hover:#0f4b7d;
-  --azzurro:#edf5fb;
-  --sfondo:#f4f7fa;
-  --testo:#243447;
-  --secondario:#667788;
-  --bianco:#fff;
-  --bordo:#d8e1e8;
-  --verde:#087f5b;
-  --rosso:#b42318;
-  --giallo:#b7791f;
-  --ombra:0 5px 22px rgba(11,53,88,.09);
+--blu:#155a96;
+--blu-scuro:#082f50;
+--blu-hover:#0f4b7d;
+--azzurro:#edf5fb;
+--sfondo:#f4f7fa;
+--testo:#243447;
+--secondario:#667788;
+--bianco:#fff;
+--bordo:#d8e1e8;
+--verde:#087f5b;
+--rosso:#b42318;
+--ombra:0 6px 25px rgba(8,47,80,.09)
 }
 html{scroll-behavior:smooth}
-body{
-  font-family:Montserrat,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
-  background:var(--sfondo);
-  color:var(--testo);
-  line-height:1.5;
-}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-.hidden{display:none!important}
+body{font-family:Montserrat,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:var(--sfondo);color:var(--testo);line-height:1.5}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}
 
 header{
-  background:linear-gradient(135deg,#082d4d,#155a96);
-  color:#fff;
-  padding:22px 18px 25px;
-  box-shadow:0 3px 16px rgba(11,53,88,.2);
+background:linear-gradient(135deg,#062b49 0%,#155a96 100%);
+color:#fff;padding:20px 18px 23px;
+box-shadow:0 4px 18px rgba(8,47,80,.22)
 }
-.header-inner{
-  max-width:1050px;
-  margin:auto;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
-}
+.header-inner{max-width:1050px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .brand-area{display:flex;align-items:center;gap:15px}
 .logo-wrap{
-  width:68px;height:68px;
-  background:#fff;
-  border-radius:14px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  overflow:hidden;
-  flex:none;
-  box-shadow:0 3px 12px rgba(0,0,0,.15);
+width:70px;height:70px;background:#fff;border-radius:14px;
+display:flex;align-items:center;justify-content:center;overflow:hidden;
+flex:none;box-shadow:0 4px 14px rgba(0,0,0,.17);border:2px solid rgba(255,255,255,.8)
 }
-.logo-wrap img{
-  width:58px;height:58px;
-  object-fit:contain;
-}
-.logo-fallback{
-  font-size:37px;
-  display:none;
-}
+.logo-wrap img{width:61px;height:61px;object-fit:contain}
+.logo-fallback{font-size:34px;display:none}
 .brand{
-  font-weight:800;
-  letter-spacing:-1px;
-  font-size:30px;
-  line-height:1.05;
+font-family:"Plus Jakarta Sans",Montserrat,sans-serif;
+font-weight:800;letter-spacing:-1.2px;font-size:29px;line-height:1.05
 }
-.tagline{
-  font-size:13px;
-  margin-top:5px;
-  opacity:.9;
-  font-weight:500;
-}
+.tagline{font-size:12.5px;margin-top:6px;opacity:.92;font-weight:600;letter-spacing:.1px}
 .profile-top-button{
-  background:#fff;
-  color:var(--blu-scuro);
-  border:0;
-  border-radius:10px;
-  padding:11px 17px;
-  font-weight:800;
-  transition:.2s;
+background:#fff;color:var(--blu-scuro);border:0;border-radius:10px;
+padding:11px 17px;font-weight:800;transition:.2s
 }
 .profile-top-button:hover{transform:translateY(-1px);box-shadow:0 5px 14px #0002}
 
-.container{
-  width:100%;
-  max-width:1050px;
-  margin:auto;
-  padding:30px 18px 50px;
-}
+.container{width:100%;max-width:1050px;margin:auto;padding:30px 18px 50px}
 .welcome{
-  background:#fff;
-  border-radius:18px;
-  padding:30px 22px;
-  text-align:center;
-  box-shadow:var(--ombra);
-  margin-bottom:24px;
+background:#fff;border-radius:18px;padding:31px 22px;text-align:center;
+box-shadow:var(--ombra);margin-bottom:24px;border:1px solid #e7edf2
 }
 .welcome h2{color:var(--blu-scuro);font-size:25px;margin-bottom:8px;font-weight:800}
 .welcome p{color:var(--secondario)}
-
-.grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:17px;
-}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:17px}
 .card{
-  background:#fff;
-  border:1px solid #e5ebf0;
-  border-radius:17px;
-  padding:26px 20px;
-  text-align:center;
-  box-shadow:var(--ombra);
-  transition:.2s;
-  color:var(--testo);
+background:#fff;border:1px solid #e2e9ee;border-radius:17px;padding:26px 20px;
+text-align:center;box-shadow:var(--ombra);transition:.2s;color:var(--testo)
 }
-.card:hover{
-  transform:translateY(-3px);
-  box-shadow:0 9px 26px rgba(11,53,88,.13);
-  border-color:#c8d9e7;
-}
-.icon{font-size:37px;margin-bottom:11px}
-.card h3{color:var(--blu);font-size:17px;margin-bottom:7px;font-weight:800}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(11,53,88,.14);border-color:#c8d9e7}
+.icon{font-size:37px;margin-bottom:11px}.card h3{color:var(--blu);font-size:17px;margin-bottom:7px;font-weight:800}
 .card p{color:var(--secondario);font-size:13px;line-height:1.55}
 
-.form-box{
-  background:#fff;
-  border-radius:18px;
-  padding:27px;
-  box-shadow:var(--ombra);
-  margin-top:5px;
-}
-.form-box h2{
-  color:var(--blu-scuro);
-  margin-bottom:7px;
-  font-size:22px;
-  font-weight:800;
-}
+.form-box{background:#fff;border-radius:18px;padding:27px;box-shadow:var(--ombra);margin-top:5px;border:1px solid #e5ebf0}
+.form-box h2{color:var(--blu-scuro);margin-bottom:7px;font-size:22px;font-weight:800}
 .form-description{color:var(--secondario);font-size:14px;margin-bottom:20px}
-
-label{
-  display:block;
-  font-weight:700;
-  margin-top:16px;
-  margin-bottom:7px;
-}
-input,select,textarea{
-  width:100%;
-  padding:12px 13px;
-  border:1px solid var(--bordo);
-  border-radius:10px;
-  background:#fff;
-  color:var(--testo);
-  outline:none;
-}
-input:focus,select:focus,textarea:focus{
-  border-color:var(--blu);
-  box-shadow:0 0 0 3px rgba(21,90,150,.1);
-}
+label{display:block;font-weight:700;margin-top:16px;margin-bottom:7px}
+input,select,textarea{width:100%;padding:12px 13px;border:1px solid var(--bordo);border-radius:10px;background:#fff;color:var(--testo);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blu);box-shadow:0 0 0 3px rgba(21,90,150,.1)}
 textarea{min-height:130px;resize:vertical}
-
 .buttons{display:flex;gap:10px;margin-top:22px}
-.btn{
-  border:0;
-  border-radius:10px;
-  padding:13px 18px;
-  font-weight:800;
-  transition:.2s;
-}
+.btn{border:0;border-radius:10px;padding:13px 18px;font-weight:800;transition:.2s}
 .btn:hover{transform:translateY(-1px)}
-.btn-primary{background:var(--blu);color:#fff;flex:1}
-.btn-primary:hover{background:var(--blu-hover)}
-.btn-secondary{background:#e9eef2;color:#34495e}
-.btn-danger{background:#b42318;color:#fff}
-.btn-success{background:#087f5b;color:#fff}
+.btn-primary{background:var(--blu);color:#fff;flex:1}.btn-primary:hover{background:var(--blu-hover)}
+.btn-secondary{background:#e9eef2;color:#34495e}.btn-danger{background:#b42318;color:#fff}.btn-success{background:#087f5b;color:#fff}
 
 .login-box{max-width:620px;margin:auto}
 .identity-buttons{display:grid;gap:13px;margin-top:22px}
-.spid-button,.cie-button{
-  width:100%;
-  color:#fff;
-  border:0;
-  border-radius:10px;
-  padding:15px 18px;
-  font-size:16px;
-  font-weight:800;
-}
-.spid-button{background:#0066cc}
-.cie-button{background:#007a78}
-.identity-button-note{
-  background:var(--azzurro);
-  border:1px solid #cfe0ec;
-  color:#31536e;
-  border-radius:11px;
-  padding:13px;
-  font-size:13px;
-  margin-top:17px;
-}
+.spid-button,.cie-button{width:100%;color:#fff;border:0;border-radius:10px;padding:15px 18px;font-size:16px;font-weight:800}
+.spid-button{background:#0066cc}.cie-button{background:#007a78}
+.identity-button-note{background:var(--azzurro);border:1px solid #cfe0ec;color:#31536e;border-radius:11px;padding:13px;font-size:13px;margin-top:17px}
 
-.profile-row{
-  display:flex;
-  justify-content:space-between;
-  gap:15px;
-  padding:14px 0;
-  border-bottom:1px solid #e8edf1;
-}
-.profile-row:last-child{border-bottom:0}
-.profile-label{font-weight:700;color:var(--secondario)}
+.profile-row{display:flex;justify-content:space-between;gap:15px;padding:14px 0;border-bottom:1px solid #e8edf1}
+.profile-row:last-child{border-bottom:0}.profile-label{font-weight:700;color:var(--secondario)}
 .profile-value{text-align:right;font-weight:700;word-break:break-word}
 
-.success,.error,.notice{
-  padding:17px;
-  border-radius:12px;
-  margin-top:18px;
-  line-height:1.6;
-}
+.success,.error,.notice{padding:17px;border-radius:12px;margin-top:18px;line-height:1.6}
 .success{background:#ecfdf5;border:1px solid #8bd7ba;color:#075c43}
 .error{background:#fff3f2;border:1px solid #f1b4ae;color:var(--rosso)}
 .notice{background:#edf5fb;border:1px solid #cfe0ec;color:#31536e}
 
-.list{
-  display:grid;
-  gap:13px;
-}
-.item{
-  border:1px solid #e0e7ec;
-  border-radius:13px;
-  padding:17px;
-  background:#fff;
-}
-.item-title{
-  font-weight:800;
-  color:var(--blu-scuro);
-  font-size:16px;
-}
-.item-meta{
-  color:var(--secondario);
-  font-size:12px;
-  margin-top:5px;
-}
-.item-body{
-  margin-top:10px;
-  color:#405365;
-  font-size:14px;
-}
-.badge{
-  display:inline-block;
-  padding:5px 9px;
-  border-radius:999px;
-  background:#eaf3fa;
-  color:var(--blu);
-  font-size:11px;
-  font-weight:800;
-  margin-right:5px;
-}
-.badge.green{background:#ecfdf5;color:#087f5b}
-.badge.orange{background:#fff7e8;color:#9a6700}
-.badge.red{background:#fff3f2;color:#b42318}
+.list{display:grid;gap:13px}
+.item{border:1px solid #e0e7ec;border-radius:13px;padding:17px;background:#fff}
+.item-title{font-weight:800;color:var(--blu-scuro);font-size:16px}
+.item-meta{color:var(--secondario);font-size:12px;margin-top:5px}
+.item-body{margin-top:10px;color:#405365;font-size:14px}
+.badge{display:inline-block;padding:5px 9px;border-radius:999px;background:#eaf3fa;color:var(--blu);font-size:11px;font-weight:800;margin-right:5px}
+.badge.green{background:#ecfdf5;color:#087f5b}.badge.orange{background:#fff7e8;color:#9a6700}.badge.red{background:#fff3f2;color:#b42318}
 
-.admin-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  flex-wrap:wrap;
-  margin-bottom:20px;
-}
-.admin-tabs{
-  display:grid;
-  grid-template-columns:repeat(5,1fr);
-  gap:8px;
-  margin-bottom:20px;
-}
-.admin-tab{
-  border:1px solid var(--bordo);
-  background:#f5f8fa;
-  color:#405365;
-  border-radius:9px;
-  padding:11px 7px;
-  font-weight:800;
-  font-size:12px;
-}
-.admin-tab.active,.admin-tab:hover{
-  background:var(--blu);
-  color:#fff;
-  border-color:var(--blu);
-}
-.admin-panel{display:none}
-.admin-panel.active{display:block}
-
-.stats{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:12px;
-  margin-bottom:20px;
-}
-.stat{
-  background:#f7fafc;
-  border:1px solid #e1e8ed;
-  border-radius:13px;
-  padding:17px;
-}
-.stat strong{
-  display:block;
-  color:var(--blu);
-  font-size:27px;
-  font-weight:800;
-}
-.stat span{font-size:12px;color:var(--secondario)}
-
-.admin-card{
-  background:#fff;
-  border:1px solid #e0e7ec;
-  border-radius:13px;
-  padding:17px;
-  margin-bottom:12px;
-}
-.admin-actions{
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-  margin-top:13px;
-}
-.admin-actions button{
-  border:0;
-  border-radius:8px;
-  padding:9px 12px;
-  font-weight:700;
-  font-size:12px;
-}
-.admin-select{
-  width:auto;
-  min-width:170px;
-  padding:9px;
-  margin-top:10px;
-}
-
-.admin-form{
-  background:#f8fafc;
-  border:1px solid #e0e7ec;
-  border-radius:13px;
-  padding:18px;
-  margin-bottom:18px;
-}
+.admin-head{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:20px}
+.admin-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:20px}
+.admin-tab{border:1px solid var(--bordo);background:#f5f8fa;color:#405365;border-radius:9px;padding:11px 7px;font-weight:800;font-size:12px}
+.admin-tab.active,.admin-tab:hover{background:var(--blu);color:#fff;border-color:var(--blu)}
+.admin-panel{display:none}.admin-panel.active{display:block}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.stat{background:#f7fafc;border:1px solid #e1e8ed;border-radius:13px;padding:17px}
+.stat strong{display:block;color:var(--blu);font-size:27px;font-weight:800}.stat span{font-size:12px;color:var(--secondario)}
+.admin-card{background:#fff;border:1px solid #e0e7ec;border-radius:13px;padding:17px;margin-bottom:12px}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.admin-actions button{border:0;border-radius:8px;padding:9px 12px;font-weight:700;font-size:12px}
+.admin-select{width:auto;min-width:170px;padding:9px;margin-top:10px}
+.admin-form{background:#f8fafc;border:1px solid #e0e7ec;border-radius:13px;padding:18px;margin-bottom:18px}
 .admin-form h3{font-size:16px;color:var(--blu-scuro);margin-bottom:5px}
 
-.privacy-box{
-  max-height:520px;
-  overflow-y:auto;
-  background:#fafcfd;
-  border:1px solid #e0e7ec;
-  border-radius:12px;
-  padding:20px;
-}
-.privacy-box h3{color:var(--blu-scuro);margin:20px 0 8px;font-size:16px}
-.privacy-box h3:first-child{margin-top:0}
-.privacy-box p,.privacy-box li{color:#4b5d6d;font-size:14px;line-height:1.65}
-.privacy-box ul{padding-left:20px;margin-top:8px}
-
-.footer{
-  text-align:center;
-  margin-top:40px;
-  color:var(--secondario);
-  font-size:12px;
-}
-.footer button{
-  background:none;
-  border:0;
-  color:var(--blu);
-  font-weight:800;
-  margin-top:8px;
-}
-
-.official-info{
-  background:#f1f6fa;
-  border:1px solid #d9e5ed;
-  border-radius:12px;
-  padding:15px;
-  margin-top:20px;
-  color:#40576a;
-  font-size:13px;
-  line-height:1.6;
-}
-
-.empty{
-  text-align:center;
-  padding:30px;
-  color:var(--secondario);
-  background:#f8fafc;
-  border-radius:12px;
-}
+.privacy-box{max-height:520px;overflow-y:auto;background:#fafcfd;border:1px solid #e0e7ec;border-radius:12px;padding:20px}
+.privacy-box h3{color:var(--blu-scuro);margin:20px 0 8px;font-size:16px}.privacy-box h3:first-child{margin-top:0}
+.privacy-box p,.privacy-box li{color:#4b5d6d;font-size:14px;line-height:1.65}.privacy-box ul{padding-left:20px;margin-top:8px}
+.footer{text-align:center;margin-top:40px;color:var(--secondario);font-size:12px}
+.footer button{background:none;border:0;color:var(--blu);font-weight:800;margin-top:8px}
+.official-info{background:#f1f6fa;border:1px solid #d9e5ed;border-radius:12px;padding:15px;margin-top:20px;color:#40576a;font-size:13px;line-height:1.6}
+.empty{text-align:center;padding:30px;color:var(--secondario);background:#f8fafc;border-radius:12px}
 
 @media(max-width:760px){
-  .header-inner{flex-direction:column;text-align:center}
-  .brand-area{justify-content:center}
-  .grid{grid-template-columns:1fr}
-  .admin-tabs{grid-template-columns:repeat(2,1fr)}
-  .stats{grid-template-columns:repeat(2,1fr)}
+.header-inner{flex-direction:column;text-align:center}.brand-area{justify-content:center}
+.grid{grid-template-columns:1fr}.admin-tabs{grid-template-columns:repeat(2,1fr)}
+.stats{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:500px){
-  .brand{font-size:25px}
-  .logo-wrap{width:58px;height:58px}
-  .logo-wrap img{width:49px;height:49px}
-  .form-box{padding:20px}
-  .buttons{flex-direction:column}
-  .profile-row{flex-direction:column;gap:4px}
-  .profile-value{text-align:left}
+.brand{font-size:24px}.logo-wrap{width:58px;height:58px}.logo-wrap img{width:49px;height:49px}
+.form-box{padding:20px}.buttons{flex-direction:column}.profile-row{flex-direction:column;gap:4px}.profile-value{text-align:left}
 }
 </style>
 </head>
@@ -425,1745 +145,429 @@ textarea{min-height:130px;resize:vertical}
 <body>
 
 <header>
-  <div class="header-inner">
-
-    <div class="brand-area">
-      <div class="logo-wrap">
-        <img
-          id="comuneLogo"
-          alt="Stemma ufficiale del Comune di Anoia"
-          src="https://comune.anoia.rc.it/wp-content/uploads/2026/08/stemma-comune-di-anoia.png"
-          onerror="caricaLogoUfficiale()"
-        >
-        <div class="logo-fallback">🏛️</div>
-      </div>
-
-      <div>
-        <div class="brand">ANOIA CIVICA</div>
-        <div class="tagline">Il Comune e i cittadini, insieme.</div>
-      </div>
-    </div>
-
-    <div id="auth-area">
-      <button class="profile-top-button" onclick="mostraAccesso()">
-        👤 Accedi
-      </button>
-    </div>
-
-  </div>
+<div class="header-inner">
+<div class="brand-area">
+<div class="logo-wrap">
+<img id="comuneLogo"
+alt="Stemma ufficiale del Comune di Anoia"
+src="https://comune.anoia.rc.it/wp-content/uploads/2026/08/stemma-comune-di-anoia.png"
+onerror="caricaLogoUfficiale()">
+<div class="logo-fallback">🏛️</div>
+</div>
+<div>
+<div class="brand">ANOIA CIVICA</div>
+<div class="tagline">Il Comune e i cittadini, insieme.</div>
+</div>
+</div>
+<div id="auth-area">
+<button class="profile-top-button" onclick="mostraAccesso()">👤 Accedi</button>
+</div>
+</div>
 </header>
 
 <main class="container">
 
-<!-- HOME -->
 <section id="home">
-
-  <div class="welcome">
-    <h2>Benvenuto in Anoia Civica</h2>
-    <p>Partecipa, segnala, proponi e resta informato.</p>
-  </div>
-
-  <section class="grid">
-
-    <button class="card" onclick="mostraSegnalazione()">
-      <div class="icon">📝</div>
-      <h3>Segnala un problema</h3>
-      <p>Segnala buche, illuminazione, rifiuti, verde pubblico e altri problemi del territorio.</p>
-    </button>
-
-    <button class="card" onclick="mostraProposte()">
-      <div class="icon">💡</div>
-      <h3>Proponi un'idea</h3>
-      <p>Condividi una proposta per migliorare Anoia.</p>
-    </button>
-
-    <button class="card" onclick="mostraAvvisi()">
-      <div class="icon">📢</div>
-      <h3>Avvisi</h3>
-      <p>Consulta comunicazioni e avvisi del Comune.</p>
-    </button>
-
-    <button class="card" onclick="mostraEventi()">
-      <div class="icon">📅</div>
-      <h3>Eventi</h3>
-      <p>Scopri eventi, manifestazioni e iniziative della comunità.</p>
-    </button>
-
-    <button class="card" onclick="mostraSondaggi()">
-      <div class="icon">📊</div>
-      <h3>Sondaggi</h3>
-      <p>Esprimi la tua opinione sulle iniziative per Anoia.</p>
-    </button>
-
-    <button class="card" onclick="mostraProfilo()">
-      <div class="icon">👤</div>
-      <h3>Il mio profilo</h3>
-      <p>Visualizza i tuoi dati e gestisci il tuo account.</p>
-    </button>
-
-  </section>
-
-</section>
-
-<!-- ACCESSO -->
-<section id="accesso" class="hidden">
-  <div class="form-box login-box">
-
-    <h2>🔐 Accedi ad Anoia Civica</h2>
-
-    <p class="form-description">
-      Accedi ai servizi del Comune utilizzando la tua identità digitale.
-    </p>
-
-    <div class="identity-buttons">
-
-      <button class="spid-button" onclick="accessoNonAttivo('SPID')">
-        Entra con SPID
-      </button>
-
-      <button class="cie-button" onclick="accessoNonAttivo('CIE')">
-        Entra con CIE
-      </button>
-
-    </div>
-
-    <div class="identity-button-note">
-      🔒 L'integrazione operativa con il provider SPID/CIE richiede le
-      credenziali e la configurazione ufficiale del Comune e del relativo
-      identity provider. Questa interfaccia è pronta per il collegamento.
-    </div>
-
-    <div class="buttons">
-      <button class="btn btn-secondary" onclick="tornaHome()">← Home</button>
-    </div>
-
-  </div>
-</section>
-
-<!-- PROFILO -->
-<section id="profilo" class="hidden">
-  <div class="form-box">
-
-    <h2>👤 Il mio profilo</h2>
-    <p class="form-description">Dati associati alla tua identità digitale.</p>
-
-    <div class="profile-row">
-      <span class="profile-label">Nome</span>
-      <span id="profiloNome" class="profile-value">-</span>
-    </div>
-
-    <div class="profile-row">
-      <span class="profile-label">Cognome</span>
-      <span id="profiloCognome" class="profile-value">-</span>
-    </div>
-
-    <div class="profile-row">
-      <span class="profile-label">Telefono</span>
-      <span id="profiloTelefono" class="profile-value">-</span>
-    </div>
-
-    <div class="profile-row">
-      <span class="profile-label">Email</span>
-      <span id="profiloEmail" class="profile-value">-</span>
-    </div>
-
-    <div class="buttons">
-      <button class="btn btn-secondary" onclick="tornaHome()">← Home</button>
-      <button class="btn btn-primary" onclick="esci()">🚪 Esci</button>
-    </div>
-
-  </div>
-</section>
-
-<!-- SEGNALAZIONE -->
-<section id="segnalazione" class="hidden">
-  <div class="form-box">
-
-    <h2>📝 Segnala un problema</h2>
-    <p class="form-description">
-      Invia una segnalazione al Comune relativa al territorio di Anoia.
-    </p>
-
-    <label for="categoria">Tipo di problema</label>
-    <select id="categoria">
-      <option value="">Seleziona una categoria</option>
-      <option>Illuminazione pubblica</option>
-      <option>Strade e marciapiedi</option>
-      <option>Rifiuti</option>
-      <option>Verde pubblico</option>
-      <option>Acqua e fognature</option>
-      <option>Segnaletica</option>
-      <option>Decoro urbano</option>
-      <option>Altro</option>
-    </select>
-
-    <label for="zona">Zona / Via</label>
-    <input id="zona" type="text" placeholder="Es. Via Roma">
-
-    <label for="descrizione">Descrizione del problema</label>
-    <textarea id="descrizione" placeholder="Descrivi il problema nel modo più chiaro possibile..."></textarea>
-
-    <label for="foto">📷 Foto del problema</label>
-    <input id="foto" type="file" accept="image/*">
-
-    <div class="buttons">
-      <button class="btn btn-secondary" onclick="tornaHome()">← Indietro</button>
-      <button class="btn btn-primary" onclick="inviaSegnalazione()">Invia segnalazione</button>
-    </div>
-
-    <div id="successo" class="success hidden"></div>
-    <div id="erroreSegnalazione" class="error hidden"></div>
-
-  </div>
-</section>
-
-<!-- PROPOSTE -->
-<section id="proposte" class="hidden">
-  <div class="form-box">
-
-    <h2>💡 Proponi un'idea</h2>
-    <p class="form-description">
-      Condividi una proposta per migliorare la comunità di Anoia.
-    </p>
-
-    <label for="propostaTitolo">Titolo</label>
-    <input id="propostaTitolo" type="text" placeholder="Titolo della proposta">
-
-    <label for="propostaDescrizione">Descrizione</label>
-    <textarea id="propostaDescrizione" placeholder="Descrivi la tua idea..."></textarea>
-
-    <div class="buttons">
-      <button class="btn btn-secondary" onclick="tornaHome()">← Indietro</button>
-      <button class="btn btn-primary" onclick="inviaProposta()">Invia proposta</button>
-    </div>
-
-    <div id="successoProposta" class="success hidden"></div>
-    <div id="erroreProposta" class="error hidden"></div>
-
-    <div class="official-info">
-      Le proposte vengono registrate nel sistema e possono essere sottoposte
-      alla valutazione dell'Amministrazione comunale.
-    </div>
-
-  </div>
-</section>
-
-<!-- AVVISI -->
-<section id="avvisi" class="hidden">
-  <div class="form-box">
-
-    <h2>📢 Avvisi del Comune</h2>
-    <p class="form-description">
-      Comunicazioni e informazioni per i cittadini.
-    </p>
-
-    <div id="listaAvvisi" class="list">
-      <div class="empty">Caricamento avvisi...</div>
-    </div>
-
-    <div class="buttons">
-      <button class="btn btn-secondary" onclick="tornaHome()">← Home</button>
-      <button class="btn btn-primary" onclick="caricaAvvisi()">🔄 Aggiorna</button>
-    </div>
-
-  </div>
-</section>
-
-<!-- EVENTI -->
-<section id="eventi" class="hidden">
-  <div class="form-box">
-
-    <h2>📅 Eventi di Anoia</h2>
-    <p class="form-description">
-      Scopri eventi, manifestazioni e iniziative della comunità.
-    </p>
-
-    <div id="listaEventi" class="list">
-      <div class="empty">Caricamento eventi...</div>
-    </div>
-
-    <div class="buttons">
-      <button class="btn btn-secondary" onclick="tornaHome()">← Home</button>
-      <button class="btn btn-primary" onclick="caricaEventi()">🔄 Aggiorna</button>
-    </div>
-
-  </div>
-</section>
-
-<!-- SONDAGGI -->
-<section id="sondaggi" class="hidden">
-  <div class="form-box">
-
-    <h2>📊 Sondaggi</h2>
-    <p class="form-description">
-      Esprimi la tua opinione sulle iniziative e sui servizi della comunità.
-    </p>
-
-    <div id="listaSondaggi" class="list">
-      <div class="empty">Caricamento sondaggi...</div>
-    </div>
-
-    <div class="buttons">
-      <button class="btn btn-secondary" onclick="tornaHome()">← Home</button>
-      <button class="btn btn-primary" onclick="caricaSondaggi()">🔄 Aggiorna</button>
-    </div>
-
-  </div>
-</section>
-
-<!-- ADMIN -->
-<section id="admin" class="hidden">
-
-  <div class="form-box">
-
-    <div class="admin-head">
-      <div>
-        <h2>🛠️ Area Amministratore</h2>
-        <p class="form-description">
-          Gestione dei servizi digitali di Anoia Civica.
-        </p>
-      </div>
-
-      <button class="btn btn-secondary" onclick="tornaHome()">← Home</button>
-    </div>
-
-    <div id="adminAccessoErrore" class="error hidden"></div>
-
-    <div id="adminContent" class="hidden">
-
-      <div class="stats">
-        <div class="stat">
-          <strong id="statSegnalazioni">0</strong>
-          <span>Segnalazioni</span>
-        </div>
-        <div class="stat">
-          <strong id="statProposte">0</strong>
-          <span>Proposte</span>
-        </div>
-        <div class="stat">
-          <strong id="statAvvisi">0</strong>
-          <span>Avvisi</span>
-        </div>
-        <div class="stat">
-          <strong id="statEventi">0</strong>
-          <span>Eventi</span>
-        </div>
-      </div>
-
-      <div class="admin-tabs">
-
-        <button class="admin-tab active" onclick="adminTab('segnalazioni',this)">
-          📝 Segnalazioni
-        </button>
-
-        <button class="admin-tab" onclick="adminTab('proposte',this)">
-          💡 Proposte
-        </button>
-
-        <button class="admin-tab" onclick="adminTab('avvisi',this)">
-          📢 Avvisi
-        </button>
-
-        <button class="admin-tab" onclick="adminTab('eventi',this)">
-          📅 Eventi
-        </button>
-
-        <button class="admin-tab" onclick="adminTab('sondaggi',this)">
-          📊 Sondaggi
-        </button>
-
-      </div>
-
-      <!-- ADMIN SEGNALAZIONI -->
-      <div id="admin-segnalazioni" class="admin-panel active">
-
-        <h3 style="margin-bottom:14px;color:var(--blu-scuro)">
-          Segnalazioni dei cittadini
-        </h3>
-
-        <div id="adminListaSegnalazioni" class="list">
-          <div class="empty">Caricamento...</div>
-        </div>
-
-      </div>
-
-      <!-- ADMIN PROPOSTE -->
-      <div id="admin-proposte" class="admin-panel">
-
-        <div class="admin-form">
-          <h3>Gestione proposte</h3>
-          <p class="form-description">Visualizza e valuta le proposte dei cittadini.</p>
-        </div>
-
-        <div id="adminListaProposte" class="list">
-          <div class="empty">Caricamento...</div>
-        </div>
-
-      </div>
-
-      <!-- ADMIN AVVISI -->
-      <div id="admin-avvisi" class="admin-panel">
-
-        <div class="admin-form">
-
-          <h3>➕ Nuovo avviso</h3>
-
-          <label for="adminAvvisoTitolo">Titolo</label>
-          <input id="adminAvvisoTitolo" type="text" placeholder="Titolo dell'avviso">
-
-          <label for="adminAvvisoDescrizione">Testo</label>
-          <textarea id="adminAvvisoDescrizione" placeholder="Testo dell'avviso"></textarea>
-
-          <button class="btn btn-primary" style="margin-top:15px" onclick="creaAvviso()">
-            Pubblica avviso
-          </button>
-
-          <div id="adminAvvisoMessaggio" class="success hidden"></div>
-
-        </div>
-
-        <div id="adminListaAvvisi" class="list">
-          <div class="empty">Caricamento...</div>
-        </div>
-
-      </div>
-
-      <!-- ADMIN EVENTI -->
-      <div id="admin-eventi" class="admin-panel">
-
-        <div class="admin-form">
-
-          <h3>➕ Nuovo evento</h3>
-
-          <label for="adminEventoTitolo">Titolo</label>
-          <input id="adminEventoTitolo" type="text" placeholder="Titolo evento">
-
-          <label for="adminEventoDescrizione">Descrizione</label>
-          <textarea id="adminEventoDescrizione" placeholder="Descrizione evento"></textarea>
-
-          <label for="adminEventoData">Data</label>
-          <input id="adminEventoData" type="date">
-
-          <label for="adminEventoOra">Ora</label>
-          <input id="adminEventoOra" type="text" placeholder="18:00">
-
-          <label for="adminEventoLuogo">Luogo</label>
-          <input id="adminEventoLuogo" type="text" placeholder="Piazza Cananzi">
-
-          <button class="btn btn-primary" style="margin-top:15px" onclick="creaEvento()">
-            Pubblica evento
-          </button>
-
-          <div id="adminEventoMessaggio" class="success hidden"></div>
-
-        </div>
-
-        <div id="adminListaEventi" class="list">
-          <div class="empty">Caricamento...</div>
-        </div>
-
-      </div>
-
-      <!-- ADMIN SONDAGGI -->
-      <div id="admin-sondaggi" class="admin-panel">
-
-        <div class="admin-form">
-
-          <h3>➕ Nuovo sondaggio</h3>
-
-          <label for="adminSondaggioTitolo">Titolo</label>
-          <input id="adminSondaggioTitolo" type="text" placeholder="Domanda del sondaggio">
-
-          <label for="adminSondaggioDescrizione">Descrizione</label>
-          <textarea id="adminSondaggioDescrizione" placeholder="Descrizione"></textarea>
-
-          <label for="adminSondaggioOpzioni">Opzioni</label>
-          <textarea id="adminSondaggioOpzioni" placeholder="Una risposta per riga"></textarea>
-
-          <button class="btn btn-primary" style="margin-top:15px" onclick="creaSondaggio()">
-            Pubblica sondaggio
-          </button>
-
-          <div id="adminSondaggioMessaggio" class="success hidden"></div>
-
-        </div>
-
-        <div id="adminListaSondaggi" class="list">
-          <div class="empty">Caricamento...</div>
-        </div>
-
-      </div>
-
-    </div>
-
-  </div>
-</section>
-
-<!-- PRIVACY -->
-<section id="privacy" class="hidden">
-  <div class="form-box">
-
-    <h2>🔒 Privacy Policy</h2>
-
-    <p class="form-description">
-      Informativa sul trattamento dei dati personali nell'ambito del servizio Anoia Civica.
-    </p>
-
-    <div class="privacy-box">
-
-      <h3>1. Titolare del trattamento</h3>
-      <p>
-        Il Titolare del trattamento dei dati personali è il
-        <strong>Comune di Anoia</strong>.<br><br>
-        Sede: <strong>Piazza Cananzi, 89020 Anoia (RC)</strong><br>
-        PEC: <strong>protocollo.anoia@asmepec.it</strong><br>
-        Email: <strong>segreteria@comune.anoia.rc.it</strong>
-      </p>
-
-      <h3>2. Responsabile della Protezione dei Dati</h3>
-      <p>
-        Il Responsabile della Protezione dei Dati indicato dal Comune è:
-        <br><br>
-        <strong>ASMENET CALABRIA S.C.A.R.L.</strong><br>
-        Email: <strong>asmenetcalabria@asmepec.it</strong>
-      </p>
-
-      <h3>3. Dati trattati</h3>
-      <p>
-        Possono essere trattati dati identificativi e di contatto associati
-        all'identità digitale dell'utente, dati necessari alla gestione
-        delle segnalazioni, proposte e altri servizi della piattaforma.
-      </p>
-
-      <ul>
-        <li>nome e cognome;</li>
-        <li>dati di contatto eventualmente disponibili;</li>
-        <li>dati necessari all'accesso tramite identità digitale;</li>
-        <li>contenuto delle segnalazioni e proposte;</li>
-        <li>zona o indirizzo indicato;</li>
-        <li>eventuali fotografie caricate.</li>
-      </ul>
-
-      <h3>4. Finalità del trattamento</h3>
-      <p>
-        I dati sono trattati per consentire l'erogazione e la gestione
-        dei servizi, ricevere e gestire le segnalazioni e le proposte,
-        consentire comunicazioni con il cittadino e adempiere agli
-        obblighi previsti dalla normativa applicabile.
-      </p>
-
-      <h3>5. Base giuridica</h3>
-      <p>
-        La base giuridica sarà individuata dal Comune in relazione alle
-        specifiche finalità del servizio e alla normativa applicabile.
-      </p>
-
-      <h3>6. Conservazione</h3>
-      <p>
-        I dati saranno conservati per il periodo necessario alle finalità
-        per cui sono stati raccolti e secondo i tempi previsti dalla
-        normativa e dalle regole di conservazione applicabili.
-      </p>
-
-      <h3>7. Diritti dell'interessato</h3>
-      <p>
-        L'interessato può esercitare i diritti previsti dagli articoli
-        15 e seguenti del Regolamento UE 2016/679, nei limiti previsti
-        dalla normativa.
-      </p>
-
-      <h3>8. Contatti</h3>
-      <p>
-        Per informazioni sul trattamento dei dati personali è possibile
-        rivolgersi al Comune di Anoia tramite i contatti istituzionali.
-      </p>
-
-      <h3>9. Aggiornamenti</h3>
-      <p>
-        La presente informativa potrà essere aggiornata dal Comune in caso
-        di modifiche al servizio, alle modalità di trattamento o alla
-        normativa applicabile.
-      </p>
-
-    </div>
-
-    <div class="buttons">
-      <button class="btn btn-secondary" onclick="tornaHome()">← Home</button>
-    </div>
-
-  </div>
-</section>
-
-<div class="footer">
-  <p>© 2026 Anoia Civica</p>
-  <p>Progetto digitale per la comunità di Anoia</p>
-  <button onclick="mostraPrivacy()">🔒 Privacy Policy</button>
+<div class="welcome">
+<h2>Benvenuto in Anoia Civica</h2>
+<p>Partecipa, segnala, proponi e resta informato.</p>
 </div>
 
+<section class="grid">
+<button class="card" onclick="mostraSegnalazione()"><div class="icon">📝</div><h3>Segnala un problema</h3><p>Segnala buche, illuminazione, rifiuti, verde pubblico e altri problemi del territorio.</p></button>
+<button class="card" onclick="mostraProposte()"><div class="icon">💡</div><h3>Proponi un'idea</h3><p>Condividi una proposta per migliorare Anoia.</p></button>
+<button class="card" onclick="mostraAvvisi()"><div class="icon">📢</div><h3>Avvisi</h3><p>Consulta comunicazioni e avvisi del Comune.</p></button>
+<button class="card" onclick="mostraEventi()"><div class="icon">📅</div><h3>Eventi</h3><p>Scopri eventi, manifestazioni e iniziative della comunità.</p></button>
+<button class="card" onclick="mostraSondaggi()"><div class="icon">📊</div><h3>Sondaggi</h3><p>Esprimi la tua opinione sulle iniziative per Anoia.</p></button>
+<button class="card" onclick="mostraProfilo()"><div class="icon">👤</div><h3>Il mio profilo</h3><p>Visualizza i tuoi dati e gestisci il tuo account.</p></button>
+</section>
+</section>
+
+<section id="accesso" class="hidden">
+<div class="form-box login-box">
+<h2>🔐 Accedi ad Anoia Civica</h2>
+<p class="form-description">Accedi ai servizi del Comune utilizzando la tua identità digitale.</p>
+<div class="identity-buttons">
+<button class="spid-button" onclick="accessoNonAttivo('SPID')">Entra con SPID</button>
+<button class="cie-button" onclick="accessoNonAttivo('CIE')">Entra con CIE</button>
+</div>
+<div class="identity-button-note">🔒 L'integrazione operativa con il provider SPID/CIE richiede le credenziali e la configurazione ufficiale del Comune e del relativo identity provider. Questa interfaccia è pronta per il collegamento.</div>
+<div class="buttons"><button class="btn btn-secondary" onclick="tornaHome()">← Home</button></div>
+</div>
+</section>
+
+<section id="profilo" class="hidden">
+<div class="form-box">
+<h2>👤 Il mio profilo</h2><p class="form-description">Dati associati alla tua identità digitale.</p>
+<div class="profile-row"><span class="profile-label">Nome</span><span id="profiloNome" class="profile-value">-</span></div>
+<div class="profile-row"><span class="profile-label">Cognome</span><span id="profiloCognome" class="profile-value">-</span></div>
+<div class="profile-row"><span class="profile-label">Telefono</span><span id="profiloTelefono" class="profile-value">-</span></div>
+<div class="profile-row"><span class="profile-label">Email</span><span id="profiloEmail" class="profile-value">-</span></div>
+<div class="buttons"><button class="btn btn-secondary" onclick="tornaHome()">← Home</button><button class="btn btn-primary" onclick="esci()">🚪 Esci</button></div>
+</div>
+</section>
+
+<section id="segnalazione" class="hidden">
+<div class="form-box">
+<h2>📝 Segnala un problema</h2><p class="form-description">Invia una segnalazione al Comune relativa al territorio di Anoia.</p>
+<label for="categoria">Tipo di problema</label>
+<select id="categoria"><option value="">Seleziona una categoria</option><option>Illuminazione pubblica</option><option>Strade e marciapiedi</option><option>Rifiuti</option><option>Verde pubblico</option><option>Acqua e fognature</option><option>Segnaletica</option><option>Decoro urbano</option><option>Altro</option></select>
+<label for="zona">Zona / Via</label><input id="zona" type="text" placeholder="Es. Via Roma">
+<label for="descrizione">Descrizione del problema</label><textarea id="descrizione" placeholder="Descrivi il problema nel modo più chiaro possibile..."></textarea>
+<label for="foto">📷 Foto del problema</label><input id="foto" type="file" accept="image/*">
+<div class="buttons"><button class="btn btn-secondary" onclick="tornaHome()">← Indietro</button><button class="btn btn-primary" onclick="inviaSegnalazione()">Invia segnalazione</button></div>
+<div id="successo" class="success hidden"></div><div id="erroreSegnalazione" class="error hidden"></div>
+</div>
+</section>
+
+<section id="proposte" class="hidden">
+<div class="form-box">
+<h2>💡 Proponi un'idea</h2><p class="form-description">Condividi una proposta per migliorare la comunità di Anoia.</p>
+<label for="propostaTitolo">Titolo</label><input id="propostaTitolo" type="text" placeholder="Titolo della proposta">
+<label for="propostaDescrizione">Descrizione</label><textarea id="propostaDescrizione" placeholder="Descrivi la tua idea..."></textarea>
+<div class="buttons"><button class="btn btn-secondary" onclick="tornaHome()">← Indietro</button><button class="btn btn-primary" onclick="inviaProposta()">Invia proposta</button></div>
+<div id="successoProposta" class="success hidden"></div><div id="erroreProposta" class="error hidden"></div>
+<div class="official-info">Le proposte vengono registrate nel sistema e possono essere sottoposte alla valutazione dell'Amministrazione comunale.</div>
+</div>
+</section>
+
+<section id="avvisi" class="hidden">
+<div class="form-box"><h2>📢 Avvisi del Comune</h2><p class="form-description">Comunicazioni e informazioni per i cittadini.</p>
+<div id="listaAvvisi" class="list"><div class="empty">Caricamento avvisi...</div></div>
+<div class="buttons"><button class="btn btn-secondary" onclick="tornaHome()">← Home</button><button class="btn btn-primary" onclick="caricaAvvisi()">🔄 Aggiorna</button></div>
+</div>
+</section>
+
+<section id="eventi" class="hidden">
+<div class="form-box"><h2>📅 Eventi di Anoia</h2><p class="form-description">Scopri eventi, manifestazioni e iniziative della comunità.</p>
+<div id="listaEventi" class="list"><div class="empty">Caricamento eventi...</div></div>
+<div class="buttons"><button class="btn btn-secondary" onclick="tornaHome()">← Home</button><button class="btn btn-primary" onclick="caricaEventi()">🔄 Aggiorna</button></div>
+</div>
+</section>
+
+<section id="sondaggi" class="hidden">
+<div class="form-box"><h2>📊 Sondaggi</h2><p class="form-description">Esprimi la tua opinione sulle iniziative e sui servizi della comunità.</p>
+<div id="listaSondaggi" class="list"><div class="empty">Caricamento sondaggi...</div></div>
+<div class="buttons"><button class="btn btn-secondary" onclick="tornaHome()">← Home</button><button class="btn btn-primary" onclick="caricaSondaggi()">🔄 Aggiorna</button></div>
+</div>
+</section>
+
+<section id="admin" class="hidden">
+<div class="form-box">
+<div class="admin-head"><div><h2>🛠️ Area Amministratore</h2><p class="form-description">Gestione dei servizi digitali di Anoia Civica.</p></div><button class="btn btn-secondary" onclick="tornaHome()">← Home</button></div>
+<div id="adminAccessoErrore" class="error hidden"></div>
+
+<div id="adminContent" class="hidden">
+<div class="stats">
+<div class="stat"><strong id="statSegnalazioni">0</strong><span>Segnalazioni</span></div>
+<div class="stat"><strong id="statProposte">0</strong><span>Proposte</span></div>
+<div class="stat"><strong id="statAvvisi">0</strong><span>Avvisi</span></div>
+<div class="stat"><strong id="statEventi">0</strong><span>Eventi</span></div>
+</div>
+
+<div class="admin-tabs">
+<button class="admin-tab active" onclick="adminTab('segnalazioni',this)">📝 Segnalazioni</button>
+<button class="admin-tab" onclick="adminTab('proposte',this)">💡 Proposte</button>
+<button class="admin-tab" onclick="adminTab('avvisi',this)">📢 Avvisi</button>
+<button class="admin-tab" onclick="adminTab('eventi',this)">📅 Eventi</button>
+<button class="admin-tab" onclick="adminTab('sondaggi',this)">📊 Sondaggi</button>
+</div>
+
+<div id="admin-segnalazioni" class="admin-panel active"><h3 style="margin-bottom:14px;color:var(--blu-scuro)">Segnalazioni dei cittadini</h3><div id="adminListaSegnalazioni" class="list"><div class="empty">Caricamento...</div></div></div>
+
+<div id="admin-proposte" class="admin-panel">
+<div class="admin-form"><h3>Gestione proposte</h3><p class="form-description">Visualizza e valuta le proposte dei cittadini.</p></div>
+<div id="adminListaProposte" class="list"><div class="empty">Caricamento...</div></div>
+</div>
+
+<div id="admin-avvisi" class="admin-panel">
+<div class="admin-form"><h3>➕ Nuovo avviso</h3>
+<label for="adminAvvisoTitolo">Titolo</label><input id="adminAvvisoTitolo" type="text" placeholder="Titolo dell'avviso">
+<label for="adminAvvisoDescrizione">Testo</label><textarea id="adminAvvisoDescrizione" placeholder="Testo dell'avviso"></textarea>
+<button class="btn btn-primary" style="margin-top:15px" onclick="creaAvviso()">Pubblica avviso</button>
+<div id="adminAvvisoMessaggio" class="success hidden"></div></div>
+<div id="adminListaAvvisi" class="list"><div class="empty">Caricamento...</div></div>
+</div>
+
+<div id="admin-eventi" class="admin-panel">
+<div class="admin-form"><h3>➕ Nuovo evento</h3>
+<label for="adminEventoTitolo">Titolo</label><input id="adminEventoTitolo" type="text" placeholder="Titolo evento">
+<label for="adminEventoDescrizione">Descrizione</label><textarea id="adminEventoDescrizione" placeholder="Descrizione evento"></textarea>
+<label for="adminEventoData">Data</label><input id="adminEventoData" type="date">
+<label for="adminEventoOra">Ora</label><input id="adminEventoOra" type="text" placeholder="18:00">
+<label for="adminEventoLuogo">Luogo</label><input id="adminEventoLuogo" type="text" placeholder="Piazza Cananzi">
+<button class="btn btn-primary" style="margin-top:15px" onclick="creaEvento()">Pubblica evento</button>
+<div id="adminEventoMessaggio" class="success hidden"></div></div>
+<div id="adminListaEventi" class="list"><div class="empty">Caricamento...</div></div>
+</div>
+
+<div id="admin-sondaggi" class="admin-panel">
+<div class="admin-form"><h3>➕ Nuovo sondaggio</h3>
+<label for="adminSondaggioTitolo">Titolo</label><input id="adminSondaggioTitolo" type="text" placeholder="Domanda del sondaggio">
+<label for="adminSondaggioDescrizione">Descrizione</label><textarea id="adminSondaggioDescrizione" placeholder="Descrizione"></textarea>
+<label for="adminSondaggioOpzioni">Opzioni</label><textarea id="adminSondaggioOpzioni" placeholder="Una risposta per riga"></textarea>
+<button class="btn btn-primary" style="margin-top:15px" onclick="creaSondaggio()">Pubblica sondaggio</button>
+<div id="adminSondaggioMessaggio" class="success hidden"></div></div>
+<div id="adminListaSondaggi" class="list"><div class="empty">Caricamento...</div></div>
+</div>
+
+</div></div>
+</section>
+
+<section id="privacy" class="hidden">
+<div class="form-box">
+<h2>🔒 Privacy Policy</h2>
+<p class="form-description">Informativa sul trattamento dei dati personali nell'ambito del servizio Anoia Civica.</p>
+<div class="privacy-box">
+<h3>1. Titolare del trattamento</h3>
+<p>Il Titolare del trattamento dei dati personali è il <strong>Comune di Anoia</strong>.<br><br>Sede: <strong>Piazza Cananzi, 89020 Anoia (RC)</strong><br>PEC: <strong>protocollo.anoia@asmepec.it</strong><br>Email: <strong>segreteria@comune.anoia.rc.it</strong></p>
+<h3>2. Responsabile della Protezione dei Dati</h3>
+<p>Il Responsabile della Protezione dei Dati indicato dal Comune è:<br><br><strong>ASMENET CALABRIA S.C.A.R.L.</strong><br>Email: <strong>asmenetcalabria@asmepec.it</strong></p>
+<h3>3. Dati trattati</h3>
+<p>Possono essere trattati dati identificativi e di contatto associati all'identità digitale dell'utente, dati necessari alla gestione delle segnalazioni, proposte e altri servizi della piattaforma.</p>
+<ul><li>nome e cognome;</li><li>dati di contatto eventualmente disponibili;</li><li>dati necessari all'accesso tramite identità digitale;</li><li>contenuto delle segnalazioni e proposte;</li><li>zona o indirizzo indicato;</li><li>eventuali fotografie caricate.</li></ul>
+<h3>4. Finalità del trattamento</h3><p>I dati sono trattati per consentire l'erogazione e la gestione dei servizi, ricevere e gestire le segnalazioni e le proposte, consentire comunicazioni con il cittadino e adempiere agli obblighi previsti dalla normativa applicabile.</p>
+<h3>5. Base giuridica</h3><p>La base giuridica sarà individuata dal Comune in relazione alle specifiche finalità del servizio e alla normativa applicabile.</p>
+<h3>6. Conservazione</h3><p>I dati saranno conservati per il periodo necessario alle finalità per cui sono stati raccolti e secondo i tempi previsti dalla normativa e dalle regole di conservazione applicabili.</p>
+<h3>7. Diritti dell'interessato</h3><p>L'interessato può esercitare i diritti previsti dagli articoli 15 e seguenti del Regolamento UE 2016/679, nei limiti previsti dalla normativa.</p>
+<h3>8. Contatti</h3><p>Per informazioni sul trattamento dei dati personali è possibile rivolgersi al Comune di Anoia tramite i contatti istituzionali.</p>
+<h3>9. Aggiornamenti</h3><p>La presente informativa potrà essere aggiornata dal Comune in caso di modifiche al servizio, alle modalità di trattamento o alla normativa applicabile.</p>
+</div>
+<div class="buttons"><button class="btn btn-secondary" onclick="tornaHome()">← Home</button></div>
+</div>
+</section>
+
+<div class="footer"><p>© 2026 Anoia Civica</p><p>Progetto digitale per la comunità di Anoia</p><button onclick="mostraPrivacy()">🔒 Privacy Policy</button></div>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
 const SUPABASE_URL="https://kndasakfesuypbtuejiw.supabase.co";
 const SUPABASE_KEY="sb_publishable_K0Mtg-fPOEOcZ5J2bFABnw_r-MeP8yL";
-
-window.supabaseClient=window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
+window.supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const ADMIN_ID="caad239e-d8cf-4018-9f09-721c60c7ce75";
 
-function nascondiSezioni(){
-  [
-    "home","accesso","profilo","segnalazione",
-    "proposte","avvisi","eventi","sondaggi",
-    "admin","privacy"
-  ].forEach(id=>{
-    const el=document.getElementById(id);
-    if(el)el.classList.add("hidden");
-  });
-}
-
-function mostraSezione(id){
-  nascondiSezioni();
-  const el=document.getElementById(id);
-  if(el)el.classList.remove("hidden");
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-
+function nascondiSezioni(){["home","accesso","profilo","segnalazione","proposte","avvisi","eventi","sondaggi","admin","privacy"].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.add("hidden")})}
+function mostraSezione(id){nascondiSezioni();const e=document.getElementById(id);if(e)e.classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"})}
 function tornaHome(){mostraSezione("home")}
-
 function mostraAccesso(){mostraSezione("accesso")}
-
 function mostraSegnalazione(){mostraSezione("segnalazione")}
-
-function mostraProposte(){
-  mostraSezione("proposte");
-}
-
-function mostraAvvisi(){
-  mostraSezione("avvisi");
-  caricaAvvisi();
-}
-
-function mostraEventi(){
-  mostraSezione("eventi");
-  caricaEventi();
-}
-
-function mostraSondaggi(){
-  mostraSezione("sondaggi");
-  caricaSondaggi();
-}
-
+function mostraProposte(){mostraSezione("proposte")}
+function mostraAvvisi(){mostraSezione("avvisi");caricaAvvisi()}
+function mostraEventi(){mostraSezione("eventi");caricaEventi()}
+function mostraSondaggi(){mostraSezione("sondaggi");caricaSondaggi()}
 function mostraPrivacy(){mostraSezione("privacy")}
+function accessoNonAttivo(tipo){alert("L'accesso "+tipo+" richiede il collegamento ufficiale del Comune al relativo Identity Provider.")}
 
-function accessoNonAttivo(tipo){
-  alert(
-    "L'accesso "+tipo+
-    " richiede il collegamento ufficiale del Comune "+
-    "al relativo Identity Provider."
-  );
-}
+async function getUser(){const {data:{user}}=await window.supabaseClient.auth.getUser();return user}
 
 async function mostraProfilo(){
-
-  mostraSezione("profilo");
-
-  const {data:{user}}=
-    await window.supabaseClient.auth.getUser();
-
-  if(!user)return;
-
-  document.getElementById("profiloEmail").textContent=user.email||"-";
-
-  const {data:profile}=
-    await window.supabaseClient
-      .from("profiles")
-      .select("nome,cognome,telefono,email")
-      .eq("id",user.id)
-      .maybeSingle();
-
-  if(profile){
-    document.getElementById("profiloNome").textContent=profile.nome||"-";
-    document.getElementById("profiloCognome").textContent=profile.cognome||"-";
-    document.getElementById("profiloTelefono").textContent=profile.telefono||"-";
-  }
+mostraSezione("profilo");const user=await getUser();if(!user)return;
+document.getElementById("profiloEmail").textContent=user.email||"-";
+const {data:profile}=await window.supabaseClient.from("profiles").select("nome,cognome,telefono,email").eq("id",user.id).maybeSingle();
+if(profile){document.getElementById("profiloNome").textContent=profile.nome||"-";document.getElementById("profiloCognome").textContent=profile.cognome||"-";document.getElementById("profiloTelefono").textContent=profile.telefono||"-"}
 }
+async function esci(){await window.supabaseClient.auth.signOut();tornaHome();aggiornaAreaAccesso()}
 
-async function esci(){
-  await window.supabaseClient.auth.signOut();
-  tornaHome();
-  aggiornaAreaAccesso();
+async function isAdmin(){
+const user=await getUser();if(!user)return false;if(user.id===ADMIN_ID)return true;
+const {data,error}=await window.supabaseClient.from("admin_users").select("user_id").eq("user_id",user.id).maybeSingle();
+return !error&&!!data
 }
 
 async function aggiornaAreaAccesso(){
-
-  const {data:{user}}=
-    await window.supabaseClient.auth.getUser();
-
-  const area=document.getElementById("auth-area");
-
-  if(user){
-
-    let admin=false;
-
-    if(user.id===ADMIN_ID){
-      admin=true;
-    }else{
-      const {data}=await window.supabaseClient
-        .from("admin_users")
-        .select("user_id")
-        .eq("user_id",user.id)
-        .maybeSingle();
-
-      admin=!!data;
-    }
-
-    area.innerHTML=`
-      <button class="profile-top-button" onclick="mostraProfilo()">
-        👤 Il mio profilo
-      </button>
-      ${admin?`
-        <button class="profile-top-button" style="margin-left:6px" onclick="mostraAdmin()">
-          🛠️ Amministrazione
-        </button>
-      `:""}
-    `;
-
-  }else{
-
-    area.innerHTML=`
-      <button class="profile-top-button" onclick="mostraAccesso()">
-        👤 Accedi
-      </button>
-    `;
-  }
-}
-
-async function getUser(){
-
-  const {data:{user}}=
-    await window.supabaseClient.auth.getUser();
-
-  return user;
-}
-
-async function isAdmin(){
-
-  const user=await getUser();
-
-  if(!user)return false;
-
-  if(user.id===ADMIN_ID)return true;
-
-  const {data,error}=
-    await window.supabaseClient
-      .from("admin_users")
-      .select("user_id")
-      .eq("user_id",user.id)
-      .maybeSingle();
-
-  return !error&&!!data;
+const user=await getUser(),area=document.getElementById("auth-area");
+if(user){
+const admin=await isAdmin();
+area.innerHTML='<button class="profile-top-button" onclick="mostraProfilo()">👤 Il mio profilo</button>'+
+(admin?'<button class="profile-top-button" style="margin-left:6px" onclick="mostraAdmin()">🛠️ Amministrazione</button>':"")
+}else area.innerHTML='<button class="profile-top-button" onclick="mostraAccesso()">👤 Accedi</button>'
 }
 
 async function inviaSegnalazione(){
-
-  const categoria=document.getElementById("categoria").value;
-  const zona=document.getElementById("zona").value.trim();
-  const descrizione=document.getElementById("descrizione").value.trim();
-  const file=document.getElementById("foto").files[0];
-
-  const successo=document.getElementById("successo");
-  const errore=document.getElementById("erroreSegnalazione");
-
-  successo.classList.add("hidden");
-  errore.classList.add("hidden");
-
-  if(!categoria||!zona||!descrizione){
-    errore.textContent="Compila tutti i campi obbligatori.";
-    errore.classList.remove("hidden");
-    return;
-  }
-
-  const user=await getUser();
-
-  if(!user){
-    alert("Per inviare una segnalazione è necessario accedere.");
-    mostraAccesso();
-    return;
-  }
-
-  try{
-
-    let fotoUrl=null;
-
-    if(file){
-
-      const path=
-        user.id+"/"+Date.now()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-
-      const upload=
-        await window.supabaseClient.storage
-          .from("segnalazioni")
-          .upload(path,file,{upsert:false});
-
-      if(upload.error)throw upload.error;
-
-      const publicUrl=
-        window.supabaseClient.storage
-          .from("segnalazioni")
-          .getPublicUrl(path);
-
-      fotoUrl=publicUrl.data.publicUrl;
-    }
-
-    const numero=
-      "ANOIA-"+Date.now().toString().slice(-6);
-
-    const payload={
-      numero,
-      categoria,
-      zona,
-      descrizione,
-      foto_url:fotoUrl,
-      stato:"Nuova",
-      user_id:user.id
-    };
-
-    const {error}=
-      await window.supabaseClient
-        .from("segnalazioni")
-        .insert(payload);
-
-    if(error)throw error;
-
-    successo.innerHTML=
-      "<strong>✅ Segnalazione inviata correttamente!</strong><br><br>"+
-      "Numero segnalazione: <strong>"+numero+"</strong><br>"+
-      "Categoria: "+categoria+"<br>"+
-      "Zona: "+zona+"<br>"+
-      "Stato: <strong>Nuova</strong>";
-
-    successo.classList.remove("hidden");
-
-    document.getElementById("categoria").value="";
-    document.getElementById("zona").value="";
-    document.getElementById("descrizione").value="";
-    document.getElementById("foto").value="";
-
-  }catch(error){
-
-    errore.textContent=
-      "Errore durante il salvataggio della segnalazione: "+
-      (error.message||"errore sconosciuto");
-
-    errore.classList.remove("hidden");
-  }
+const categoria=document.getElementById("categoria").value,zona=document.getElementById("zona").value.trim(),descrizione=document.getElementById("descrizione").value.trim(),file=document.getElementById("foto").files[0],ok=document.getElementById("successo"),err=document.getElementById("erroreSegnalazione");
+ok.classList.add("hidden");err.classList.add("hidden");
+if(!categoria||!zona||!descrizione){err.textContent="Compila tutti i campi obbligatori.";err.classList.remove("hidden");return}
+const user=await getUser();if(!user){alert("Per inviare una segnalazione è necessario accedere.");mostraAccesso();return}
+try{
+let fotoUrl=null;
+if(file){const path=user.id+"/"+Date.now()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");const upload=await window.supabaseClient.storage.from("segnalazioni").upload(path,file,{upsert:false});if(upload.error)throw upload.error;fotoUrl=window.supabaseClient.storage.from("segnalazioni").getPublicUrl(path).data.publicUrl}
+const numero="ANOIA-"+Date.now().toString().slice(-6);
+const {error}=await window.supabaseClient.from("segnalazioni").insert({numero,categoria,zona,descrizione,foto_url:fotoUrl,stato:"Nuova",user_id:user.id});if(error)throw error;
+ok.innerHTML="<strong>✅ Segnalazione inviata correttamente!</strong><br><br>Numero segnalazione: <strong>"+numero+"</strong><br>Categoria: "+escapeHtml(categoria)+"<br>Zona: "+escapeHtml(zona)+"<br>Stato: <strong>Nuova</strong>";
+ok.classList.remove("hidden");document.getElementById("categoria").value="";document.getElementById("zona").value="";document.getElementById("descrizione").value="";document.getElementById("foto").value=""
+}catch(e){err.textContent="Errore durante il salvataggio della segnalazione: "+(e.message||"errore sconosciuto");err.classList.remove("hidden")}
 }
 
 async function inviaProposta(){
-
-  const titolo=document.getElementById("propostaTitolo").value.trim();
-  const descrizione=document.getElementById("propostaDescrizione").value.trim();
-
-  const ok=document.getElementById("successoProposta");
-  const err=document.getElementById("erroreProposta");
-
-  ok.classList.add("hidden");
-  err.classList.add("hidden");
-
-  if(!titolo||!descrizione){
-    err.textContent="Compila titolo e descrizione.";
-    err.classList.remove("hidden");
-    return;
-  }
-
-  const user=await getUser();
-
-  if(!user){
-    alert("Per inviare una proposta è necessario accedere.");
-    mostraAccesso();
-    return;
-  }
-
-  try{
-
-    const payload={
-      titolo,
-      descrizione,
-      stato:"Nuova",
-      user_id:user.id
-    };
-
-    const {error}=
-      await window.supabaseClient
-        .from("proposte")
-        .insert(payload);
-
-    if(error)throw error;
-
-    ok.innerHTML=
-      "<strong>✅ Proposta inviata correttamente!</strong><br><br>"+
-      "La proposta è stata registrata e potrà essere valutata dal Comune.";
-
-    ok.classList.remove("hidden");
-
-    document.getElementById("propostaTitolo").value="";
-    document.getElementById("propostaDescrizione").value="";
-
-  }catch(error){
-
-    err.textContent=
-      "Errore durante il salvataggio della proposta: "+
-      (error.message||"errore sconosciuto");
-
-    err.classList.remove("hidden");
-  }
+const titolo=document.getElementById("propostaTitolo").value.trim(),descrizione=document.getElementById("propostaDescrizione").value.trim(),ok=document.getElementById("successoProposta"),err=document.getElementById("erroreProposta");
+ok.classList.add("hidden");err.classList.add("hidden");
+if(!titolo||!descrizione){err.textContent="Compila titolo e descrizione.";err.classList.remove("hidden");return}
+const user=await getUser();if(!user){alert("Per inviare una proposta è necessario accedere.");mostraAccesso();return}
+try{
+const {error}=await window.supabaseClient.from("proposte").insert({titolo,descrizione,stato:"Nuova",user_id:user.id});if(error)throw error;
+ok.innerHTML="<strong>✅ Proposta inviata correttamente!</strong><br><br>La proposta è stata registrata e potrà essere valutata dal Comune.";ok.classList.remove("hidden");
+document.getElementById("propostaTitolo").value="";document.getElementById("propostaDescrizione").value=""
+}catch(e){err.textContent="Errore durante il salvataggio della proposta: "+(e.message||"errore sconosciuto");err.classList.remove("hidden")}
 }
 
 async function caricaAvvisi(){
-
-  const box=document.getElementById("listaAvvisi");
-  box.innerHTML='<div class="empty">Caricamento...</div>';
-
-  const {data,error}=
-    await window.supabaseClient
-      .from("avvisi")
-      .select("*")
-      .order("created_at",{ascending:false});
-
-  if(error){
-    box.innerHTML='<div class="error">Errore: '+escapeHtml(error.message)+'</div>';
-    return;
-  }
-
-  if(!data||!data.length){
-    box.innerHTML='<div class="empty">Nessun avviso disponibile.</div>';
-    return;
-  }
-
-  box.innerHTML=data.map(a=>`
-
-    <article class="item">
-      <div class="item-title">${escapeHtml(a.titolo||a.nome||"Avviso")}</div>
-      <div class="item-meta">
-        ${formatDate(a.created_at)}
-      </div>
-      <div class="item-body">
-        ${escapeHtml(a.descrizione||a.testo||a.contenuto||"")}
-      </div>
-    </article>
-
-  `).join("");
+const box=document.getElementById("listaAvvisi");box.innerHTML='<div class="empty">Caricamento...</div>';
+const {data,error}=await window.supabaseClient.from("avvisi").select("*").order("created_at",{ascending:false});
+if(error){box.innerHTML='<div class="error">Errore: '+escapeHtml(error.message)+'</div>';return}
+if(!data?.length){box.innerHTML='<div class="empty">Nessun avviso disponibile.</div>';return}
+box.innerHTML=data.map(a=>'<article class="item"><div class="item-title">'+escapeHtml(a.titolo||a.nome||"Avviso")+'</div><div class="item-meta">'+formatDate(a.created_at)+'</div><div class="item-body">'+escapeHtml(a.descrizione||a.testo||a.contenuto||"")+'</div></article>').join("")
 }
 
 async function caricaEventi(){
-
-  const box=document.getElementById("listaEventi");
-  box.innerHTML='<div class="empty">Caricamento...</div>';
-
-  const {data,error}=
-    await window.supabaseClient
-      .from("eventi")
-      .select("*")
-      .order("data_evento",{ascending:true});
-
-  if(error){
-    box.innerHTML='<div class="error">Errore: '+escapeHtml(error.message)+'</div>';
-    return;
-  }
-
-  if(!data||!data.length){
-    box.innerHTML='<div class="empty">Nessun evento disponibile.</div>';
-    return;
-  }
-
-  box.innerHTML=data.map(e=>`
-
-    <article class="item">
-      <div class="item-title">${escapeHtml(e.titolo||"Evento")}</div>
-      <div class="item-meta">
-        ${e.data_evento?formatDate(e.data_evento):""}
-        ${e.ora?" · "+escapeHtml(e.ora):""}
-        ${e.luogo?" · "+escapeHtml(e.luogo):""}
-      </div>
-      <div class="item-body">
-        ${escapeHtml(e.descrizione||"")}
-      </div>
-    </article>
-
-  `).join("");
+const box=document.getElementById("listaEventi");box.innerHTML='<div class="empty">Caricamento...</div>';
+const {data,error}=await window.supabaseClient.from("eventi").select("*").order("data_evento",{ascending:true});
+if(error){box.innerHTML='<div class="error">Errore: '+escapeHtml(error.message)+'</div>';return}
+if(!data?.length){box.innerHTML='<div class="empty">Nessun evento disponibile.</div>';return}
+box.innerHTML=data.map(e=>'<article class="item"><div class="item-title">'+escapeHtml(e.titolo||"Evento")+'</div><div class="item-meta">'+(e.data_evento?formatDate(e.data_evento):"")+(e.ora?" · "+escapeHtml(e.ora):"")+(e.luogo?" · "+escapeHtml(e.luogo):"")+'</div><div class="item-body">'+escapeHtml(e.descrizione||"")+'</div></article>').join("")
 }
 
 async function caricaSondaggi(){
-
-  const box=document.getElementById("listaSondaggi");
-  box.innerHTML='<div class="empty">Caricamento...</div>';
-
-  const {data,error}=
-    await window.supabaseClient
-      .from("sondaggi")
-      .select("*")
-      .eq("stato","Attivo")
-      .order("created_at",{ascending:false});
-
-  if(error){
-    box.innerHTML='<div class="error">Errore: '+escapeHtml(error.message)+'</div>';
-    return;
-  }
-
-  if(!data||!data.length){
-    box.innerHTML='<div class="empty">Nessun sondaggio attivo.</div>';
-    return;
-  }
-
-  let html="";
-
-  for(const s of data){
-
-    const {data:opzioni}=
-      await window.supabaseClient
-        .from("sondaggio_opzioni")
-        .select("*")
-        .eq("sondaggio_id",s.id)
-        .order("id");
-
-    html+=`
-      <article class="item">
-        <div class="item-title">${escapeHtml(s.titolo)}</div>
-        <div class="item-body">${escapeHtml(s.descrizione||"")}</div>
-
-        <div style="margin-top:15px">
-          ${(opzioni||[]).map(o=>`
-            <button
-              class="btn btn-secondary"
-              style="display:block;width:100%;margin-top:8px;text-align:left"
-              onclick="votaSondaggio('${s.id}','${o.id}')">
-              ${escapeHtml(o.testo)}
-            </button>
-          `).join("")}
-        </div>
-      </article>
-    `;
-  }
-
-  box.innerHTML=html;
+const box=document.getElementById("listaSondaggi");box.innerHTML='<div class="empty">Caricamento...</div>';
+const {data,error}=await window.supabaseClient.from("sondaggi").select("*").eq("stato","Attivo").order("created_at",{ascending:false});
+if(error){box.innerHTML='<div class="error">Errore: '+escapeHtml(error.message)+'</div>';return}
+if(!data?.length){box.innerHTML='<div class="empty">Nessun sondaggio attivo.</div>';return}
+let html="";
+for(const s of data){
+const {data:opzioni}=await window.supabaseClient.from("sondaggio_opzioni").select("*").eq("sondaggio_id",s.id).order("id");
+html+='<article class="item"><div class="item-title">'+escapeHtml(s.titolo)+'</div><div class="item-body">'+escapeHtml(s.descrizione||"")+'</div><div style="margin-top:15px">'+(opzioni||[]).map(o=>'<button class="btn btn-secondary" style="display:block;width:100%;margin-top:8px;text-align:left" onclick="votaSondaggio(\''+s.id+'\',\''+o.id+'\')">'+escapeHtml(o.testo)+'</button>').join("")+'</div></article>'
+}
+box.innerHTML=html
 }
 
 async function votaSondaggio(sondaggioId,opzioneId){
-
-  const user=await getUser();
-
-  if(!user){
-    alert("Per votare devi accedere.");
-    mostraAccesso();
-    return;
-  }
-
-  const {error}=
-    await window.supabaseClient
-      .from("sondaggi_voti")
-      .insert({
-        sondaggio_id:sondaggioId,
-        opzione_id:opzioneId,
-        user_id:user.id
-      });
-
-  if(error){
-
-    if(error.code==="23505"){
-      alert("Hai già votato questo sondaggio.");
-    }else{
-      alert("Errore durante il voto: "+error.message);
-    }
-
-    return;
-  }
-
-  alert("✅ Il tuo voto è stato registrato.");
-  caricaSondaggi();
+const user=await getUser();if(!user){alert("Per votare devi accedere.");mostraAccesso();return}
+const {error}=await window.supabaseClient.from("sondaggi_voti").insert({sondaggio_id:sondaggioId,opzione_id:opzioneId,user_id:user.id});
+if(error){alert(error.code==="23505"?"Hai già votato questo sondaggio.":"Errore durante il voto: "+error.message);return}
+alert("✅ Il tuo voto è stato registrato.");caricaSondaggi()
 }
 
 async function mostraAdmin(){
-
-  mostraSezione("admin");
-
-  const content=document.getElementById("adminContent");
-  const errore=document.getElementById("adminAccessoErrore");
-
-  content.classList.add("hidden");
-  errore.classList.add("hidden");
-
-  const admin=await isAdmin();
-
-  if(!admin){
-
-    errore.textContent=
-      "Accesso negato. Il tuo account non è autorizzato come amministratore.";
-
-    errore.classList.remove("hidden");
-    return;
-  }
-
-  content.classList.remove("hidden");
-
-  await caricaAdminTutto();
+mostraSezione("admin");const content=document.getElementById("adminContent"),errore=document.getElementById("adminAccessoErrore");
+content.classList.add("hidden");errore.classList.add("hidden");
+if(!await isAdmin()){errore.textContent="Accesso negato. Il tuo account non è autorizzato come amministratore.";errore.classList.remove("hidden");return}
+content.classList.remove("hidden");await caricaAdminTutto()
 }
 
 function adminTab(tab,button){
-
-  document.querySelectorAll(".admin-tab")
-    .forEach(x=>x.classList.remove("active"));
-
-  document.querySelectorAll(".admin-panel")
-    .forEach(x=>x.classList.remove("active"));
-
-  button.classList.add("active");
-
-  const panel=document.getElementById("admin-"+tab);
-
-  if(panel)panel.classList.add("active");
-
-  if(tab==="segnalazioni")caricaAdminSegnalazioni();
-  if(tab==="proposte")caricaAdminProposte();
-  if(tab==="avvisi")caricaAdminAvvisi();
-  if(tab==="eventi")caricaAdminEventi();
-  if(tab==="sondaggi")caricaAdminSondaggi();
+document.querySelectorAll(".admin-tab").forEach(x=>x.classList.remove("active"));
+document.querySelectorAll(".admin-panel").forEach(x=>x.classList.remove("active"));
+button.classList.add("active");const panel=document.getElementById("admin-"+tab);if(panel)panel.classList.add("active");
+if(tab==="segnalazioni")caricaAdminSegnalazioni();if(tab==="proposte")caricaAdminProposte();if(tab==="avvisi")caricaAdminAvvisi();if(tab==="eventi")caricaAdminEventi();if(tab==="sondaggi")caricaAdminSondaggi()
 }
 
-async function caricaAdminTutto(){
-
-  await Promise.all([
-    caricaAdminSegnalazioni(),
-    caricaAdminProposte(),
-    caricaAdminAvvisi(),
-    caricaAdminEventi(),
-    caricaAdminSondaggi()
-  ]);
-
-  aggiornaStatistiche();
-}
+async function caricaAdminTutto(){await Promise.all([caricaAdminSegnalazioni(),caricaAdminProposte(),caricaAdminAvvisi(),caricaAdminEventi(),caricaAdminSondaggi()]);aggiornaStatistiche()}
 
 async function aggiornaStatistiche(){
-
-  const tabelle=[
-    ["segnalazioni","statSegnalazioni"],
-    ["proposte","statProposte"],
-    ["avvisi","statAvvisi"],
-    ["eventi","statEventi"]
-  ];
-
-  for(const [table,id] of tabelle){
-
-    const {count}=
-      await window.supabaseClient
-        .from(table)
-        .select("*",{count:"exact",head:true});
-
-    document.getElementById(id).textContent=count||0;
-  }
+for(const [table,id] of [["segnalazioni","statSegnalazioni"],["proposte","statProposte"],["avvisi","statAvvisi"],["eventi","statEventi"]]){
+const {count}=await window.supabaseClient.from(table).select("*",{count:"exact",head:true});document.getElementById(id).textContent=count||0
+}
 }
 
 async function caricaAdminSegnalazioni(){
-
-  const box=document.getElementById("adminListaSegnalazioni");
-
-  const {data,error}=
-    await window.supabaseClient
-      .from("segnalazioni")
-      .select("*")
-      .order("created_at",{ascending:false});
-
-  if(error){
-    box.innerHTML='<div class="error">'+escapeHtml(error.message)+'</div>';
-    return;
-  }
-
-  if(!data||!data.length){
-    box.innerHTML='<div class="empty">Nessuna segnalazione.</div>';
-    return;
-  }
-
-  box.innerHTML=data.map(s=>`
-
-    <article class="admin-card">
-
-      <div class="item-title">
-        ${escapeHtml(s.numero||"Segnalazione")}
-      </div>
-
-      <div class="item-meta">
-        ${formatDate(s.created_at)}
-      </div>
-
-      <div style="margin-top:8px">
-        <span class="badge">${escapeHtml(s.categoria||"")}</span>
-        <span class="badge">${escapeHtml(s.zona||"")}</span>
-        <span class="badge ${s.stato==="Risolta"?"green":s.stato==="In lavorazione"?"orange":""}">
-          ${escapeHtml(s.stato||"Nuova")}
-        </span>
-      </div>
-
-      <div class="item-body">
-        ${escapeHtml(s.descrizione||"")}
-      </div>
-
-      ${s.foto_url?`
-        <div style="margin-top:12px">
-          <a href="${escapeAttribute(s.foto_url)}" target="_blank" rel="noopener">
-            📷 Visualizza foto
-          </a>
-        </div>
-      `:""}
-
-      <select
-        class="admin-select"
-        id="stato-${s.id}"
-        onchange="cambiaStatoSegnalazione('${s.id}')">
-
-        <option ${s.stato==="Nuova"?"selected":""}>Nuova</option>
-        <option ${s.stato==="In lavorazione"?"selected":""}>In lavorazione</option>
-        <option ${s.stato==="Risolta"?"selected":""}>Risolta</option>
-        <option ${s.stato==="Respinta"?"selected":""}>Respinta</option>
-
-      </select>
-
-    </article>
-
-  `).join("");
+const box=document.getElementById("adminListaSegnalazioni"),{data,error}=await window.supabaseClient.from("segnalazioni").select("*").order("created_at",{ascending:false});
+if(error){box.innerHTML='<div class="error">'+escapeHtml(error.message)+'</div>';return}if(!data?.length){box.innerHTML='<div class="empty">Nessuna segnalazione.</div>';return}
+box.innerHTML=data.map(s=>'<article class="admin-card"><div class="item-title">'+escapeHtml(s.numero||"Segnalazione")+'</div><div class="item-meta">'+formatDate(s.created_at)+'</div><div style="margin-top:8px"><span class="badge">'+escapeHtml(s.categoria||"")+'</span><span class="badge">'+escapeHtml(s.zona||"")+'</span><span class="badge '+(s.stato==="Risolta"?"green":s.stato==="In lavorazione"?"orange":"")+'">'+escapeHtml(s.stato||"Nuova")+'</span></div><div class="item-body">'+escapeHtml(s.descrizione||"")+'</div>'+(s.foto_url?'<div style="margin-top:12px"><a href="'+escapeAttribute(s.foto_url)+'" target="_blank" rel="noopener">📷 Visualizza foto</a></div>':"")+'<select class="admin-select" id="stato-'+s.id+'" onchange="cambiaStatoSegnalazione(\''+s.id+'\')"><option '+(s.stato==="Nuova"?"selected":"")+'>Nuova</option><option '+(s.stato==="In lavorazione"?"selected":"")+'>In lavorazione</option><option '+(s.stato==="Risolta"?"selected":"")+'>Risolta</option><option '+(s.stato==="Respinta"?"selected":"")+'>Respinta</option></select></article>').join("")
 }
 
 async function cambiaStatoSegnalazione(id){
-
-  const select=document.getElementById("stato-"+id);
-
-  const {error}=
-    await window.supabaseClient
-      .from("segnalazioni")
-      .update({stato:select.value})
-      .eq("id",id);
-
-  if(error){
-    alert("Errore: "+error.message);
-    return;
-  }
-
-  alert("✅ Stato aggiornato.");
+const select=document.getElementById("stato-"+id),{error}=await window.supabaseClient.from("segnalazioni").update({stato:select.value}).eq("id",id);
+if(error){alert("Errore: "+error.message);return}alert("✅ Stato aggiornato.")
 }
 
 async function caricaAdminProposte(){
-
-  const box=document.getElementById("adminListaProposte");
-
-  const {data,error}=
-    await window.supabaseClient
-      .from("proposte")
-      .select("*")
-      .order("created_at",{ascending:false});
-
-  if(error){
-    box.innerHTML='<div class="error">'+escapeHtml(error.message)+'</div>';
-    return;
-  }
-
-  if(!data||!data.length){
-    box.innerHTML='<div class="empty">Nessuna proposta.</div>';
-    return;
-  }
-
-  box.innerHTML=data.map(p=>`
-
-    <article class="admin-card">
-
-      <div class="item-title">${escapeHtml(p.titolo||"Proposta")}</div>
-
-      <div class="item-meta">${formatDate(p.created_at)}</div>
-
-      <div style="margin-top:8px">
-        <span class="badge">${escapeHtml(p.stato||"Nuova")}</span>
-      </div>
-
-      <div class="item-body">
-        ${escapeHtml(p.descrizione||"")}
-      </div>
-
-      <select
-        class="admin-select"
-        onchange="cambiaStatoProposta('${p.id}',this.value)">
-
-        <option ${p.stato==="Nuova"?"selected":""}>Nuova</option>
-        <option ${p.stato==="In valutazione"?"selected":""}>In valutazione</option>
-        <option ${p.stato==="Approvata"?"selected":""}>Approvata</option>
-        <option ${p.stato==="Respinta"?"selected":""}>Respinta</option>
-
-      </select>
-
-    </article>
-
-  `).join("");
+const box=document.getElementById("adminListaProposte"),{data,error}=await window.supabaseClient.from("proposte").select("*").order("created_at",{ascending:false});
+if(error){box.innerHTML='<div class="error">'+escapeHtml(error.message)+'</div>';return}if(!data?.length){box.innerHTML='<div class="empty">Nessuna proposta.</div>';return}
+box.innerHTML=data.map(p=>'<article class="admin-card"><div class="item-title">'+escapeHtml(p.titolo||"Proposta")+'</div><div class="item-meta">'+formatDate(p.created_at)+'</div><div style="margin-top:8px"><span class="badge">'+escapeHtml(p.stato||"Nuova")+'</span></div><div class="item-body">'+escapeHtml(p.descrizione||"")+'</div><select class="admin-select" onchange="cambiaStatoProposta(\''+p.id+'\',this.value)"><option '+(p.stato==="Nuova"?"selected":"")+'>Nuova</option><option '+(p.stato==="In valutazione"?"selected":"")+'>In valutazione</option><option '+(p.stato==="Approvata"?"selected":"")+'>Approvata</option><option '+(p.stato==="Respinta"?"selected":"")+'>Respinta</option></select></article>').join("")
 }
 
 async function cambiaStatoProposta(id,stato){
-
-  const {error}=
-    await window.supabaseClient
-      .from("proposte")
-      .update({stato})
-      .eq("id",id);
-
-  if(error){
-    alert("Errore: "+error.message);
-    return;
-  }
-
-  alert("✅ Stato proposta aggiornato.");
+const {error}=await window.supabaseClient.from("proposte").update({stato}).eq("id",id);if(error){alert("Errore: "+error.message);return}alert("✅ Stato proposta aggiornato.")
 }
 
 async function creaAvviso(){
-
-  const titolo=document.getElementById("adminAvvisoTitolo").value.trim();
-  const descrizione=document.getElementById("adminAvvisoDescrizione").value.trim();
-  const msg=document.getElementById("adminAvvisoMessaggio");
-
-  msg.classList.add("hidden");
-
-  if(!titolo||!descrizione){
-    alert("Compila titolo e testo.");
-    return;
-  }
-
-  const {error}=
-    await window.supabaseClient
-      .from("avvisi")
-      .insert({
-        titolo,
-        descrizione,
-        created_at:new Date().toISOString()
-      });
-
-  if(error){
-    alert("Errore: "+error.message);
-    return;
-  }
-
-  msg.textContent="✅ Avviso pubblicato.";
-  msg.classList.remove("hidden");
-
-  document.getElementById("adminAvvisoTitolo").value="";
-  document.getElementById("adminAvvisoDescrizione").value="";
-
-  caricaAdminAvvisi();
-  aggiornaStatistiche();
+const titolo=document.getElementById("adminAvvisoTitolo").value.trim(),descrizione=document.getElementById("adminAvvisoDescrizione").value.trim(),msg=document.getElementById("adminAvvisoMessaggio");
+msg.classList.add("hidden");if(!titolo||!descrizione){alert("Compila titolo e testo.");return}
+const {error}=await window.supabaseClient.from("avvisi").insert({titolo,descrizione,created_at:new Date().toISOString()});
+if(error){alert("Errore: "+error.message);return}
+msg.textContent="✅ Avviso pubblicato.";msg.classList.remove("hidden");document.getElementById("adminAvvisoTitolo").value="";document.getElementById("adminAvvisoDescrizione").value="";caricaAdminAvvisi();aggiornaStatistiche()
 }
 
 async function caricaAdminAvvisi(){
-
-  const box=document.getElementById("adminListaAvvisi");
-
-  const {data,error}=
-    await window.supabaseClient
-      .from("avvisi")
-      .select("*")
-      .order("created_at",{ascending:false});
-
-  if(error){
-    box.innerHTML='<div class="error">'+escapeHtml(error.message)+'</div>';
-    return;
-  }
-
-  if(!data||!data.length){
-    box.innerHTML='<div class="empty">Nessun avviso.</div>';
-    return;
-  }
-
-  box.innerHTML=data.map(a=>`
-
-    <article class="admin-card">
-
-      <div class="item-title">
-        ${escapeHtml(a.titolo||"Avviso")}
-      </div>
-
-      <div class="item-meta">
-        ${formatDate(a.created_at)}
-      </div>
-
-      <div class="item-body">
-        ${escapeHtml(a.descrizione||a.testo||a.contenuto||"")}
-      </div>
-
-      <div class="admin-actions">
-        <button
-          class="btn-danger"
-          onclick="eliminaRecord('avvisi','${a.id}',caricaAdminAvvisi)">
-          🗑️ Elimina
-        </button>
-      </div>
-
-    </article>
-
-  `).join("");
+const box=document.getElementById("adminListaAvvisi"),{data,error}=await window.supabaseClient.from("avvisi").select("*").order("created_at",{ascending:false});
+if(error){box.innerHTML='<div class="error">'+escapeHtml(error.message)+'</div>';return}if(!data?.length){box.innerHTML='<div class="empty">Nessun avviso.</div>';return}
+box.innerHTML=data.map(a=>'<article class="admin-card"><div class="item-title">'+escapeHtml(a.titolo||"Avviso")+'</div><div class="item-meta">'+formatDate(a.created_at)+'</div><div class="item-body">'+escapeHtml(a.descrizione||a.testo||a.contenuto||"")+'</div><div class="admin-actions"><button class="btn-danger" onclick="eliminaRecord(\'avvisi\',\''+a.id+'\',caricaAdminAvvisi)">🗑️ Elimina</button></div></article>').join("")
 }
 
 async function creaEvento(){
-
-  const titolo=document.getElementById("adminEventoTitolo").value.trim();
-  const descrizione=document.getElementById("adminEventoDescrizione").value.trim();
-  const data_evento=document.getElementById("adminEventoData").value;
-  const ora=document.getElementById("adminEventoOra").value.trim();
-  const luogo=document.getElementById("adminEventoLuogo").value.trim();
-
-  const msg=document.getElementById("adminEventoMessaggio");
-
-  msg.classList.add("hidden");
-
-  if(!titolo){
-    alert("Inserisci il titolo dell'evento.");
-    return;
-  }
-
-  const {error}=
-    await window.supabaseClient
-      .from("eventi")
-      .insert({
-        titolo,
-        descrizione,
-        data_evento:data_evento||null,
-        ora,
-        luogo,
-        created_at:new Date().toISOString()
-      });
-
-  if(error){
-    alert("Errore: "+error.message);
-    return;
-  }
-
-  msg.textContent="✅ Evento pubblicato.";
-  msg.classList.remove("hidden");
-
-  document.getElementById("adminEventoTitolo").value="";
-  document.getElementById("adminEventoDescrizione").value="";
-  document.getElementById("adminEventoData").value="";
-  document.getElementById("adminEventoOra").value="";
-  document.getElementById("adminEventoLuogo").value="";
-
-  caricaAdminEventi();
-  aggiornaStatistiche();
+const titolo=document.getElementById("adminEventoTitolo").value.trim(),descrizione=document.getElementById("adminEventoDescrizione").value.trim(),data_evento=document.getElementById("adminEventoData").value,ora=document.getElementById("adminEventoOra").value.trim(),luogo=document.getElementById("adminEventoLuogo").value.trim(),msg=document.getElementById("adminEventoMessaggio");
+msg.classList.add("hidden");if(!titolo){alert("Inserisci il titolo dell'evento.");return}
+const {error}=await window.supabaseClient.from("eventi").insert({titolo,descrizione,data_evento:data_evento||null,ora,luogo,created_at:new Date().toISOString()});
+if(error){alert("Errore: "+error.message);return}
+msg.textContent="✅ Evento pubblicato.";msg.classList.remove("hidden");
+["adminEventoTitolo","adminEventoDescrizione","adminEventoData","adminEventoOra","adminEventoLuogo"].forEach(id=>document.getElementById(id).value="");caricaAdminEventi();aggiornaStatistiche()
 }
 
 async function caricaAdminEventi(){
-
-  const box=document.getElementById("adminListaEventi");
-
-  const {data,error}=
-    await window.supabaseClient
-      .from("eventi")
-      .select("*")
-      .order("data_evento",{ascending:true});
-
-  if(error){
-    box.innerHTML='<div class="error">'+escapeHtml(error.message)+'</div>';
-    return;
-  }
-
-  if(!data||!data.length){
-    box.innerHTML='<div class="empty">Nessun evento.</div>';
-    return;
-  }
-
-  box.innerHTML=data.map(e=>`
-
-    <article class="admin-card">
-
-      <div class="item-title">${escapeHtml(e.titolo||"Evento")}</div>
-
-      <div class="item-meta">
-        ${e.data_evento?formatDate(e.data_evento):""}
-        ${e.ora?" · "+escapeHtml(e.ora):""}
-        ${e.luogo?" · "+escapeHtml(e.luogo):""}
-      </div>
-
-      <div class="item-body">
-        ${escapeHtml(e.descrizione||"")}
-      </div>
-
-      <div class="admin-actions">
-        <button
-          class="btn-danger"
-          onclick="eliminaRecord('eventi','${e.id}',caricaAdminEventi)">
-          🗑️ Elimina
-        </button>
-      </div>
-
-    </article>
-
-  `).join("");
+const box=document.getElementById("adminListaEventi"),{data,error}=await window.supabaseClient.from("eventi").select("*").order("data_evento",{ascending:true});
+if(error){box.innerHTML='<div class="error">'+escapeHtml(error.message)+'</div>';return}if(!data?.length){box.innerHTML='<div class="empty">Nessun evento.</div>';return}
+box.innerHTML=data.map(e=>'<article class="admin-card"><div class="item-title">'+escapeHtml(e.titolo||"Evento")+'</div><div class="item-meta">'+(e.data_evento?formatDate(e.data_evento):"")+(e.ora?" · "+escapeHtml(e.ora):"")+(e.luogo?" · "+escapeHtml(e.luogo):"")+'</div><div class="item-body">'+escapeHtml(e.descrizione||"")+'</div><div class="admin-actions"><button class="btn-danger" onclick="eliminaRecord(\'eventi\',\''+e.id+'\',caricaAdminEventi)">🗑️ Elimina</button></div></article>').join("")
 }
 
 async function creaSondaggio(){
-
-  const titolo=document.getElementById("adminSondaggioTitolo").value.trim();
-  const descrizione=document.getElementById("adminSondaggioDescrizione").value.trim();
-  const raw=document.getElementById("adminSondaggioOpzioni").value.trim();
-  const msg=document.getElementById("adminSondaggioMessaggio");
-
-  msg.classList.add("hidden");
-
-  const opzioni=raw
-    .split("\n")
-    .map(x=>x.trim())
-    .filter(Boolean);
-
-  if(!titolo||opzioni.length<2){
-    alert("Inserisci titolo e almeno due opzioni.");
-    return;
-  }
-
-  const {data,error}=
-    await window.supabaseClient
-      .from("sondaggi")
-      .insert({
-        titolo,
-        descrizione,
-        stato:"Attivo"
-      })
-      .select()
-      .single();
-
-  if(error){
-    alert("Errore: "+error.message);
-    return;
-  }
-
-  const righe=opzioni.map(testo=>({
-    sondaggio_id:data.id,
-    testo
-  }));
-
-  const {error:opzioniError}=
-    await window.supabaseClient
-      .from("sondaggio_opzioni")
-      .insert(righe);
-
-  if(opzioniError){
-    alert("Sondaggio creato ma errore nelle opzioni: "+opzioniError.message);
-    return;
-  }
-
-  msg.textContent="✅ Sondaggio pubblicato.";
-  msg.classList.remove("hidden");
-
-  document.getElementById("adminSondaggioTitolo").value="";
-  document.getElementById("adminSondaggioDescrizione").value="";
-  document.getElementById("adminSondaggioOpzioni").value="";
-
-  caricaAdminSondaggi();
+const titolo=document.getElementById("adminSondaggioTitolo").value.trim(),descrizione=document.getElementById("adminSondaggioDescrizione").value.trim(),raw=document.getElementById("adminSondaggioOpzioni").value.trim(),msg=document.getElementById("adminSondaggioMessaggio");
+msg.classList.add("hidden");const opzioni=raw.split("\n").map(x=>x.trim()).filter(Boolean);if(!titolo||opzioni.length<2){alert("Inserisci titolo e almeno due opzioni.");return}
+const {data,error}=await window.supabaseClient.from("sondaggi").insert({titolo,descrizione,stato:"Attivo"}).select().single();
+if(error){alert("Errore: "+error.message);return}
+const {error:oe}=await window.supabaseClient.from("sondaggio_opzioni").insert(opzioni.map(testo=>({sondaggio_id:data.id,testo})));
+if(oe){alert("Sondaggio creato ma errore nelle opzioni: "+oe.message);return}
+msg.textContent="✅ Sondaggio pubblicato.";msg.classList.remove("hidden");["adminSondaggioTitolo","adminSondaggioDescrizione","adminSondaggioOpzioni"].forEach(id=>document.getElementById(id).value="");caricaAdminSondaggi()
 }
 
 async function caricaAdminSondaggi(){
-
-  const box=document.getElementById("adminListaSondaggi");
-
-  const {data,error}=
-    await window.supabaseClient
-      .from("sondaggi")
-      .select("*")
-      .order("created_at",{ascending:false});
-
-  if(error){
-    box.innerHTML='<div class="error">'+escapeHtml(error.message)+'</div>';
-    return;
-  }
-
-  if(!data||!data.length){
-    box.innerHTML='<div class="empty">Nessun sondaggio.</div>';
-    return;
-  }
-
-  let html="";
-
-  for(const s of data){
-
-    const {data:opzioni}=
-      await window.supabaseClient
-        .from("sondaggio_opzioni")
-        .select("*")
-        .eq("sondaggio_id",s.id);
-
-    html+=`
-
-      <article class="admin-card">
-
-        <div class="item-title">${escapeHtml(s.titolo)}</div>
-
-        <div class="item-meta">
-          <span class="badge ${s.stato==="Attivo"?"green":""}">
-            ${escapeHtml(s.stato||"")}
-          </span>
-        </div>
-
-        <div class="item-body">
-          ${escapeHtml(s.descrizione||"")}
-        </div>
-
-        <div style="margin-top:10px">
-          ${(opzioni||[]).map(o=>`
-            <div style="padding:5px 0;font-size:13px">
-              • ${escapeHtml(o.testo)}
-            </div>
-          `).join("")}
-        </div>
-
-        <div class="admin-actions">
-
-          <button
-            class="${s.stato==="Attivo"?"btn-secondary":"btn-success"}"
-            onclick="cambiaStatoSondaggio('${s.id}','${s.stato==="Attivo"?"Chiuso":"Attivo"}')">
-            ${s.stato==="Attivo"?"⏹️ Chiudi":"▶️ Riattiva"}
-          </button>
-
-          <button
-            class="btn-danger"
-            onclick="eliminaRecord('sondaggi','${s.id}',caricaAdminSondaggi)">
-            🗑️ Elimina
-          </button>
-
-        </div>
-
-      </article>
-    `;
-  }
-
-  box.innerHTML=html;
+const box=document.getElementById("adminListaSondaggi"),{data,error}=await window.supabaseClient.from("sondaggi").select("*").order("created_at",{ascending:false});
+if(error){box.innerHTML='<div class="error">'+escapeHtml(error.message)+'</div>';return}if(!data?.length){box.innerHTML='<div class="empty">Nessun sondaggio.</div>';return}
+let html="";
+for(const s of data){
+const {data:opzioni}=await window.supabaseClient.from("sondaggio_opzioni").select("*").eq("sondaggio_id",s.id);
+html+='<article class="admin-card"><div class="item-title">'+escapeHtml(s.titolo)+'</div><div class="item-meta"><span class="badge '+(s.stato==="Attivo"?"green":"")+'">'+escapeHtml(s.stato||"")+'</span></div><div class="item-body">'+escapeHtml(s.descrizione||"")+'</div><div style="margin-top:10px">'+(opzioni||[]).map(o=>'<div style="padding:5px 0;font-size:13px">• '+escapeHtml(o.testo)+'</div>').join("")+'</div><div class="admin-actions"><button class="'+(s.stato==="Attivo"?"btn-secondary":"btn-success")+'" onclick="cambiaStatoSondaggio(\''+s.id+'\',\''+(s.stato==="Attivo"?"Chiuso":"Attivo")+'\')">'+(s.stato==="Attivo"?"⏹️ Chiudi":"▶️ Riattiva")+'</button><button class="btn-danger" onclick="eliminaRecord(\'sondaggi\',\''+s.id+'\',caricaAdminSondaggi)">🗑️ Elimina</button></div></article>'
+}
+box.innerHTML=html
 }
 
 async function cambiaStatoSondaggio(id,stato){
-
-  const {error}=
-    await window.supabaseClient
-      .from("sondaggi")
-      .update({stato})
-      .eq("id",id);
-
-  if(error){
-    alert("Errore: "+error.message);
-    return;
-  }
-
-  caricaAdminSondaggi();
-  caricaSondaggi();
+const {error}=await window.supabaseClient.from("sondaggi").update({stato}).eq("id",id);if(error){alert("Errore: "+error.message);return}caricaAdminSondaggi();caricaSondaggi()
 }
 
 async function eliminaRecord(tabella,id,callback){
-
-  if(!confirm("Confermi l'eliminazione?"))return;
-
-  const {error}=
-    await window.supabaseClient
-      .from(tabella)
-      .delete()
-      .eq("id",id);
-
-  if(error){
-    alert("Errore: "+error.message);
-    return;
-  }
-
-  if(callback)await callback();
-
-  aggiornaStatistiche();
+if(!confirm("Confermi l'eliminazione?"))return;
+const {error}=await window.supabaseClient.from(tabella).delete().eq("id",id);
+if(error){alert("Errore: "+error.message);return}if(callback)await callback();aggiornaStatistiche()
 }
 
-function formatDate(value){
+function formatDate(value){if(!value)return "";const d=new Date(value);if(Number.isNaN(d.getTime()))return escapeHtml(String(value));return d.toLocaleDateString("it-IT",{day:"2-digit",month:"2-digit",year:"numeric"})}
+function escapeHtml(value){return String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;")}
+function escapeAttribute(value){return String(value??"").replace(/"/g,"%22").replace(/</g,"%3C").replace(/>/g,"%3E")}
 
-  if(!value)return "";
-
-  const d=new Date(value);
-
-  if(Number.isNaN(d.getTime()))return escapeHtml(String(value));
-
-  return d.toLocaleDateString(
-    "it-IT",
-    {
-      day:"2-digit",
-      month:"2-digit",
-      year:"numeric"
-    }
-  );
-}
-
-function escapeHtml(value){
-
-  return String(value??"")
-    .replace(/&/g,"&amp;")
-    .replace(/</g,"&lt;")
-    .replace(/>/g,"&gt;")
-    .replace(/"/g,"&quot;")
-    .replace(/'/g,"&#039;");
-}
-
-function escapeAttribute(value){
-  return String(value??"")
-    .replace(/"/g,"%22")
-    .replace(/</g,"%3C")
-    .replace(/>/g,"%3E");
-}
-
-/*
-  Tenta di recuperare automaticamente l'immagine
-  dello stemma dal sito istituzionale del Comune.
-  Se il percorso non è disponibile viene mantenuto
-  un fallback neutro.
-*/
 async function caricaLogoUfficiale(){
-
-  const img=document.getElementById("comuneLogo");
-  const fallback=document.querySelector(".logo-fallback");
-
-  try{
-
-    const response=
-      await fetch(
-        "https://comune.anoia.rc.it/wp-json/wp/v2/media?search=Stemma%20Comune%20di%20Anoia&per_page=5"
-      );
-
-    if(!response.ok)throw new Error();
-
-    const media=await response.json();
-
-    if(media.length&&media[0].source_url){
-
-      img.src=media[0].source_url;
-      img.style.display="block";
-      fallback.style.display="none";
-      return;
-    }
-
-    throw new Error();
-
-  }catch(e){
-
-    img.style.display="none";
-    fallback.style.display="block";
-  }
+const img=document.getElementById("comuneLogo"),fallback=document.querySelector(".logo-fallback");
+try{
+const response=await fetch("https://comune.anoia.rc.it/wp-json/wp/v2/media?search=Stemma%20Comune%20di%20Anoia&per_page=5");
+if(!response.ok)throw new Error();
+const media=await response.json();
+if(media.length&&media[0].source_url){img.src=media[0].source_url;img.style.display="block";fallback.style.display="none";return}
+throw new Error()
+}catch(e){img.style.display="none";fallback.style.display="block"}
 }
 
 window.addEventListener("DOMContentLoaded",async()=>{
-
-  const logo=document.getElementById("comuneLogo");
-
-  if(!logo.complete||logo.naturalWidth===0){
-    caricaLogoUfficiale();
-  }
-
-  await aggiornaAreaAccesso();
-
+const logo=document.getElementById("comuneLogo");if(!logo.complete||logo.naturalWidth===0)caricaLogoUfficiale();await aggiornaAreaAccesso()
 });
 </script>
-
 </body>
 </html>
