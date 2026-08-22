@@ -75,11 +75,6 @@
     }
 
     .brand {
-      font-family:
-        "Segoe UI",
-        Inter,
-        Arial,
-        sans-serif;
       font-weight: 700;
       letter-spacing: -0.6px;
       font-size: 32px;
@@ -266,12 +261,6 @@
       background: #dfe7ed;
     }
 
-    .btn:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-      transform: none;
-    }
-
     .login-box {
       max-width: 620px;
       margin: 0 auto;
@@ -360,83 +349,6 @@
       line-height: 1.6;
     }
 
-    .info {
-      background: var(--azzurro);
-      border: 1px solid #cfe0ec;
-      color: #31536e;
-      padding: 15px;
-      border-radius: 12px;
-      margin-top: 18px;
-      line-height: 1.6;
-    }
-
-    .report-list {
-      display: grid;
-      gap: 16px;
-      margin-top: 20px;
-    }
-
-    .report-card {
-      background: #fafcfd;
-      border: 1px solid #dfe7ec;
-      border-radius: 14px;
-      padding: 18px;
-    }
-
-    .report-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .report-number {
-      color: var(--blu-scuro);
-      font-weight: 800;
-      font-size: 17px;
-    }
-
-    .status {
-      display: inline-block;
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: #eaf3fa;
-      color: var(--blu-scuro);
-      font-size: 12px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    .report-row {
-      margin-top: 8px;
-      color: #4b5d6d;
-      font-size: 14px;
-    }
-
-    .report-row strong {
-      color: var(--testo);
-    }
-
-    .report-photo {
-      width: 100%;
-      max-height: 320px;
-      object-fit: cover;
-      border-radius: 10px;
-      margin-top: 14px;
-      border: 1px solid #dce5eb;
-    }
-
-    .empty-state {
-      text-align: center;
-      background: #fafcfd;
-      border: 1px dashed #cbd8e1;
-      border-radius: 14px;
-      padding: 30px 20px;
-      color: var(--secondario);
-      margin-top: 20px;
-    }
-
     .privacy-box {
       max-height: 520px;
       overflow-y: auto;
@@ -499,6 +411,98 @@
       line-height: 1.6;
     }
 
+    /* LE MIE SEGNALAZIONI */
+
+    .segnalazione-card {
+      background: #ffffff;
+      border: 1px solid #dfe7ed;
+      border-radius: 15px;
+      padding: 19px;
+      margin-top: 15px;
+      box-shadow: 0 3px 12px rgba(11, 53, 88, 0.06);
+    }
+
+    .segnalazione-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .numero-segnalazione {
+      font-weight: 800;
+      color: var(--blu-scuro);
+      font-size: 17px;
+    }
+
+    .stato {
+      display: inline-block;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: #eaf3fa;
+      color: var(--blu-scuro);
+    }
+
+    .stato.nuova {
+      background: #eaf3fa;
+      color: #155a96;
+    }
+
+    .stato.presa {
+      background: #fff7d6;
+      color: #7a5b00;
+    }
+
+    .stato.lavorazione {
+      background: #fff0df;
+      color: #9a4b00;
+    }
+
+    .stato.risolta {
+      background: #ecfdf5;
+      color: #087f5b;
+    }
+
+    .segnalazione-info {
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .segnalazione-info strong {
+      color: var(--blu-scuro);
+    }
+
+    .foto-segnalazione {
+      width: 100%;
+      max-height: 330px;
+      object-fit: contain;
+      background: #f3f6f8;
+      border-radius: 10px;
+      margin-top: 15px;
+      border: 1px solid #e0e7ec;
+    }
+
+    .vuoto {
+      background: #f8fafc;
+      border: 1px dashed #cbd8e1;
+      border-radius: 12px;
+      padding: 25px;
+      text-align: center;
+      color: var(--secondario);
+      margin-top: 18px;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 25px;
+      color: var(--secondario);
+    }
+
     @media (max-width: 650px) {
       .brand {
         font-size: 28px;
@@ -523,11 +527,6 @@
 
       .profile-value {
         text-align: left;
-      }
-
-      .report-header {
-        flex-direction: column;
-        align-items: flex-start;
       }
     }
   </style>
@@ -605,7 +604,7 @@
 
         <p>
           Consulta le segnalazioni che hai
-          inviato e verifica il relativo stato.
+          inviato e controlla il loro stato.
         </p>
 
       </button>
@@ -694,9 +693,7 @@
 
   <!-- ACCESSO -->
 
-  <section
-    id="accesso"
-    class="hidden">
+  <section id="accesso" class="hidden">
 
     <div class="form-box login-box">
 
@@ -731,20 +728,15 @@
 
       <div class="identity-button-note">
 
-        🔒 L'accesso tramite SPID e CIE
-        sarà attivato dopo il completamento
-        dell'integrazione con un sistema
-        di identità digitale/Identity Provider
-        autorizzato.
+        🔒 L'integrazione reale con SPID e CIE
+        richiede il completamento della configurazione
+        del relativo Service Provider / Identity Provider
+        e delle procedure previste per il Comune.
 
         <br><br>
 
-        <strong>
-          I pulsanti presenti in questa versione
-          sono solo interfaccia tecnica e non
-          effettuano ancora un'autenticazione SPID
-          o CIE reale.
-        </strong>
+        I pulsanti presenti in questa versione
+        non simulano un'autenticazione riuscita.
 
       </div>
 
@@ -764,10 +756,10 @@
 
         <strong>Accesso sicuro</strong><br>
 
-        L'integrazione definitiva dell'identità
-        digitale dovrà essere configurata e
-        verificata dal Comune prima dell'attivazione
-        pubblica del servizio.
+        L'accesso ai servizi è progettato
+        per utilizzare sistemi di identità
+        digitale riconosciuti dalla Pubblica
+        Amministrazione.
 
       </div>
 
@@ -778,9 +770,7 @@
 
   <!-- PROFILO -->
 
-  <section
-    id="profilo"
-    class="hidden">
+  <section id="profilo" class="hidden">
 
     <div class="form-box">
 
@@ -798,9 +788,7 @@
           Nome
         </span>
 
-        <span
-          id="profiloNome"
-          class="profile-value">
+        <span id="profiloNome" class="profile-value">
           -
         </span>
 
@@ -812,9 +800,7 @@
           Cognome
         </span>
 
-        <span
-          id="profiloCognome"
-          class="profile-value">
+        <span id="profiloCognome" class="profile-value">
           -
         </span>
 
@@ -826,9 +812,7 @@
           Telefono
         </span>
 
-        <span
-          id="profiloTelefono"
-          class="profile-value">
+        <span id="profiloTelefono" class="profile-value">
           -
         </span>
 
@@ -840,9 +824,7 @@
           Email
         </span>
 
-        <span
-          id="profiloEmail"
-          class="profile-value">
+        <span id="profiloEmail" class="profile-value">
           -
         </span>
 
@@ -875,9 +857,7 @@
 
   <!-- SEGNALAZIONE -->
 
-  <section
-    id="segnalazione"
-    class="hidden">
+  <section id="segnalazione" class="hidden">
 
     <div class="form-box">
 
@@ -963,9 +943,8 @@
         accept="image/*"
       >
 
-      <div class="info">
-        La fotografia è facoltativa. Per questa versione
-        tecnica sono consentite immagini fino a 5 MB.
+      <div class="official-info">
+        Puoi allegare una fotografia del problema.
       </div>
 
       <div class="buttons">
@@ -979,7 +958,7 @@
         </button>
 
         <button
-          id="btnInviaSegnalazione"
+          id="btnInvia"
           class="btn btn-primary"
           onclick="inviaSegnalazione()">
 
@@ -989,15 +968,9 @@
 
       </div>
 
-      <div
-        id="successo"
-        class="success hidden">
-      </div>
+      <div id="successo" class="success hidden"></div>
 
-      <div
-        id="erroreSegnalazione"
-        class="error hidden">
-      </div>
+      <div id="erroreSegnalazione" class="error hidden"></div>
 
     </div>
 
@@ -1006,9 +979,7 @@
 
   <!-- LE MIE SEGNALAZIONI -->
 
-  <section
-    id="mie-segnalazioni"
-    class="hidden">
+  <section id="mie-segnalazioni" class="hidden">
 
     <div class="form-box">
 
@@ -1018,11 +989,16 @@
 
       <p class="form-description">
         Qui puoi consultare le segnalazioni
-        associate al tuo account.
+        inviate con il tuo account e verificarne
+        lo stato.
       </p>
 
-      <div
-        id="listaSegnalazioni">
+      <div id="listaSegnalazioni">
+
+        <div class="loading">
+          Caricamento delle segnalazioni...
+        </div>
+
       </div>
 
       <div class="buttons">
@@ -1052,9 +1028,7 @@
 
   <!-- PRIVACY -->
 
-  <section
-    id="privacy"
-    class="hidden">
+  <section id="privacy" class="hidden">
 
     <div class="form-box">
 
@@ -1075,7 +1049,6 @@
         </h3>
 
         <p>
-
           Il Titolare del trattamento dei dati
           personali è il <strong>Comune di Anoia</strong>.
 
@@ -1099,7 +1072,6 @@
           <strong>
             segreteria@comune.anoia.rc.it
           </strong>
-
         </p>
 
         <h3>
@@ -1107,7 +1079,6 @@
         </h3>
 
         <p>
-
           Il Responsabile della Protezione dei Dati
           (RPD/DPO) indicato dal Comune è:
 
@@ -1123,7 +1094,6 @@
           <strong>
             asmenetcalabria@asmepec.it
           </strong>
-
         </p>
 
         <h3>
@@ -1140,30 +1110,17 @@
 
         <ul>
 
-          <li>
-            nome e cognome;
-          </li>
+          <li>nome e cognome;</li>
 
-          <li>
-            dati di contatto eventualmente disponibili;
-          </li>
+          <li>dati di contatto eventualmente disponibili;</li>
 
-          <li>
-            dati necessari all'accesso tramite
-            identità digitale;
-          </li>
+          <li>dati necessari all'accesso tramite identità digitale;</li>
 
-          <li>
-            contenuto delle segnalazioni;
-          </li>
+          <li>contenuto delle segnalazioni;</li>
 
-          <li>
-            zona o indirizzo indicato nella segnalazione;
-          </li>
+          <li>zona o indirizzo indicato nella segnalazione;</li>
 
-          <li>
-            eventuali fotografie caricate dall'utente.
-          </li>
+          <li>eventuali fotografie caricate dall'utente.</li>
 
         </ul>
 
@@ -1172,14 +1129,12 @@
         </h3>
 
         <p>
-
           I dati sono trattati per consentire
           l'erogazione e la gestione del servizio,
           ricevere e gestire le segnalazioni,
           consentire eventuali comunicazioni
           con il cittadino e adempiere agli obblighi
           previsti dalla normativa applicabile.
-
         </p>
 
         <h3>
@@ -1187,7 +1142,6 @@
         </h3>
 
         <p>
-
           La base giuridica del trattamento sarà
           individuata dal Comune in relazione alle
           specifiche finalità del servizio e alla
@@ -1198,7 +1152,6 @@
           del servizio e dovrà essere verificata e
           approvata dal Comune e dal RPD/DPO prima
           dell'attivazione pubblica.
-
         </p>
 
         <h3>
@@ -1206,7 +1159,6 @@
         </h3>
 
         <p>
-
           I dati saranno conservati per il periodo
           necessario alle finalità per cui sono stati
           raccolti e secondo i tempi previsti dalla
@@ -1215,7 +1167,6 @@
 
           I tempi specifici di conservazione saranno
           definiti dal Titolare del trattamento.
-
         </p>
 
         <h3>
@@ -1223,12 +1174,10 @@
         </h3>
 
         <p>
-
           L'interessato può esercitare i diritti
           previsti dagli articoli 15 e seguenti del
           Regolamento (UE) 2016/679, nei limiti e alle
           condizioni previste dalla normativa.
-
         </p>
 
         <h3>
@@ -1236,7 +1185,6 @@
         </h3>
 
         <p>
-
           Per informazioni relative al trattamento
           dei dati personali è possibile rivolgersi
           al Comune di Anoia utilizzando i contatti
@@ -1248,7 +1196,6 @@
           dei dati è inoltre possibile contattare
           il Responsabile della Protezione dei Dati
           indicato dal Comune.
-
         </p>
 
         <h3>
@@ -1256,12 +1203,10 @@
         </h3>
 
         <p>
-
           La presente informativa potrà essere
           aggiornata dal Comune in caso di modifiche
           al servizio, alle modalità di trattamento
           o alla normativa applicabile.
-
         </p>
 
       </div>
@@ -1295,19 +1240,14 @@
       Progetto digitale per la comunità di Anoia
     </p>
 
-    <button
-      onclick="mostraPrivacy()">
-
+    <button onclick="mostraPrivacy()">
       🔒 Privacy Policy
-
     </button>
 
   </div>
 
 </main>
 
-
-<!-- SUPABASE -->
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -1326,10 +1266,9 @@
     );
 
 
-  /*
-    FUNZIONE GENERALE PER NASCONDERE
-    TUTTE LE SEZIONI
-  */
+  /* =========================
+     NAVIGAZIONE
+  ========================= */
 
   function nascondiSezioni() {
 
@@ -1356,10 +1295,6 @@
   }
 
 
-  /*
-    HOME
-  */
-
   function tornaHome() {
 
     nascondiSezioni();
@@ -1375,10 +1310,6 @@
 
   }
 
-
-  /*
-    ACCESSO
-  */
 
   function mostraAccesso() {
 
@@ -1396,25 +1327,57 @@
   }
 
 
-  /*
-    SPID / CIE
-  */
+  function mostraSegnalazione() {
+
+    nascondiSezioni();
+
+    document
+      .getElementById("segnalazione")
+      .classList.remove("hidden");
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+
+  }
+
+
+  function mostraPrivacy() {
+
+    nascondiSezioni();
+
+    document
+      .getElementById("privacy")
+      .classList.remove("hidden");
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+
+  }
+
+
+  /* =========================
+     SPID / CIE
+  ========================= */
 
   function accessoNonAttivo(tipo) {
 
     alert(
-      "L'integrazione reale di " +
+      "L'accesso tramite " +
       tipo +
-      " non è ancora attiva. " +
-      "Il pulsante è attualmente solo un'interfaccia tecnica."
+      " richiede il completamento della configurazione " +
+      "del relativo sistema di identità digitale."
     );
 
   }
 
 
-  /*
-    PROFILO
-  */
+  /* =========================
+     PROFILO
+  ========================= */
 
   async function mostraProfilo() {
 
@@ -1424,12 +1387,6 @@
       .getElementById("profilo")
       .classList.remove("hidden");
 
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
-    });
-
-
     const {
       data: {
         user
@@ -1437,35 +1394,26 @@
     } =
       await window.supabaseClient.auth.getUser();
 
-
     if (!user) {
 
-      document.getElementById(
-        "profiloNome"
-      ).textContent = "-";
+      document.getElementById("profiloNome").textContent = "-";
+      document.getElementById("profiloCognome").textContent = "-";
+      document.getElementById("profiloTelefono").textContent = "-";
+      document.getElementById("profiloEmail").textContent = "-";
 
-      document.getElementById(
-        "profiloCognome"
-      ).textContent = "-";
+      alert(
+        "Per visualizzare il profilo devi essere autenticato."
+      );
 
-      document.getElementById(
-        "profiloTelefono"
-      ).textContent = "-";
-
-      document.getElementById(
-        "profiloEmail"
-      ).textContent = "-";
+      mostraAccesso();
 
       return;
-
     }
-
 
     document.getElementById(
       "profiloEmail"
     ).textContent =
       user.email || "-";
-
 
     const {
       data: profile,
@@ -1479,18 +1427,11 @@
         .eq("id", user.id)
         .maybeSingle();
 
-
     if (error) {
 
-      console.error(
-        "Errore caricamento profilo:",
-        error
-      );
-
-      return;
+      console.error(error);
 
     }
-
 
     if (profile) {
 
@@ -1499,49 +1440,53 @@
       ).textContent =
         profile.nome || "-";
 
-
       document.getElementById(
         "profiloCognome"
       ).textContent =
         profile.cognome || "-";
-
 
       document.getElementById(
         "profiloTelefono"
       ).textContent =
         profile.telefono || "-";
 
+      if (profile.email) {
 
-      document.getElementById(
-        "profiloEmail"
-      ).textContent =
-        profile.email ||
-        user.email ||
-        "-";
+        document.getElementById(
+          "profiloEmail"
+        ).textContent =
+          profile.email;
+
+      }
 
     }
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
 
   }
 
 
-  /*
-    LOGOUT
-  */
+  /* =========================
+     LOGOUT
+  ========================= */
 
   async function esci() {
 
     await window.supabaseClient.auth.signOut();
 
-    tornaHome();
-
     aggiornaAreaAccesso();
+
+    tornaHome();
 
   }
 
 
-  /*
-    AREA ACCESSO HEADER
-  */
+  /* =========================
+     HEADER
+  ========================= */
 
   async function aggiornaAreaAccesso() {
 
@@ -1552,12 +1497,8 @@
     } =
       await window.supabaseClient.auth.getUser();
 
-
     const area =
-      document.getElementById(
-        "auth-area"
-      );
-
+      document.getElementById("auth-area");
 
     if (user) {
 
@@ -1584,54 +1525,26 @@
   }
 
 
-  /*
-    SEGNALAZIONE
-  */
-
-  function mostraSegnalazione() {
-
-    nascondiSezioni();
-
-    document
-      .getElementById("segnalazione")
-      .classList.remove("hidden");
-
-    document
-      .getElementById("successo")
-      .classList.add("hidden");
-
-    document
-      .getElementById("erroreSegnalazione")
-      .classList.add("hidden");
-
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
-    });
-
-  }
-
-
-  /*
-    GENERAZIONE NUMERO SEGNALAZIONE
-  */
+  /* =========================
+     NUMERO SEGNALAZIONE
+  ========================= */
 
   function generaNumeroSegnalazione() {
 
-    const numeroCasuale =
+    const parte =
       Math.floor(
         100000 +
         Math.random() * 900000
       );
 
-    return "ANOIA-" + numeroCasuale;
+    return "ANOIA-" + parte;
 
   }
 
 
-  /*
-    INVIO SEGNALAZIONE
-  */
+  /* =========================
+     INVIO SEGNALAZIONE
+  ========================= */
 
   async function inviaSegnalazione() {
 
@@ -1655,13 +1568,6 @@
         "foto"
       );
 
-    const foto =
-      fotoInput.files &&
-      fotoInput.files.length > 0
-        ? fotoInput.files[0]
-        : null;
-
-
     const successo =
       document.getElementById(
         "successo"
@@ -1672,19 +1578,13 @@
         "erroreSegnalazione"
       );
 
-    const pulsante =
+    const btn =
       document.getElementById(
-        "btnInviaSegnalazione"
+        "btnInvia"
       );
-
 
     successo.classList.add("hidden");
     errore.classList.add("hidden");
-
-
-    /*
-      VALIDAZIONE
-    */
 
     if (
       !categoria ||
@@ -1700,71 +1600,17 @@
 
     }
 
-
-    /*
-      LIMITE FOTO
-      5 MB
-    */
-
-    if (foto) {
-
-      const dimensioneMassima =
-        5 * 1024 * 1024;
-
-      if (
-        foto.size >
-        dimensioneMassima
-      ) {
-
-        errore.innerHTML =
-          "<strong>❌ Fotografia troppo grande.</strong><br><br>" +
-          "La dimensione massima consentita " +
-          "in questa versione tecnica è di 5 MB.";
-
-        errore.classList.remove("hidden");
-
-        return;
-
-      }
-
-
-      if (
-        !foto.type.startsWith("image/")
-      ) {
-
-        errore.innerHTML =
-          "<strong>❌ File non valido.</strong><br><br>" +
-          "Seleziona una fotografia.";
-
-        errore.classList.remove("hidden");
-
-        return;
-
-      }
-
-    }
-
-
-    /*
-      CONTROLLO UTENTE
-    */
-
     const {
       data: {
         user
-      },
-      error: userError
+      }
     } =
       await window.supabaseClient.auth.getUser();
 
-
-    if (
-      userError ||
-      !user
-    ) {
+    if (!user) {
 
       alert(
-        "Per inviare una segnalazione è necessario accedere."
+        "Per inviare una segnalazione è necessario essere autenticati."
       );
 
       mostraAccesso();
@@ -1773,217 +1619,168 @@
 
     }
 
-
-    /*
-      BLOCCA IL PULSANTE
-    */
-
-    pulsante.disabled = true;
-
-    pulsante.textContent =
-      "Invio in corso...";
-
-
-    let percorsoFoto = null;
-    let urlFoto = null;
-
+    btn.disabled = true;
+    btn.textContent = "Invio in corso...";
 
     try {
 
-      /*
-        UPLOAD FOTO
-      */
+      let fotoPath = "";
 
-      if (foto) {
+      /* =========================
+         UPLOAD FOTO
+      ========================= */
+
+      if (
+        fotoInput.files &&
+        fotoInput.files.length > 0
+      ) {
+
+        const file =
+          fotoInput.files[0];
+
+        if (!file.type.startsWith("image/")) {
+
+          throw new Error(
+            "Il file selezionato non è un'immagine."
+          );
+
+        }
 
         const estensione =
-          foto.name.includes(".")
-            ? foto.name
-                .split(".")
-                .pop()
-                .toLowerCase()
+          file.name.includes(".")
+            ? file.name.split(".").pop().toLowerCase()
             : "jpg";
-
 
         const nomeFile =
           Date.now() +
           "-" +
-          crypto.randomUUID() +
+          Math.random()
+            .toString(36)
+            .substring(2, 10) +
           "." +
           estensione;
 
-
         /*
-          La cartella principale è l'UUID
-          dell'utente.
-
-          Questo è compatibile con la policy
-          Storage già configurata.
+          Ogni utente ha la propria cartella.
+          Questo è coerente con la policy Storage
+          che abbiamo configurato.
         */
 
-        percorsoFoto =
+        fotoPath =
           user.id +
           "/" +
           nomeFile;
 
-
         const {
           error: uploadError
         } =
-          await window.supabaseClient.storage
+          await window.supabaseClient
+            .storage
             .from("segnalazioni")
             .upload(
-              percorsoFoto,
-              foto,
+              fotoPath,
+              file,
               {
                 cacheControl: "3600",
                 upsert: false,
-                contentType: foto.type
+                contentType: file.type
               }
             );
 
-
         if (uploadError) {
 
-          throw new Error(
-            "Errore durante il caricamento della fotografia: " +
-            uploadError.message
-          );
-
-        }
-
-
-        /*
-          Il bucket è pubblico.
-
-          Generiamo quindi l'URL pubblico
-          e lo salviamo in foto_url.
-        */
-
-        const {
-          data: publicUrlData
-        } =
-          window.supabaseClient.storage
-            .from("segnalazioni")
-            .getPublicUrl(
-              percorsoFoto
-            );
-
-
-        urlFoto =
-          publicUrlData &&
-          publicUrlData.publicUrl
-            ? publicUrlData.publicUrl
-            : null;
-
-
-        if (!urlFoto) {
-
-          throw new Error(
-            "La fotografia è stata caricata, " +
-            "ma non è stato possibile generare " +
-            "il riferimento alla fotografia."
-          );
+          throw uploadError;
 
         }
 
       }
 
 
-      /*
-        GENERA NUMERO
-      */
+      /* =========================
+         CREA RECORD DATABASE
+      ========================= */
 
       const numero =
         generaNumeroSegnalazione();
 
-
-      /*
-        SALVA SEGNALAZIONE
-      */
-
       const {
-        data: nuovaSegnalazione,
+        data: record,
         error: insertError
       } =
         await window.supabaseClient
           .from("segnalazioni")
-          .insert([
-            {
-              numero: numero,
-              user_id: user.id,
-              categoria: categoria,
-              zona: zona,
-              descrizione: descrizione,
-              foto_url: urlFoto,
-              stato: "Nuova"
-            }
-          ])
-          .select(
-            "id,numero,categoria,zona,descrizione,foto_url,stato,created_at,user_id"
-          )
-          .single();
+          .insert({
 
+            numero: numero,
+
+            user_id: user.id,
+
+            categoria: categoria,
+
+            zona: zona,
+
+            descrizione: descrizione,
+
+            foto_url: fotoPath,
+
+            stato: "Nuova"
+
+          })
+          .select()
+          .single();
 
       if (insertError) {
 
         /*
-          Se il record non viene salvato,
-          proviamo a rimuovere la fotografia
-          appena caricata per evitare file
-          inutilizzati nello Storage.
+          Se il database non accetta il record,
+          eliminiamo anche la foto appena caricata
+          per evitare file orfani nello Storage.
         */
 
-        if (percorsoFoto) {
+        if (fotoPath) {
 
-          await window.supabaseClient.storage
+          await window.supabaseClient
+            .storage
             .from("segnalazioni")
             .remove([
-              percorsoFoto
+              fotoPath
             ]);
 
         }
 
-
-        throw new Error(
-          "Errore durante il salvataggio della segnalazione: " +
-          insertError.message
-        );
+        throw insertError;
 
       }
 
 
-      /*
-        CONFERMA
-      */
+      /* =========================
+         CONFERMA
+      ========================= */
 
       successo.innerHTML =
-        "<strong>✅ Segnalazione inviata correttamente!</strong><br><br>" +
+        "<strong>✅ Segnalazione inviata correttamente!</strong>" +
+        "<br><br>" +
         "Numero segnalazione: <strong>" +
-        nuovaSegnalazione.numero +
-        "</strong><br>" +
+        record.numero +
+        "</strong>" +
+        "<br>" +
         "Categoria: " +
-        nuovaSegnalazione.categoria +
+        record.categoria +
         "<br>" +
         "Zona: " +
-        nuovaSegnalazione.zona +
+        record.zona +
         "<br>" +
         "Stato: <strong>" +
-        nuovaSegnalazione.stato +
-        "</strong><br><br>" +
-        (
-          nuovaSegnalazione.foto_url
-            ? "📷 Fotografia allegata correttamente.<br><br>"
-            : ""
-        ) +
+        record.stato +
+        "</strong>" +
+        "<br><br>" +
         "La segnalazione è stata registrata nel sistema.";
-
 
       successo.classList.remove("hidden");
 
 
       /*
-        PULISCE IL FORM
+        Pulizia modulo
       */
 
       document.getElementById(
@@ -2010,22 +1807,22 @@
         error
       );
 
-
       errore.innerHTML =
-        "<strong>❌ Non è stato possibile completare l'operazione.</strong><br><br>" +
-        escapeHtml(
+        "<strong>❌ Non è stato possibile completare l'operazione.</strong>" +
+        "<br><br>" +
+        "Errore durante il salvataggio della segnalazione: " +
+        (
           error.message ||
-          "Errore sconosciuto."
+          "errore sconosciuto"
         );
-
 
       errore.classList.remove("hidden");
 
     } finally {
 
-      pulsante.disabled = false;
+      btn.disabled = false;
 
-      pulsante.textContent =
+      btn.textContent =
         "Invia segnalazione";
 
     }
@@ -2033,9 +1830,9 @@
   }
 
 
-  /*
-    LE MIE SEGNALAZIONI
-  */
+  /* =========================
+     LE MIE SEGNALAZIONI
+  ========================= */
 
   async function mostraMieSegnalazioni() {
 
@@ -2055,10 +1852,6 @@
   }
 
 
-  /*
-    CARICA SOLO LE SEGNALAZIONI DELL'UTENTE
-  */
-
   async function caricaMieSegnalazioni() {
 
     const contenitore =
@@ -2066,10 +1859,12 @@
         "listaSegnalazioni"
       );
 
-
     contenitore.innerHTML =
-      '<div class="info">🔄 Caricamento segnalazioni...</div>';
-
+      `
+        <div class="loading">
+          Caricamento delle segnalazioni...
+        </div>
+      `;
 
     const {
       data: {
@@ -2078,24 +1873,22 @@
     } =
       await window.supabaseClient.auth.getUser();
 
-
     if (!user) {
 
       contenitore.innerHTML =
-        '<div class="empty-state">' +
-        '🔐 Devi essere autenticato per visualizzare le tue segnalazioni.' +
-        '</div>';
+        `
+          <div class="error">
+            <strong>🔐 Accesso richiesto</strong>
+            <br><br>
+            Devi essere autenticato per vedere
+            le tue segnalazioni.
+          </div>
+        `;
 
       return;
 
     }
 
-
-    /*
-      Grazie alla RLS, questa query
-      può restituire soltanto le righe
-      appartenenti all'utente.
-    */
 
     const {
       data: segnalazioni,
@@ -2104,7 +1897,7 @@
       await window.supabaseClient
         .from("segnalazioni")
         .select(
-          "id,numero,categoria,zona,descrizione,foto_url,stato,created_at,user_id"
+          "id,numero,categoria,zona,descrizione,foto_url,stato,created_at"
         )
         .eq(
           "user_id",
@@ -2125,12 +1918,17 @@
         error
       );
 
-
       contenitore.innerHTML =
-        '<div class="error">' +
-        "<strong>❌ Errore durante il caricamento.</strong><br><br>" +
-        escapeHtml(error.message) +
-        "</div>";
+        `
+          <div class="error">
+            <strong>❌ Errore</strong>
+            <br><br>
+            Non è stato possibile caricare
+            le tue segnalazioni.
+            <br><br>
+            ${escapeHtml(error.message)}
+          </div>
+        `;
 
       return;
 
@@ -2143,193 +1941,267 @@
     ) {
 
       contenitore.innerHTML =
-        '<div class="empty-state">' +
-        '<div style="font-size:40px;margin-bottom:10px;">📋</div>' +
-        "<strong>Nessuna segnalazione presente.</strong><br>" +
-        "Le segnalazioni che invierai compariranno qui." +
-        "</div>";
+        `
+          <div class="vuoto">
+            📭 Non hai ancora inviato
+            nessuna segnalazione.
+          </div>
+        `;
 
       return;
 
     }
 
 
-    let html = "";
+    contenitore.innerHTML = "";
 
-    segnalazioni.forEach(
-      function(segnalazione) {
 
-        const data =
+    for (
+      const segnalazione
+      of segnalazioni
+    ) {
+
+      const card =
+        document.createElement(
+          "div"
+        );
+
+      card.className =
+        "segnalazione-card";
+
+
+      const statoClasse =
+        getClasseStato(
+          segnalazione.stato
+        );
+
+
+      const dataFormattata =
+        formattaData(
           segnalazione.created_at
-            ? new Date(
-                segnalazione.created_at
-              ).toLocaleString(
-                "it-IT"
-              )
-            : "-";
+        );
 
 
-        html += `
-          <article class="report-card">
+      card.innerHTML =
+        `
+          <div class="segnalazione-header">
 
-            <div class="report-header">
-
-              <div class="report-number">
-                ${escapeHtml(
-                  segnalazione.numero ||
-                  "-"
-                )}
-              </div>
-
-              <span class="status">
-                ${escapeHtml(
-                  segnalazione.stato ||
-                  "Nuova"
-                )}
-              </span>
-
+            <div class="numero-segnalazione">
+              ${escapeHtml(
+                segnalazione.numero || "-"
+              )}
             </div>
 
-            <div class="report-row">
+            <span class="stato ${statoClasse}">
+              ${escapeHtml(
+                segnalazione.stato || "Nuova"
+              )}
+            </span>
+
+          </div>
+
+          <div class="segnalazione-info">
+
+            <div>
               <strong>Categoria:</strong>
               ${escapeHtml(
-                segnalazione.categoria ||
-                "-"
+                segnalazione.categoria || "-"
               )}
             </div>
 
-            <div class="report-row">
+            <div>
               <strong>Zona / Via:</strong>
               ${escapeHtml(
-                segnalazione.zona ||
-                "-"
+                segnalazione.zona || "-"
               )}
             </div>
 
-            <div class="report-row">
+            <div>
               <strong>Descrizione:</strong>
               ${escapeHtml(
-                segnalazione.descrizione ||
-                "-"
+                segnalazione.descrizione || "-"
               )}
             </div>
 
-            <div class="report-row">
+            <div>
               <strong>Data:</strong>
-              ${escapeHtml(data)}
+              ${escapeHtml(
+                dataFormattata
+              )}
             </div>
 
-            ${
-              segnalazione.foto_url
-                ? `
-                  <img
-                    class="report-photo"
-                    src="${escapeAttribute(
-                      segnalazione.foto_url
-                    )}"
-                    alt="Fotografia allegata alla segnalazione"
-                    loading="lazy"
-                  >
-                `
-                : ""
-            }
+          </div>
 
-          </article>
+          <div class="foto-container"></div>
         `;
 
+
+      contenitore.appendChild(
+        card
+      );
+
+
+      /*
+        Se esiste una foto, recuperiamo
+        un URL temporaneo firmato.
+
+        Il bucket rimane privato.
+      */
+
+      if (
+        segnalazione.foto_url
+      ) {
+
+        const {
+          data: signedData,
+          error: signedError
+        } =
+          await window.supabaseClient
+            .storage
+            .from("segnalazioni")
+            .createSignedUrl(
+              segnalazione.foto_url,
+              3600
+            );
+
+
+        if (
+          !signedError &&
+          signedData &&
+          signedData.signedUrl
+        ) {
+
+          const fotoContainer =
+            card.querySelector(
+              ".foto-container"
+            );
+
+          const img =
+            document.createElement(
+              "img"
+            );
+
+          img.className =
+            "foto-segnalazione";
+
+          img.alt =
+            "Foto allegata alla segnalazione " +
+            (
+              segnalazione.numero || ""
+            );
+
+          img.src =
+            signedData.signedUrl;
+
+          fotoContainer.appendChild(
+            img
+          );
+
+        }
+
       }
-    );
 
-
-    contenitore.innerHTML =
-      '<div class="report-list">' +
-      html +
-      "</div>";
+    }
 
   }
 
 
-  /*
-    SICUREZZA HTML
-  */
+  /* =========================
+     UTILITY
+  ========================= */
 
   function escapeHtml(value) {
 
-    return String(value)
-      .replace(
-        /&/g,
-        "&amp;"
-      )
-      .replace(
-        /</g,
-        "&lt;"
-      )
-      .replace(
-        />/g,
-        "&gt;"
-      )
-      .replace(
-        /"/g,
-        "&quot;"
-      )
-      .replace(
-        /'/g,
-        "&#039;"
+    const div =
+      document.createElement(
+        "div"
       );
 
-  }
+    div.textContent =
+      value == null
+        ? ""
+        : String(value);
 
-
-  /*
-    SICUREZZA ATTRIBUTI
-  */
-
-  function escapeAttribute(value) {
-
-    return escapeHtml(value);
+    return div.innerHTML;
 
   }
 
 
-  /*
-    PRIVACY
-  */
+  function formattaData(data) {
 
-  function mostraPrivacy() {
+    if (!data) {
+      return "-";
+    }
 
-    nascondiSezioni();
+    const d =
+      new Date(data);
 
-    document
-      .getElementById("privacy")
-      .classList.remove("hidden");
+    if (
+      Number.isNaN(
+        d.getTime()
+      )
+    ) {
 
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
-    });
+      return data;
+
+    }
+
+    return d.toLocaleString(
+      "it-IT",
+      {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      }
+    );
 
   }
 
 
-  /*
-    AVVIO
-  */
+  function getClasseStato(stato) {
+
+    const valore =
+      String(
+        stato || ""
+      ).toLowerCase();
+
+    if (
+      valore.includes("risolta")
+    ) {
+
+      return "risolta";
+
+    }
+
+    if (
+      valore.includes("lavorazione")
+    ) {
+
+      return "lavorazione";
+
+    }
+
+    if (
+      valore.includes("presa")
+    ) {
+
+      return "presa";
+
+    }
+
+    return "nuova";
+
+  }
+
+
+  /* =========================
+     AVVIO
+  ========================= */
 
   document.addEventListener(
     "DOMContentLoaded",
-    function() {
-
-      aggiornaAreaAccesso();
-
-    }
-  );
-
-
-  /*
-    AGGIORNAMENTO SESSIONE
-  */
-
-  window.supabaseClient.auth.onAuthStateChange(
     function() {
 
       aggiornaAreaAccesso();
