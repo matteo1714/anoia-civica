@@ -391,6 +391,8 @@ document.getElementById("profiloEmail").textContent=user.email||"-";
 const {data,error}=await window.supabaseClient
 .from("admin")
 .select("user_id")
+.from("admin_users")
+.select("user_id")
 .eq("user_id",user.id)
 .maybeSingle();
 if(profile){document.getElementById("profiloNome").textContent=profile.nome||"-";document.getElementById("profiloCognome").textContent=profile.cognome||"-";document.getElementById("profiloTelefono").textContent=profile.telefono||"-"}
