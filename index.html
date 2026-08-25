@@ -388,7 +388,11 @@ async function getUser(){const {data:{user}}=await window.supabaseClient.auth.ge
 async function mostraProfilo(){
 mostraSezione("profilo");const user=await getUser();if(!user)return;
 document.getElementById("profiloEmail").textContent=user.email||"-";
-const {data:profile}=await window.supabaseClient.from("profiles").select("nome,cognome,telefono,email").eq("id",user.id).maybeSingle();
+const {data,error}=await window.supabaseClient
+.from("admin")
+.select("user_id")
+.eq("user_id",user.id)
+.maybeSingle();
 if(profile){document.getElementById("profiloNome").textContent=profile.nome||"-";document.getElementById("profiloCognome").textContent=profile.cognome||"-";document.getElementById("profiloTelefono").textContent=profile.telefono||"-"}
 }
 async function esci(){await window.supabaseClient.auth.signOut();tornaHome();aggiornaAreaAccesso()}
